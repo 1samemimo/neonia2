@@ -3701,8 +3701,8 @@ NET.leave=function(){if(NET.rj){try{if(typeof NET.unsub==="function")NET.unsub()
 NET.push=function(o){if(!NET.rj)return;var base={id:NET.me,n:str(N.S.nick||"Yo"),h:N.S.sel,sk:(N.S.skin&&N.S.skin[N.S.sel])|0,ti:N.S.title||"",host:NET.host?1:0};for(var k in o)base[k]=o[k];try{NET.rj.presence(base)}catch(e){}};
 NET.count=function(){return Math.max(1,Math.min(4,NET.list().filter(function(p){return p.st!=="out"}).length))};
 /* el anfitrión arranca: todos ven "go" y empiezan al mismo tiempo */
-NET.hostStart=function(o){if(!NET.rj||!NET.host)return;var seed=(Math.random()*1e9)|0,go=Date.now()+3500,pl=NET.count();NET.started=true;var pk=N.X.pactList(o.pacts);NET.push({st:"go",go:go,seed:seed,stg:o.stage,rk:o.risk,pl:pl,pk:pk.join(",")});NET.countdown({stage:o.stage,risk:o.risk,players:pl,seed:seed,pacts:pk},go)};
-NET.onChange=function(){if(N.scr==="amigos"&&N.debug&&N.debug.lobby)N.debug.lobby();if(NET.started||!NET.rj)return;var now=Date.now();NET.list().forEach(function(p){var pr=p.pr;if(!NET.started&&!p.me&&p.host&&typeof pr.go==="number"&&pr.go>now-1500&&pr.go<now+15000&&typeof pr.seed==="number"){NET.started=true;NET.countdown({stage:clamp(pr.stg,0,N.STAGES.length-1)|0,risk:clamp(pr.rk,0,N.DIFF.length-1)|0,players:clamp(pr.pl,1,4)|0,seed:pr.seed|0,pacts:N.X.pactList(str(pr.pk,120))},pr.go)}})};
+NET.hostStart=function(o){if(!NET.rj||!NET.host)return;var seed=(Math.random()*1e9)|0,go=Date.now()+3500,pl=NET.count();NET.started=true;var pk=N.X.pactList(o.pacts);NET.goSeen=seed;NET.push({st:"go",go:go,sn:Date.now(),seed:seed,stg:o.stage,rk:o.risk,pl:pl,pk:pk.join(",")});NET.countdown({stage:o.stage,risk:o.risk,players:pl,seed:seed,pacts:pk},go)};
+NET.onChange=function(){if(N.scr==="amigos"&&N.debug&&N.debug.lobby)N.debug.lobby();if(NET.started||!NET.rj)return;var now=Date.now();NET.list().forEach(function(p){var pr=p.pr;var rel=typeof pr.sn==="number",fresh=typeof pr.go==="number"&&typeof pr.seed==="number"&&(rel?(pr.go-pr.sn>-1000&&pr.go-pr.sn<15000&&NET.goSeen!==pr.seed):(pr.go>now-1500&&pr.go<now+15000));if(!NET.started&&!p.me&&p.host&&fresh){NET.started=true;NET.goSeen=pr.seed;var goL=rel?now+(pr.go-pr.sn)-80:pr.go;NET.countdown({stage:clamp(pr.stg,0,N.STAGES.length-1)|0,risk:clamp(pr.rk,0,N.DIFF.length-1)|0,players:clamp(pr.pl,1,4)|0,seed:pr.seed|0,pacts:N.X.pactList(str(pr.pk,120))},goL)}})};
 NET.countdown=function(o,go){var S0=N.STAGES[o.stage];if(S0&&S0.secret)o.stage=0;N.S.lastStage=o.stage;N.S.lastRisk=o.risk;N.save();
  N.debug.startCountAt({stage:o.stage,hero:N.S.sel,risk:o.risk,players:o.players,coop:1,seed:o.seed,pacts:o.pacts||[]},go)};
 /* ---------- en partida ---------- */
@@ -6679,6 +6679,7 @@ var VER="17 dic 2026",U=N.UI,h=U.h,btn=U.btn;
 var LIST=[["👥","Multijugador 2.0","Invita con un enlace, marca «¡Listo!», chatea en la sala y, si el anfitrión se va, otro toma su lugar."],
  ["😹","Emotes en pixel art","12 emotes animados (¡hasta Pomeo!) que salen en un globo arriba de tu héroe y en la sala."],
  ["🛟","Rescate","Si quedas fuera, tu equipo te trae de vuelta juntando bajas. Y jugar en equipo da +10 % de chips por amigo."],
+ ["🔁","Revancha","Al terminar, el anfitrión arranca otra partida con todo el equipo en un toque."],
  ["📶","Conexión más estable","Movimiento de tus amigos más fluido y con predicción; la sala aguanta mejor cortes y cambios de app."],
  ["🤝","Juego en equipo","El jefe comparte vida entre todos, tus amigos te pasan XP y pegados pegan +10 % («En bola»). Rachas de equipo con premio."],
  ["📍","Flechas y ¡Aquí!","Siempre ves hacia dónde están tus amigos y puedes marcar un punto del mapa para todos."],
@@ -6815,7 +6816,9 @@ function migrate(){if(!NET.rj||NET.started||NET.host||(N.R&&N.R.coop))return;var
  var c=L.slice().sort(function(a,b){return((+a.pr.jt||9e15)-(+b.pr.jt||9e15))||(a.id<b.id?-1:1)})[0];
  if(c&&c.me){NET.host=true;X.noHost=0;X.rd=0;NET.push({st:"lobby",go:null});N.toast("Ahora eres el anfitrión","El anfitrión anterior salió de la sala");play("aviso");if(N.scr==="amigos"&&N.debug)N.debug.lobby()}}
 var who={};function roster(){if(!NET.rj)return;var L=NET.list(),now={},inGame=N.R&&N.R.coop;L.forEach(function(p){if(p.me)return;var k=p.id||p.n;now[k]=p.n;if(!who[k]&&X.join&&Date.now()-X.join>1500&&!inGame){N.toast(p.n+" entró a la sala","Ya son "+L.length);play("confirmar")}});for(var k in who)if(!now[k]&&!inGame)N.toast(who[k]+" salió de la sala","");who=now}
-var oChg=NET.onChange;NET.onChange=function(){try{migrate();roster()}catch(e){}return oChg.apply(NET,arguments)};
+function rematchPull(){var R=N.R;if(!NET.rj||!NET.started||NET.host||!R||!R.coop)return;if(!(R.shown||R.over||R.won))return;var h=NET.list().filter(function(p){return p.host&&!p.me})[0];if(!h)return;var pr=h.pr||{};
+ if(pr.st==="go"&&typeof pr.seed==="number"&&pr.seed!==NET.goSeen){X.res=null;X.giveUp=0;var OVv=document.getElementById("ov");if(OVv)OVv.innerHTML="";N.R=null;NET.started=false;N.toast("¡Revancha!",h.n+" arrancó otra partida")}}
+var oChg=NET.onChange;NET.onChange=function(){try{migrate();roster();rematchPull()}catch(e){}return oChg.apply(NET,arguments)};
 
 /* ---------- la sala solo se vuelve a dibujar cuando cambia algo que se ve (no 10 veces por segundo) ---------- */
 function lobSig(){try{return(NET.rj?NET.code:"-")+"|"+(NET.host?1:0)+"|"+NET.list().map(function(p){var q=p.pr||{};return[p.id,p.n,p.h,p.host?1:0,q.rd,q.ch&&q.ch[1],q.ep,q.st,q.fm,q.vc,q.ti,q.sk,p.me?1:0].join(",")}).sort().join(";")}catch(e){return Math.random()+""}}
@@ -6958,9 +6961,12 @@ function rescueTick(R){var q=X.res;if(!q)return;if(N.R!==R){X.res=null;return}
  if(!aliveFriends()){X.res=null;var o=document.querySelector("#ov .outov");if(o)o.remove();X.giveUp=1;N.results(false);return}
  if(friendsK()-q.base>=q.need){X.res=null;var o2=document.querySelector("#ov .outov");if(o2)o2.remove();var P=R.P;R.over=false;P.down=false;R.downT=0;P.hp=Math.round(P.max*.6);P.inv=3;R.rescN=(R.rescN|0)+1;
   N.banner("¡Tu equipo te rescató!","De vuelta a la pelea");try{SFX.play("curar");SFX.music(R.boss?"jefe":(R.S.song||R.S.id))}catch(e){}if(N.G&&N.G.burst)N.G.burst(P.x,P.y-16,"#3dff7a",30);NET.push({st:"play"})}else outOv(R)}
+function rematchBtn(d,R){if(!NET.rj||!NET.host)return;var row=d.querySelector(".rrow");if(!row)return;var b=row.querySelector(".remb"),busy=NET.list().some(function(p){var q=p.pr||{};return!p.me&&q.st==="play"&&!q.wn});
+ if(!b){b=U.btn("🔁 Revancha","remb prim",function(){if(b.classList.contains("locked"))return;var o={stage:R.si,risk:R.rk&&R.rk.adapt?4:R.risk,pacts:(R.pacts||[]).slice()};var OVv=document.getElementById("ov");if(OVv)OVv.innerHTML="";N.R=null;NET.started=false;NET.hostStart(o)},"Mismo stage con todo el equipo");row.insertBefore(b,row.firstChild)}
+ b.classList.toggle("locked",busy);var sm=b.querySelector("small");if(sm)sm.textContent=busy?"Espera a que tu equipo termine":"Mismo stage con todo el equipo"}
 var oRes=N.results;N.results=function(win){var R=N.R;
  if(R&&R.coop&&!win&&!R.shown&&!X.giveUp&&!R.won&&(R.rescN|0)<2&&NET.rj&&aliveFriends()){if(!X.res)X.res={base:friendsK(),need:R.rescN?120:60};outOv(R);return}
- X.giveUp=0;var wasShown=R&&R.shown,r=oRes.apply(this,arguments);try{if(R&&R.coop&&!wasShown){var OVv=document.getElementById("ov"),d=OVv&&OVv.querySelector(".res");if(d){teamBox(d,R);var iv=setInterval(function(){if(N.R!==R||!d.isConnected){clearInterval(iv);return}teamBox(d,R)},1000)}}}catch(e){}return r};
+ X.giveUp=0;var wasShown=R&&R.shown,r=oRes.apply(this,arguments);try{if(R&&R.coop&&!wasShown){var OVv=document.getElementById("ov"),d=OVv&&OVv.querySelector(".res");if(d){teamBox(d,R);rematchBtn(d,R);var iv=setInterval(function(){if(N.R!==R||!d.isConnected){clearInterval(iv);return}teamBox(d,R);rematchBtn(d,R)},1000)}}}catch(e){}return r};
 
 /* ---------- estilos ---------- */
 var css=document.createElement("style");css.textContent=
