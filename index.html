@@ -7195,6 +7195,22 @@ var css=document.createElement("style");css.textContent=[
 ].join("\n");document.head.appendChild(css);
 })(N);
 
+/* NEONIA 2 · Modo pruebas (para probar con los amigos)
+   Con PRUEBAS = true todos los héroes salen desbloqueados para todos los que abran el juego.
+   Lo que se regala queda anotado en N.S.pruebaH; si luego se apaga (PRUEBAS = false), se quita solo lo regalado. */
+(function(N){"use strict";
+var PRUEBAS=true;N.PRUEBAS=PRUEBAS;
+function grant(){var S=N.S;if(!S||!N.HEROES)return;S.owned=S.owned||{};var g=S.pruebaH||(S.pruebaH=[]),ch=0;
+ N.HEROES.forEach(function(H){if(!S.owned[H.id]){S.owned[H.id]=1;if(g.indexOf(H.id)<0)g.push(H.id);ch=1}});if(ch)try{N.save()}catch(e){}}
+function revoke(){var S=N.S;if(!S||!S.pruebaH||!S.pruebaH.length)return;S.pruebaH.forEach(function(id){if(S.owned&&id!=="nova")delete S.owned[id]});if(S.owned&&!S.owned[S.sel])S.sel="nova";S.pruebaH=[];try{N.save()}catch(e){}}
+function run(){if(PRUEBAS)grant();else revoke()}
+try{run()}catch(e){}
+var U=N.UI;if(U&&U.SCR&&U.SCR.menu){var oM=U.SCR.menu;U.SCR.menu=function(u){try{run()}catch(e){}var r=oM.apply(this,arguments);
+ if(PRUEBAS)try{var w=u.querySelector(".menu3");if(w&&!u.querySelector(".prueba")){var b=document.createElement("div");b.className="prueba";b.textContent="🧪 Modo pruebas: todos los héroes desbloqueados";w.parentNode.insertBefore(b,w)}}catch(e){}return r}}
+if(U&&U.SCR&&U.SCR.heroes){var oH=U.SCR.heroes;U.SCR.heroes=function(){try{run()}catch(e){}return oH.apply(this,arguments)}}
+var css=document.createElement("style");css.textContent=".prueba{margin:6px auto 0;width:max-content;max-width:94vw;font:12px var(--px);color:#1b1230;background:#3dff7a;padding:3px 10px;border-radius:6px;box-shadow:0 2px 0 #1f9e5a;text-align:center}";document.head.appendChild(css);
+})(N);
+
 
 /* NEONIA 2 · Edición para internet: salas en línea de persona a persona (WebRTC con Trystero, sin servidor propio).
    Imita la misma API de salas que usa g_net.js (join → presence / onPeers / peers / leave), así el resto del juego no cambia.
