@@ -6868,7 +6868,7 @@ function tick(R,dt){var P=R.P,now=performance.now(),list=NET.list(),fr=NET.fr,ot
   var sig=[pr.x,pr.y,pr.t,pr.hp,pr.k,pr.pz,pr.dw].join(",");if(sig!==m.sig){m.sig=sig;m.seenT=now}
   others+=clamp(pr.bd,0,1.5);if(pr.wn)X.anyWon=1;if(pr.bs)X.anyBoss=1;teamK+=clamp(pr.k,0,1e6)|0;
   var xt=clamp(pr.xt,0,1e9);if(m.xt==null||xt<m.xt)m.xt=xt;else if(xt>m.xt){var d=Math.min(1500,xt-m.xt);m.xt=xt;if(!R.over&&!P.down&&!R.won){var g=d*.25;P.xp+=g;R.xpTeam+=g;X.xpAcc+=g}}
-  var o=fr[k];
+  var o=fr[k];var kk=clamp(pr.k,0,1e6)|0;if(m.k0==null||kk<m.k0)m.k0=kk;else if(kk>m.k0){var dk=Math.min(3,kk-m.k0);m.k0=kk;if(o&&!o.out&&N.G&&N.G.spark&&Math.abs(o.x-P.x)<N.LW&&Math.abs(o.y-P.y)<N.LH)for(var si=0;si<dk;si++)N.G.spark(o.x+(Math.random()*44-22),o.y-12+(Math.random()*30-15),m.col,3)}
   if(pr.sp!=null&&m.sp!==pr.sp){if(m.sp!=null&&o)R.FX.push({ring:1,x:o.x,y:o.y-10,r:34,t:.6,T:.6,c:m.col,grow:1});m.sp=pr.sp}
   if(pr.pg&&pr.pg[2]!==m.pgN){m.pgN=pr.pg[2];addPing(clamp(pr.pg[0],0,99999),clamp(pr.pg[1],0,99999),p.n,m.col)}
   var dn=!!pr.dn;if(dn&&!m.dn&&!R.over){N.banner("¡"+p.n+" cayó!","Párate junto a él 3 s para revivirlo");play("aviso")}else if(!dn&&m.dn&&pr.st!=="out"&&!R.over)N.toast(p.n+" volvió","¡De vuelta a la pelea!");m.dn=dn;
