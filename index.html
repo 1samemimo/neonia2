@@ -1782,7 +1782,7 @@ var N=window.N={};
 (function(N){"use strict";
 var cv=document.getElementById("cv"),G=cv.getContext("2d"),lo=document.createElement("canvas"),g=lo.getContext("2d");
 N.cv=cv;N.G=G;N.lo=lo;N.g=g;
-N.resize=function(){var d=Math.min(window.devicePixelRatio||1,3),W=Math.round(innerWidth*d),H=Math.round(innerHeight*d),cf=!(N.S&&N.S.opts&&N.S.opts.cam===0),k=Math.max(1,Math.floor(Math.min(W,H)/(cf?250:200)));while(k<12&&(W/k)*(H/k)>(cf?200000:150000))k++;
+N.resize=function(){var d=Math.min(window.devicePixelRatio||1,3),W=Math.round(innerWidth*d),H=Math.round(innerHeight*d),cf=!(N.S&&N.S.opts&&N.S.opts.cam===0),k=Math.max(1,cf?Math.round(Math.min(W,H)/290):Math.floor(Math.min(W,H)/200));while(k<12&&(W/k)*(H/k)>(cf?200000:150000))k++;
  N.k=k;N.d=d;N.LW=Math.ceil(W/k);N.LH=Math.ceil(H/k);cv.width=W;cv.height=H;lo.width=N.LW;lo.height=N.LH;g.imageSmoothingEnabled=false;G.imageSmoothingEnabled=false};
 N.present=function(){G.imageSmoothingEnabled=false;G.drawImage(lo,0,0,N.LW*N.k,N.LH*N.k);if(N.S&&N.S.opts.retro){G.fillStyle="rgba(0,0,0,.22)";for(var y=0;y<cv.height;y+=N.k*2)G.fillRect(0,y,cv.width,Math.max(1,N.k/2));G.fillStyle="rgba(80,255,140,.05)";G.fillRect(0,0,cv.width,cv.height)}};
 window.addEventListener("resize",N.resize);N.resize();
@@ -3703,7 +3703,7 @@ NET.count=function(){return Math.max(1,Math.min(4,NET.list().filter(function(p){
 /* el anfitrión arranca: todos ven "go" y empiezan al mismo tiempo */
 NET.hostStart=function(o){if(!NET.rj||!NET.host)return;var seed=(Math.random()*1e9)|0,go=Date.now()+3500,pl=NET.count();NET.started=true;var pk=N.X.pactList(o.pacts);NET.goSeen=seed;NET.push({st:"go",go:go,sn:Date.now(),seed:seed,stg:o.stage,rk:o.risk,pl:pl,pk:pk.join(",")});NET.countdown({stage:o.stage,risk:o.risk,players:pl,seed:seed,pacts:pk},go)};
 NET.onChange=function(){if(N.scr==="amigos"&&N.debug&&N.debug.lobby)N.debug.lobby();if(NET.started||!NET.rj)return;var now=Date.now();NET.list().forEach(function(p){var pr=p.pr;var rel=typeof pr.sn==="number",fresh=typeof pr.go==="number"&&typeof pr.seed==="number"&&(rel?(pr.go-pr.sn>-1000&&pr.go-pr.sn<15000&&NET.goSeen!==pr.seed):(pr.go>now-1500&&pr.go<now+15000));if(!NET.started&&!p.me&&p.host&&fresh){NET.started=true;NET.goSeen=pr.seed;var goL=rel?now+(pr.go-pr.sn)-80:pr.go;NET.countdown({stage:clamp(pr.stg,0,N.STAGES.length-1)|0,risk:clamp(pr.rk,0,N.DIFF.length-1)|0,players:clamp(pr.pl,1,4)|0,seed:pr.seed|0,pacts:N.X.pactList(str(pr.pk,120))},goL)}})};
-NET.countdown=function(o,go){var S0=N.STAGES[o.stage];if(S0&&S0.secret)o.stage=0;N.S.lastStage=o.stage;N.S.lastRisk=o.risk;N.save();
+NET.countdown=function(o,go){var S0=N.STAGES[o.stage];if(S0&&S0.secret&&!N.PRUEBAS)o.stage=0;N.S.lastStage=o.stage;N.S.lastRisk=o.risk;N.save();
  N.debug.startCountAt({stage:o.stage,hero:N.S.sel,risk:o.risk,players:o.players,coop:1,seed:o.seed,pacts:o.pacts||[]},go)};
 /* ---------- en partida ---------- */
 NET.tick=function(dt){var R=N.R;if(!R||!R.coop||!NET.rj)return;var P=R.P,now=performance.now();
@@ -3946,8 +3946,8 @@ SCR.menu=function(u){SFX.music("menu");var w=h("div","menu");u.appendChild(w);va
 SCR.prep=function(u){SFX.music("menu");var o={stage:Math.min(N.S.lastStage||0,4),hero:N.S.sel,risk:N.S.lastRisk!=null?N.S.lastRisk:4,players:1};var w=h("div","prep");u.appendChild(w);w.appendChild(h("h1",null,"Preparar partida"));
  var g=h("div","pgrid");w.appendChild(g);var A=h("div"),B=h("div");g.appendChild(A);g.appendChild(B);
  A.appendChild(h("h3",null,"1 · Stage"));var wt=h("div","worlds");A.appendChild(wt);var sr=h("div","stages");A.appendChild(sr);var world=N.STAGES[o.stage].w||1;
- function drawStages(){sr.innerHTML="";N.STAGES.forEach(function(S0,i){if((S0.w||1)!==world)return;var sec=N.SEC.S(),open=S0.secret?(N.friendOpen?N.friendOpen(S0):(S0.secret==="bb"?sec.bbReady:sec.miaReady)):(i===0||N.S.beat[N.STAGES[i-1].id]);if(S0.secret&&!open&&!N.FRIEND&&!(S0.secret==="bb"?sec.mural:sec.tv)){var b0=btn("<span class='n'>?</span>???","stg locked",function(){});b0.appendChild(h("em",null,"🔒 Un secreto… sigue explorando"));sr.appendChild(b0);return}var b=btn("<span class='n'>"+(S0.secret?"★":(i+1))+"</span>"+S0.n,"stg"+(open?"":" locked"),function(){o.stage=i;sel()});b.dataset.i=i;if(!open)b.title="Vence al jefe del stage anterior";var th=stageThumb(i,160);b.insertBefore(th,b.firstChild);if(N.S.beat[S0.id])b.appendChild(h("em",null,"✓ Vencido"));else if(!open)b.appendChild(h("em",null,S0.secret?(N.friendReq?N.friendReq(S0):"🔒"):"🔒 Vence a "+N.STAGES[i-1].bn.toLowerCase()));sr.appendChild(b)});if(typeof sel==="function"&&info)sel()}
- var WT=[[1,"Mundo 1 · La Ciudad"],[2,"Mundo 2 · NEONIA Profunda"]],sc=N.SEC.S();WT.push([3,"Retos de amigos ★"]);WT.forEach(function(w){var lk=w[0]===2&&!N.S.beat.nube;var b=btn(w[1]+(w[0]===2?" <small>difícil</small>":""),"wt"+(lk?" locked":""),function(){world=w[0];wt.querySelectorAll(".wt").forEach(function(q){q.classList.toggle("on",+q.dataset.w===world)});drawStages()});b.dataset.w=w[0];if(lk)b.title="Vence a El Virus Rey (La Nube) para abrir el Mundo 2";if(w[0]===world)b.classList.add("on");wt.appendChild(b)});
+ function drawStages(){sr.innerHTML="";N.STAGES.forEach(function(S0,i){if((S0.w||1)!==world)return;var sec=N.SEC.S(),open=N.PRUEBAS?true:S0.secret?(N.friendOpen?N.friendOpen(S0):(S0.secret==="bb"?sec.bbReady:sec.miaReady)):(i===0||N.S.beat[N.STAGES[i-1].id]);if(S0.secret&&!open&&!N.FRIEND&&!(S0.secret==="bb"?sec.mural:sec.tv)){var b0=btn("<span class='n'>?</span>???","stg locked",function(){});b0.appendChild(h("em",null,"🔒 Un secreto… sigue explorando"));sr.appendChild(b0);return}var b=btn("<span class='n'>"+(S0.secret?"★":(i+1))+"</span>"+S0.n,"stg"+(open?"":" locked"),function(){o.stage=i;sel()});b.dataset.i=i;if(!open)b.title="Vence al jefe del stage anterior";var th=stageThumb(i,160);b.insertBefore(th,b.firstChild);if(N.S.beat[S0.id])b.appendChild(h("em",null,"✓ Vencido"));else if(!open)b.appendChild(h("em",null,S0.secret?(N.friendReq?N.friendReq(S0):"🔒"):"🔒 Vence a "+N.STAGES[i-1].bn.toLowerCase()));sr.appendChild(b)});if(typeof sel==="function"&&info)sel()}
+ var WT=[[1,"Mundo 1 · La Ciudad"],[2,"Mundo 2 · NEONIA Profunda"]],sc=N.SEC.S();WT.push([3,"Retos de amigos ★"]);WT.forEach(function(w){var lk=!N.PRUEBAS&&w[0]===2&&!N.S.beat.nube;var b=btn(w[1]+(w[0]===2?" <small>difícil</small>":""),"wt"+(lk?" locked":""),function(){world=w[0];wt.querySelectorAll(".wt").forEach(function(q){q.classList.toggle("on",+q.dataset.w===world)});drawStages()});b.dataset.w=w[0];if(lk)b.title="Vence a El Virus Rey (La Nube) para abrir el Mundo 2";if(w[0]===world)b.classList.add("on");wt.appendChild(b)});
  var info=null;drawStages();
  A.appendChild(h("h3",null,"2 · Héroe"));var hr=h("div","heroes");A.appendChild(hr);
  N.HEROES.forEach(function(H0){if(!N.S.owned[H0.id]&&H0.price===-2)return;var own=N.S.owned[H0.id],b=btn("","hb"+(own?"":" locked"),function(){o.hero=H0.id;N.S.sel=H0.id;N.save();sel()});b.dataset.h=H0.id;var c=heroCanvas(H0.id,64,"idle");if(!own)c.dataset.lock=1;b.appendChild(c);b.title=CH.D[H0.id].n+(own?"":" (bloqueado)");hr.appendChild(b)});
@@ -6676,7 +6676,8 @@ var oR=N.results;N.results=function(win){var R=N.R,d=null;try{if(R&&R.P&&!R.show
 /* NEONIA 2 · Novedades: la primera vez que abres una versión nueva, una tarjeta te cuenta qué cambió (para los cuates que regresan). */
 (function(N){"use strict";
 var VER="17 dic 2026 · b",U=N.UI,h=U.h,btn=U.btn;
-var LIST=[["📱","Menú adaptativo","El menú se acomoda a tu pantalla: celular vertical o acostado, tableta, compu o pantalla gigante."],
+var LIST=[["🧪","Panel de pruebas","Toca la etiqueta verde del menú: pelea contra cualquier jefe (también los secretos), modo inmortal, chips y tiradas para probar."],
+ ["📱","Menú adaptativo","El menú se acomoda a tu pantalla: celular vertical o acostado, tableta, compu o pantalla gigante."],
  ["🌐","¡La misma partida!","En la versión de internet, tú y tus amigos pelean contra los MISMOS bichos y el mismo jefe. Tu control sigue sin lag."],
  ["👥","Multijugador 2.0","Invita con un enlace, marca «¡Listo!», chatea en la sala y, si el anfitrión se va, otro toma su lugar."],
  ["😹","Emotes en pixel art","12 emotes animados (¡hasta Pomeo!) que salen en un globo arriba de tu héroe y en la sala."],
@@ -6898,11 +6899,20 @@ function tick(R,dt){var P=R.P,now=performance.now(),list=NET.list(),fr=NET.fr,ot
 var oTick=NET.tick;NET.tick=function(dt){try{oTick.apply(NET,arguments)}catch(e){if(!X.err0){X.err0=1;console.warn("net",e)}}var R=N.R;if(!R||!R.coop||!NET.rj)return;if(X.R!==R)resetRun(R);try{tick(R,dt);if(X.res){X.rT=(X.rT||0)-dt;if(X.rT<=0){X.rT=.3;rescueTick(R)}}}catch(e){if(!X.err){X.err=1;console.warn("coop2",e)}}};
 
 /* panel de equipo (DOM) */
-function head(c,h,sk){var g=c.getContext("2d");g.imageSmoothingEnabled=false;g.clearRect(0,0,20,20);try{var f=N.heroF(h,"idle",0,sk|0);g.drawImage(f,10,3,20,20,0,0,20,20)}catch(e){}}
+/* retrato: busca dónde está la cabeza en el cuadro del héroe (sirve para sprites de cualquier tamaño) y recorta 24×24 sin escalar */
+var BOX={};function bbox(f,key){if(BOX[key])return BOX[key];var w=f.width,h=f.height,d=null;try{d=f.getContext?f.getContext("2d").getImageData(0,0,w,h).data:null}catch(e){}
+ if(!d){var tc=document.createElement("canvas");tc.width=w;tc.height=h;var tg=tc.getContext("2d");tg.drawImage(f,0,0);d=tg.getImageData(0,0,w,h).data}
+ var x0=w,y0=h,x1=-1,y1=-1;for(var y=0;y<h;y++)for(var x=0;x<w;x++)if(d[(y*w+x)*4+3]>24){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
+ if(x1<0)return BOX[key]=[0,0,w,h];
+ /* centro de la cabeza: promedio de las columnas con tinta en el tercio de arriba */
+ var hy=y0+Math.max(6,Math.round((y1-y0)*.38)),sx=0,n=0;for(var y2=y0;y2<hy;y2++)for(var x2=x0;x2<=x1;x2++)if(d[(y2*w+x2)*4+3]>24){sx+=x2;n++}
+ return BOX[key]=[x0,y0,x1,y1,n?Math.round(sx/n):Math.round((x0+x1)/2)]}
+function head(c,h,sk){var g=c.getContext("2d"),S=c.width;g.imageSmoothingEnabled=false;g.clearRect(0,0,S,S);try{var f=N.heroF(h,"idle",0,sk|0),b=bbox(f,h+"|"+(sk|0)+"|"+f.width),cx=b[4],sx=Math.round(cx-S/2),sy=Math.max(0,b[1]-1);g.drawImage(f,sx,sy,S,S,0,0,S,S)}catch(e){}}
+X.headTest=head;
 function hud(R){var H=document.getElementById("hud");if(!H)return;var box=H.querySelector(".tmhud");if(!box){box=el("div","tmhud");H.appendChild(box)}
  var keys=Object.keys(X.pm),now=performance.now();box.hidden=!keys.length;
  keys.forEach(function(k){var m=X.pm[k],pr=m.pr||{},row=box.querySelector('[data-k="'+CSS.escape(k)+'"]');
-  if(!row){row=el("div","tr");row.dataset.k=k;var c=document.createElement("canvas");c.width=c.height=20;row.appendChild(c);var i=el("div","ti");i.appendChild(el("b"));i.appendChild(el("div","hb","<u></u>"));row.appendChild(i);row.appendChild(el("em"));box.appendChild(row);row.style.setProperty("--pc",m.col)}
+  if(!row){row=el("div","tr");row.dataset.k=k;var c=document.createElement("canvas");c.width=c.height=24;row.appendChild(c);var i=el("div","ti");i.appendChild(el("b"));i.appendChild(el("div","hb","<u></u>"));row.appendChild(i);row.appendChild(el("em"));box.appendChild(row);row.style.setProperty("--pc",m.col)}
   if(row._h!==m.h+"|"+pr.sk){row._h=m.h+"|"+pr.sk;head(row.querySelector("canvas"),m.h,pr.sk)}
   row.querySelector("b").textContent=m.n+" · Nv "+(clamp(pr.lv,1,99)|0)+(pr.vc?" 🎙":"");var hp=clamp(pr.hp,0,1e5)/Math.max(1,clamp(pr.mx,1,1e5));row.querySelector("u").style.width=Math.round(hp*100)+"%";
   var s="",cls="";if(pr.st==="out"){s="FUERA";cls="out"}else if(pr.dn){s="CAÍDO "+(pr.dw|0)+"s";cls="dn"}else if(pr.pz){s="ELIGIENDO";cls="pz"}else if(now-m.seenT>4500){s="SIN SEÑAL";cls="lag"}else if(X.near&&NET.fr[k]===X.near){s="EN BOLA";cls="near"}
@@ -6983,7 +6993,7 @@ var css=document.createElement("style");css.textContent=
 ".lob2 .emrow{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin:0 0 10px}.lob2 .emrow .nav.emb{margin:0!important;padding:3px!important;display:flex;justify-content:center;box-shadow:0 2px 0 #0e0a24}.lob2 .emrow canvas{width:36px;height:36px;image-rendering:pixelated}.lob2 .bub.ic{padding:2px 3px;top:-26px}.lob2 .bub.ic canvas{width:36px;height:36px;image-rendering:pixelated;display:block}"+".lob2 .nav.rdy.on,.lob2 .nav.vbtn.on{border-color:#3dff7a!important;box-shadow:0 0 0 2px #3dff7a55}"+
 "@media(max-width:420px){.lob2 .plist{grid-template-columns:1fr}}"+
 "#hud .tmhud{position:absolute;top:104px;right:max(10px,env(safe-area-inset-right));display:flex;flex-direction:column;gap:4px;width:158px}#hud .tmhud .tr{display:flex;align-items:center;gap:6px;background:#120c2acc;border:1px solid #2a2150;border-left:3px solid var(--pc);border-radius:6px;padding:3px 6px 3px 4px}"+
-"#hud .tmhud canvas{width:40px;height:40px;image-rendering:pixelated;flex:none;margin:-8px -4px -8px -4px}#hud .tmhud .ti{flex:1;min-width:0}#hud .tmhud b{display:block;font-size:11px;color:var(--pc);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 0 #000}"+
+"#hud .tmhud canvas{width:48px;height:48px;image-rendering:pixelated;flex:none;margin:-10px -6px -12px -6px;background:radial-gradient(circle at 50% 60%,#2a2058 0 55%,transparent 56%)}#hud .tmhud .ti{flex:1;min-width:0}#hud .tmhud b{display:block;font-size:11px;color:var(--pc);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 0 #000}"+
 "#hud .tmhud .hb{height:5px;background:#1b1230;border:1px solid #000;margin-top:2px}#hud .tmhud .hb u{display:block;height:100%;background:#3dff7a;text-decoration:none}#hud .tmhud em{font-style:normal;font-size:9px;color:#b9b0e6;white-space:nowrap}"+
 "#hud .tmhud .tr.dn{border-color:#ff3d4d;animation:pulse .6s infinite}#hud .tmhud .tr.dn em{color:#ff3d4d}#hud .tmhud .tr.out{opacity:.5}#hud .tmhud .tr.lag em{color:#ffb02e}#hud .tmhud .tr.near em{color:#2cf5ff}#hud .tmhud .tr.dn .hb u{background:#ff3d4d}"+
 "#hud .downov{position:absolute;left:50%;top:70%;transform:translate(-50%,-50%);text-align:center;background:#1b1230dd;border:2px solid #ff3d4d;border-radius:10px;padding:8px 16px;pointer-events:none}#hud .downov b{display:block;font-size:20px;color:#ff3d4d}#hud .downov span{font-size:13px;color:#fff}"+
@@ -7210,10 +7220,29 @@ function grant(){var S=N.S;if(!S||!N.HEROES)return;S.owned=S.owned||{};var g=S.p
 function revoke(){var S=N.S;if(!S||!S.pruebaH||!S.pruebaH.length)return;S.pruebaH.forEach(function(id){if(S.owned&&id!=="nova")delete S.owned[id]});if(S.owned&&!S.owned[S.sel])S.sel="nova";S.pruebaH=[];try{N.save()}catch(e){}}
 function run(){if(PRUEBAS)grant();else revoke()}
 try{run()}catch(e){}
+
+/* ---------- Panel de pruebas ---------- */
+var PT=N.PT={god:0,lv:12};
+function startAt(i,boss){var S0=N.STAGES[i];if(!S0)return;try{N.R=null;N.debug.show("game");N.startRun({stage:i,hero:N.S.sel,risk:4,players:1})}catch(e){N.toast("No se pudo",String(e).slice(0,60));return}
+ var R=N.R;if(!R)return;if(boss){R.t=Math.max(0,(R.S.bossAt||600)-5);var oL=N.levelUp;N.levelUp=function(ch){N.applyChoice(ch[0])};var n=0,iv=setInterval(function(){if(N.R!==R||++n>60||R.P.lv>=PT.lv){clearInterval(iv);R.P.xp=0;setTimeout(function(){N.levelUp=oL;if(R.choosing&&N.R===R){R.P.xp=0}},700);return}R.P.xp+=Math.max(1,(R.P.need||40))},60)}
+ N.toast(boss?"Prueba de jefe":"Prueba de stage",(S0.bn||"Jefe")+" · "+S0.n)}
+var oU=N.update;N.update=function(dt){var R=N.R;if(PT.god&&R&&R.P&&!R.over){R.P.hp=R.P.max;R.P.down=false}return oU.apply(this,arguments)};
+var U=N.UI;if(U&&U.SCR){U.SCR.pruebas=function(u){var w=U.h("div","ptest");u.appendChild(w);w.appendChild(U.h("h1",null,"🧪 Panel de pruebas"));
+ w.appendChild(U.h("p","sub","Todo está abierto para probar con tus amigos. Elige un jefe y empiezas justo antes de que aparezca, ya con nivel "+PT.lv+"."));
+ var tg=U.h("div","ptog");w.appendChild(tg);
+ function tog(k,lab,sub){var b=U.btn((PT[k]?"✅ ":"⬜ ")+lab,"ptb"+(PT[k]?" on":""),function(){PT[k]=PT[k]?0:1;N.go("pruebas")},sub);tg.appendChild(b)}
+ tog("god","Inmortal","Nunca bajas de vida (para ver ataques con calma)");
+ tg.appendChild(U.btn("💰 +10,000 chips","ptb",function(){N.S.chips=(N.S.chips||0)+10000;N.save();N.toast("Listo","+10,000 chips para probar la tienda, el taller y las cápsulas")},"Para probar la tienda y el taller"));
+ tg.appendChild(U.btn("🎟️ +50 tiradas","ptb",function(){try{var G=N.GACHA&&N.GACHA.S?N.GACHA.S():null;if(G){G.f=(G.f||0)+50;N.save();N.toast("Listo","+50 fichas de cápsula")}else N.toast("Sin cápsulas","")}catch(e){}},"Fichas para las Cápsulas"));
+ w.appendChild(U.h("h3",null,"Pelear contra un jefe"));var g=U.h("div","pboss");w.appendChild(g);
+ N.STAGES.forEach(function(S0,i){var b=U.btn((S0.secret?"★ ":"")+(S0.bn||"Jefe"),"pbb"+(S0.secret?" sec":""),function(){startAt(i,true)},S0.n+((S0.w||1)===2?" · Mundo 2":"")+(S0.secret?" · secreto":""));var th=null;try{th=U.stageThumb?U.stageThumb(i,96):null}catch(e){}g.appendChild(b)});
+ w.appendChild(U.h("h3",null,"Jugar un stage desde el inicio"));var g2=U.h("div","pboss");w.appendChild(g2);
+ N.STAGES.forEach(function(S0,i){g2.appendChild(U.btn(S0.n,"pbb small",function(){startAt(i,false)},(S0.secret?"secreto":"Mundo "+(S0.w||1))))});
+ w.appendChild(U.back("menu"))}}
 var U=N.UI;if(U&&U.SCR&&U.SCR.menu){var oM=U.SCR.menu;U.SCR.menu=function(u){try{run()}catch(e){}var r=oM.apply(this,arguments);
- if(PRUEBAS)try{var w=u.querySelector(".menu3");if(w&&!u.querySelector(".prueba")){var b=document.createElement("div");b.className="prueba";b.textContent="🧪 Modo pruebas";u.appendChild(b)}}catch(e){}return r}}
+ if(PRUEBAS)try{var w=u.querySelector(".menu3");if(w&&!u.querySelector(".prueba")){var b=document.createElement("button");b.className="prueba";b.textContent="🧪 Panel de pruebas";b.onclick=function(){try{SFX.play("confirmar")}catch(e){}N.go("pruebas")};u.appendChild(b)}}catch(e){}return r}}
 if(U&&U.SCR&&U.SCR.heroes){var oH=U.SCR.heroes;U.SCR.heroes=function(){try{run()}catch(e){}return oH.apply(this,arguments)}}
-var css=document.createElement("style");css.textContent=".prueba{position:fixed;left:calc(8px + env(safe-area-inset-left));bottom:calc(8px + env(safe-area-inset-bottom));z-index:6;pointer-events:none;font:10px var(--px);color:#1b1230;background:#3dff7acc;padding:2px 8px;border-radius:6px;box-shadow:0 2px 0 #1f9e5a;white-space:nowrap}";document.head.appendChild(css);
+var css=document.createElement("style");css.textContent=".prueba{position:fixed;left:calc(8px + env(safe-area-inset-left));bottom:calc(8px + env(safe-area-inset-bottom));z-index:6;pointer-events:auto;cursor:pointer;border:0;font:12px var(--px);color:#1b1230;background:#3dff7a;padding:5px 10px;border-radius:6px;box-shadow:0 2px 0 #1f9e5a;white-space:nowrap}"+".ptest{max-width:760px;margin:0 auto;padding:10px 12px 30px}.ptest .ptog{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin:8px 0 14px}.ptest .nav.ptb{margin:0!important}.ptest .nav.ptb.on{border-color:#3dff7a!important}.ptest .pboss{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;margin:6px 0 14px}.ptest .nav.pbb{margin:0!important;text-align:left}.ptest .nav.pbb.sec{border-color:#ffd23c!important}.ptest .nav.pbb.small{font-size:14px;padding:8px 10px!important}";document.head.appendChild(css);
 })(N);
 
 
