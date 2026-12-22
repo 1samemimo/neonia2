@@ -1,4 +1,4 @@
-# NEONIA 2
+# NEONIA
 
 Juego tipo *survivors* en pixel art, cyberpunk mexicano. Se juega en el navegador, en compu o celular.
 
