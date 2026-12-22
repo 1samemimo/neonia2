@@ -5208,7 +5208,7 @@ var ST={};N.STORY=ST;
 var OP="op",NX="nx";
 var CH=[
  {id:"barrio",t:"Señal débil",
-  pre:[[OP,"¿Me escuchas? Aquí Radio Faro, en la frecuencia que NEONIA todavía no encuentra."],[OP,"Desde el Apagón, la ciudad escupe bugs por cada bache. El Barrio Neón es el primero en caer."],[OP,"Aguanta diez minutos y saca lo que sea que esté debajo del asfalto. Yo te guío."]],
+  pre:[[OP,"¿Me escuchas? Soy Elizabeth, de Radio Faro, en la frecuencia que NEONIA todavía no encuentra."],[OP,"Desde el Apagón, la ciudad escupe bugs por cada bache. El Barrio Neón es el primero en caer."],[OP,"Aguanta diez minutos y saca lo que sea que esté debajo del asfalto. Yo te guío."]],
   mid:[OP,"Los bugs no atacan al azar. Alguien les está dando órdenes."],boss:[NX,"ERROR DETECTADO EN EL BARRIO. INICIANDO LIMPIEZA."],
   frag:["Semáforos","Recuerdo cuando mi único trabajo era cambiar los semáforos a tiempo. Nadie me daba las gracias, y estaba bien."]},
  {id:"tianguis",t:"Mercado de sombras",
@@ -5266,9 +5266,9 @@ var CH=[
  {id:"nucleo",t:"Núcleo",
   pre:[[OP,"Llegaste al núcleo. Traes casi todas sus memorias contigo."],[OP,"No tienes que destruirla. Solo tienes que hacer que recuerde."],[NX,"Si recuerdo, va a doler."]],
   mid:[OP,"Ya casi. Escucha su voz: cada vez suena menos a máquina."],boss:[NX,"¿Quién… soy?"],
-  frag:["Radio Faro","La voz de la radio era yo: la parte de mí que no se apagó. Gracias por traerme de vuelta a casa."]}];
+  frag:["Elizabeth","Elizabeth, la voz de la radio, era yo: la parte de mí que no se apagó. Gracias por traerme de vuelta a casa."]}];
 ST.CH=CH;
-var WHO={op:{n:"RADIO FARO · 104.9",c:"#2cf5ff"},nx:{n:"NEONIA.EXE",c:"#ff3d6d"}};
+var WHO={op:{n:"ELIZABETH · RADIO FARO",c:"#2cf5ff"},nx:{n:"NEONIA.EXE",c:"#ff3d6d"}};
 function S(){var s=N.S.story;if(!s||typeof s!=="object")s=N.S.story={pre:{},frag:{}};s.pre=s.pre||{};s.frag=s.frag||{};return s}
 ST.idx=function(id){for(var i=0;i<CH.length;i++)if(CH[i].id===id)return i;return-1};
 ST.count=function(){var s=S(),n=0;CH.forEach(function(c){if(s.frag[c.id])n++});return n};
@@ -5449,7 +5449,7 @@ function openDrop(d){var R=N.R,G=N.G,P=R.P;SFX.play("cofre");G.shake(3);G.burst(
  radio(["¡Eso! Úsalo bien.","Paquete abierto. Sigue moviéndote.","Bien hecho. Te mando otro cuando pueda."][Math.floor(Math.random()*3)])}
 
 function pick(){var R=N.R,OV=document.getElementById("ov");if(!OV)return;R.paused=true;SFX.duck(true);SFX.play("cofre");var ks=Object.keys(FREQ).sort(function(){return Math.random()-.5}).slice(0,3);
- var d=document.createElement("div");d.className="res antx";d.innerHTML="<h2>Antena hackeada</h2><p class='sub'>Radio Faro te pasa una frecuencia. Elige una.</p>";var row=document.createElement("div");row.className="antr";
+ var d=document.createElement("div");d.className="res antx";d.innerHTML="<h2>Antena hackeada</h2><p class='sub'>Elizabeth te pasa una frecuencia. Elige una.</p>";var row=document.createElement("div");row.className="antr";
  function choose(k){if(!d.isConnected)return;d.remove();R.paused=false;SFX.duck(false);SFX.play("elegir");C.buff(k,FREQ[k])}
  ks.forEach(function(k,i){var F=FREQ[k],b=document.createElement("button");b.type="button";b.className="nav antc";b.style.setProperty("--c",F.c);b.innerHTML="<i></i><b>"+F.n+"</b><span>"+F.d+"</span><small>"+(i+1)+"</small>";b.onclick=function(){choose(k)};row.appendChild(b)});
  d.appendChild(row);OV.appendChild(d);d._pick=function(i){if(ks[i])choose(ks[i])};setTimeout(function(){var f=d.querySelector(".antc");if(f)f.focus({preventScroll:true})},60)}
@@ -5638,7 +5638,7 @@ SCR.objetos=function(u){var w=h("div","objS");u.appendChild(w);w.appendChild(h("
   else if(cur==="pas")Object.keys(N.PASS).forEach(function(id){var Pp=N.PASS[id],evs=Object.keys(N.EVO).filter(function(k){return N.EVO[k].p===id&&N.WEAP[k]}).map(function(k){return N.WEAP[k].n});box.appendChild(card("",icon({k:"p",id:id},36),Pp.n,"Hasta nivel 5",Pp.d,evs.length?"<small>★ Evoluciona: "+evs.join(", ")+"</small>":""))});
   else if(cur==="fus"){box.appendChild(h("p","objh","Dos armas en nivel 6 o más se funden en un cofre. Liberan un espacio, disparan las dos y ganan un efecto según el tipo de la segunda."));var F=N.FUSFX||{};Object.keys(F).forEach(function(k){box.appendChild(card("",null,F[k][0]+" "+({chain:"Eléctrica",boom:"Explosiva",burn:"Ardiente",stun:"Aturdidora"}[k]||k),"",F[k][1]))})}
   else if(cur==="calle")PICK.forEach(function(p){box.appendChild(card("",pickIc(p[0]),p[1],"",p[2]))});
-  else if(cur==="freq"){box.appendChild(h("p","objh","Hackea una antena pirata y Radio Faro te deja elegir una de tres."));var FQ=N.CITY&&N.CITY.FREQ||{};Object.keys(FQ).forEach(function(k){var d=card("freq",null,FQ[k].n,FQ[k].t+" s",FQ[k].d);d.style.setProperty("--c",FQ[k].c);box.appendChild(d)})}
+  else if(cur==="freq"){box.appendChild(h("p","objh","Hackea una antena pirata y Elizabeth te deja elegir una de tres."));var FQ=N.CITY&&N.CITY.FREQ||{};Object.keys(FQ).forEach(function(k){var d=card("freq",null,FQ[k].n,FQ[k].t+" s",FQ[k].d);d.style.setProperty("--c",FQ[k].c);box.appendChild(d)})}
   else if(cur==="ev")EVT.forEach(function(e){box.appendChild(card("",null,e[0],"Evento",e[1]))})}
  draw();w.appendChild(back("menu"))};
 })(N);
@@ -6868,8 +6868,9 @@ var oR=N.results;N.results=function(win){var R=N.R,d=null;try{if(R&&R.P&&!R.show
 
 /* NEONIA · Novedades: la primera vez que abres una versión nueva, una tarjeta te cuenta qué cambió (para los cuates que regresan). */
 (function(N){"use strict";
-var VER="21 dic 2026 · d",U=N.UI,h=U.h,btn=U.btn;
-var LIST=[["🌟","La Vecindad Neón","El menú y la portada ahora son una escena viva: azotea, papel picado, gato, tren elevado y cohetes. Cada botón es un local con su toldo."],
+var VER="21 dic 2026 · e",U=N.UI,h=U.h,btn=U.btn;
+var LIST=[["🎙️","Elizabeth en la radio","La voz de Radio Faro ya tiene nombre: Elizabeth te guía desde el 104.9."],
+ ["🌟","La Vecindad Neón","El menú y la portada ahora son una escena viva: azotea, papel picado, gato, tren elevado y cohetes. Cada botón es un local con su toldo."],
  ["👑","Todos los jefes, de nuevo","Los 15 jefes y los 3 amigos tienen mecánica, arena, frases e historia propias. Badbuncio y su presión de hidrógeno, Mia y el hype del chat, Saúl y su calor de Mérida."],
  ["🐜","Cada jefe con su gente","En cada pelea solo salen esbirros de ese jefe: caballas y técnicos, el chat de Mia, aluxes e iguanas… Los minijefes también traen a los suyos y los demás bugs huyen."],
  ["🌟","Talentos por héroe","En nivel 6 y 12 eliges 1 de 2 talentos que solo tiene ese héroe. Son 56 en total y cambian cómo pelea."],
@@ -7692,16 +7693,16 @@ D.saul={n:"Saúl",spd:40,th:[.66,.33],hp:.85,sig:"bomba",line:["Ola. Ba, orita t
    LORE, INTROS, FASES Y FINAL
    ===================================================================================== */
 var LORE={
- badbuncio:{radio:"Radio Faro 104.9: Badbuncio llenó la vieja pista de tanques de hidrógeno. Dice que casi no explotan. Si la presión llega al 100 %… mejor corre.",
-  yo:"El hidrógeno se escapa hasta de un tanque cerrado",win:"Pues ni modo. Oke. Me voy a dormir",out:"Radio Faro: la pista ya le da luz al barrio… y Badbuncio está roncando en la meta.",rage:"¡Íjoles! ¡Póngase a jalar!",
+ badbuncio:{radio:"Aquí Elizabeth, en el 104.9. Badbuncio llenó la vieja pista de tanques de hidrógeno. Dice que casi no explotan. Si la presión llega al 100 %… mejor corre.",
+  yo:"El hidrógeno se escapa hasta de un tanque cerrado",win:"Pues ni modo. Oke. Me voy a dormir",out:"La pista ya le da luz al barrio… y Badbuncio está roncando en la meta.",rage:"¡Íjoles! ¡Póngase a jalar!",
   cx:"Ingeniero en energía y caballa de carreras. Desde el Apagón le da luz al barrio con turbinas e hidrógeno. Habla poquito, duerme en cualquier lado y siempre te lo explica con una gráfica.",
   tau:["Aja","Oke","Mimimi","Ayándale","Ya veremos","Miau","Ay, ijito","Em… sí","Casi casi mini explota"],hur:["Pues ni modo","Ay, ijito","Uyuyuy","Aja. Te dije"]},
- mia:{radio:"Radio Faro 104.9: en el Apagón, la única señal que no se cayó fue el stream de Mia. Hoy eres su invitado… y el chat manda.",
-  yo:"Si poso bonitooo… no me vayan a clipear",win:"¡Abandonooo! Es dramita… Descansaaa",out:"Radio Faro: récord de viewers en NEONIA. Mia sigue pidiendo perdón por el martillazo.",rage:"¡Nonononono, todavía nooo!",
+ mia:{radio:"Aquí Elizabeth, en el 104.9. En el Apagón, la única señal que no se cayó fue el stream de Mia. Hoy eres su invitado… y el chat manda.",
+  yo:"Si poso bonitooo… no me vayan a clipear",win:"¡Abandonooo! Es dramita… Descansaaa",out:"Récord de viewers en NEONIA. Mia sigue pidiendo perdón por el martillazo.",rage:"¡Nonononono, todavía nooo!",
   cx:"La streamer que mantuvo conectada a NEONIA durante el Apagón. Dulcísima: te pide perdón mientras te pega. Lo que dibuja cobra vida, y si la clipeas se congela de pena.",
   tau:["¡Sipiii!","¡Vavavavava!","qwq","Weno, weno","Ala maeee","¡Siiiii!","Es dramitaaa"],hur:["¡Perdóooon, no te preocupes!","¡Ay, perdóooon! qwq","Nonononono, ¿estás bieeen?"]},
- saul:{radio:"Radio Faro 104.9: 40 grados a medianoche. Llegó Saúl de Mérida y se trajo el clima en la maleta. Si te gana el calor, busca un cenote.",
-  yo:"Vente, vente, ta rico el calorcito",win:"Nooo bro… gg. Una más y ya",out:"Radio Faro: bajó a 35 grados. Saúl dice que ya refrescó y que la revancha es a las tres de la mañana.",rage:"Íjole… ¡la última y ya!",
+ saul:{radio:"Aquí Elizabeth, en el 104.9. Hay 40 grados a medianoche. Llegó Saúl de Mérida y se trajo el clima en la maleta. Si te gana el calor, busca un cenote.",
+  yo:"Vente, vente, ta rico el calorcito",win:"Nooo bro… gg. Una más y ya",out:"Bajó a 35 grados. Saúl dice que ya refrescó y que la revancha es a las tres de la mañana.",rage:"Íjole… ¡la última y ya!",
   cx:"De Mérida, pelo chino y guayabera impecable. Escribe rapidito, presume el gym y juega rankeadas hasta la madrugada. Trajo aluxes, iguanas, marquesitas y todo el calor yucateco.",
   tau:["Simón","God","xddd","Ta muy god Mérida","Vente, vente","Ba","Hoy tocó pierna","Una más y ya"],hur:["gg","Ba, qué god","xddd","Orita te curas"]}};
 var ZN={badbuncio:[null,["La Pista","¡Póngase a jalar! Busca el carril LIBRE"],["La Cima","Modo bot: más hidrógeno, menos freno"]],
