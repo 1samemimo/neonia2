@@ -4989,6 +4989,7 @@ function layer(W,H,top,col,win,seed,signs){var c=document.createElement("canvas"
   x+=bw+Math.floor(r()*3)}
  return{c:c,s:S}}
 function build(W,H){L={far:layer(W,Math.floor(H*.78),.35,"#160c2c",.08,11,false),mid:layer(W,Math.floor(H*.84),.3,"#0f0820",.14,23,true),near:layer(W,Math.floor(H*.9),.2,"#07040f",.05,37,true)};KW=W;KH=H}
+var RF=null;
 function drawLayer(g,Ly,off,yb,t,W){var w=Ly.c.width/2,o=((off%w)+w)%w;g.drawImage(Ly.c,-o,yb-Ly.c.height);g.drawImage(Ly.c,w-o,yb-Ly.c.height);
  if(typeof ST==="undefined")return;Ly.s.forEach(function(s){var on=Math.sin(t*(2+s.ph)+s.ph*7)>-.85||Math.floor(t*12+s.ph)%7;if(!on)return;[0,w].forEach(function(k){var x=s.x-o+k,y=yb-Ly.c.height+s.y;if(x<-40||x>W+4)return;g.globalAlpha=.25;g.fillStyle=s.c;g.fillRect(x-2,y-2,s.t.length*4+4,9);g.globalAlpha=1;ST.txt(g,s.t,x,y,s.c)})})}
 var oT=N.renderTitle;
@@ -5002,7 +5003,7 @@ N.renderTitle=function(t){var g=N.g,W=N.LW,H=N.LH;if(!g)return oT&&oT.apply(this
  var sb=Math.floor(H*.8);drawLayer(g,L.far,t*4,sb-12,t,W);g.fillStyle="rgba(90,30,90,.25)";g.fillRect(0,sb-40,W,30);drawLayer(g,L.mid,t*9,sb-4,t,W);drawLayer(g,L.near,t*18,sb+2,t,W);
  /* calle mojada con reflejos */
  g.fillStyle="#08050f";g.fillRect(0,sb,W,H-sb);g.fillStyle="#1a1030";g.fillRect(0,sb,W,1);
- for(var ry=0;ry<H-sb;ry++){var sy=sb-1-ry*2;if(sy<0)break;var sh=Math.round(Math.sin(t*3+ry*.7)*1.5);g.globalAlpha=.32*(1-ry/(H-sb));g.drawImage(g.canvas,0,sy,W,1,sh,sb+1+ry,W,1)}g.globalAlpha=1;
+ var rh=Math.min(sb,(H-sb)*2);if(!RF||RF.width!==W||RF.height!==rh){RF=document.createElement("canvas");RF.width=W;RF.height=rh}var rg=RF.getContext("2d");rg.globalCompositeOperation="copy";rg.drawImage(g.canvas,0,sb-rh,W,rh,0,0,W,rh);for(var ry=0;ry<H-sb;ry++){var sy=rh-1-ry*2;if(sy<0)break;var sh=Math.round(Math.sin(t*3+ry*.7)*1.5);g.globalAlpha=.32*(1-ry/(H-sb));g.drawImage(RF,0,sy,W,1,sh,sb+1+ry,W,1)}g.globalAlpha=1;
  for(var lx=0;lx<W;lx+=24){g.fillStyle="rgba(255,210,60,.35)";g.fillRect(((lx-t*30)%W+W)%W,sb+Math.floor((H-sb)*.55),10,1)}
  /* Nova cruzando */
  if(N.heroF){var fr=Math.floor(t*12)%8,src=(function(){N.SPR_BIG=1;var q=N.heroF("nova","run",fr);N.SPR_BIG=0;return q})();if(src){var nx=Math.floor(((t*42)%(W+120))-60),ny=Math.floor(H*.95);g.drawImage(src,nx-Math.floor(src.width/2),ny-src.height);g.globalAlpha=.22;g.save();g.translate(nx,ny);g.scale(1,-1);g.drawImage(src,-Math.floor(src.width/2),-src.height);g.restore();g.globalAlpha=1}}
