@@ -222,7 +222,7 @@ function enorme(R){var b=R&&R.boss;return!!(b&&!b.dead&&b._s&&b._s._ho)}
 function frente(g,t,Q,lado){var E=cur;g.save();if(lado){g.beginPath();if(lado<0)g.rect(rd(Q.x)-900,rd(Q.y)-900,1800,900);else g.rect(rd(Q.x)-900,rd(Q.y),1800,900);g.clip()}g.translate(rd(Q.x-E.x),rd(Q.y-E.y));try{E.l.f(g,t,E,E.x,E.y,E.r,E.ry,Q)}catch(x){if(!EA.err){EA.err=String(x&&x.stack||x);console.error("escenario",x)}}g.restore()}
 B.drawTop=function(g,t){var R=N.R,Q=R&&R.arena;if(!Q||!Q.esc||!cur)return oT.apply(this,arguments);if(EA.cub<.6||!cur.l.f)return;frente(g,t,Q,enorme(R)?1:0)};
 /* letreros, papel picado y focos del mapa no se asoman sobre el escenario */
-var oRn=N.render;N.render=function(t){var R=N.R,m=R&&R.map;if(!m||!EA.vivo||EA.cub<.55||N.scr!=="game")return oRn.apply(this,arguments);var a=m.anims,b=m.animsTop,c=m.lights;m.anims=[];m.animsTop=[];m.lights=[];try{return oRn.apply(this,arguments)}finally{m.anims=a;m.animsTop=b;m.lights=c}};
+var oRn=N.render;N.render=function(t){var R=N.R,m=R&&R.map;if(!m||!EA.vivo||EA.cub<.55||N.scr!=="game")return oRn.apply(this,arguments);var a=m.anims,b=m.animsTop,c=m.lights,d=m.top;m.anims=[];m.animsTop=[];m.lights=[];m.top=[];try{return oRn.apply(this,arguments)}finally{m.anims=a;m.animsTop=b;m.lights=c;m.top=d}};
 /* luces del mapa apagadas debajo del escenario; el escenario trae las suyas */
 var oSR=N.startRun;N.startRun=function(){if(EA.m)try{destapa(EA.m)}catch(e){}EA.vivo=0;EA.cub=0;cur=null;return oSR.apply(this,arguments)};
 /* la gente y los bichos de la calle no se meten a la pelea */

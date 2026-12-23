@@ -626,7 +626,7 @@ var oU=N.update;N.update=function(dt){var R=N.R,t0=R?R.t:0;oU.apply(this,argumen
 /* dibujo */
 var oDA=N.MAP.drawAnims;N.MAP.drawAnims=function(g,t,top){var r=oDA?oDA.apply(this,arguments):undefined;try{draw(g,t,!!top)}catch(x){warn(x)}return r};
 function draw(g,t,top){var R=N.R;if(!R||N.scr!=="game")return;var b=R.boss&&!R.boss.dead?R.boss:null,Q=R.arena;
- if(!top&&b&&Q&&ART[b.bid]&&Q.t>.6&&!(Q.end>0)){g.save();g.globalAlpha=cl((Q.t-.6)/.6,0,1);ART[b.bid](g,Q,t);g.restore()}
+ if(!top&&b&&Q&&ART[b.bid]&&!(N.ESC&&/\d$/.test(N.ESC.de(b)||""))&&Q.t>.6&&!(Q.end>0)){g.save();g.globalAlpha=cl((Q.t-.6)/.6,0,1);ART[b.bid](g,Q,t);g.restore()}
  if(b&&MECH[b.bid]&&MECH[b.bid].draw)MECH[b.bid].draw(g,b,t,top);
  drawH(g,t,top);
  if(top){tells(g,t);if(J.bye)bubble(g,J.bye.x,J.bye.y,J.bye.txt,J.bye.t)}}
