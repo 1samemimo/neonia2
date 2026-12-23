@@ -1,0 +1,54 @@
+/* NEONIA · JEFES AL HILO: los 16 jefes seguidos, cada uno en su casa. Entre pelea y pelea hay un descanso: un vecino te ofrece tres ayudas y escoges una.
+   Tu equipo viaja contigo. Se guarda tu mejor racha y, si la completas, tu mejor tiempo. */
+(function(N){"use strict";
+var F=Math.floor,U=N.UI,h=U.h,btn=U.btn,HL=N.ALHILO={v:1,err:null},P0=null;
+function warn(e){if(!HL.err){HL.err=String(e&&e.stack||e);console.warn("alhilo",e)}}
+function S(){var s=N.S.hilo;if(!s||typeof s!=="object")s=N.S.hilo={b:0,t:0,n:0,p:0};return s}HL.S=S;
+function ruta(){var L=[];N.STAGES.forEach(function(q,i){if(!q.secret&&q.boss)L.push(i)});return L}HL.ruta=ruta;
+function esc(s){return String(s).replace(/[<>&]/g,"")}
+function nj(i){return N.NOM(N.STAGES[i].bn||"")}
+function mmss(t){t=F(t);return F(t/60)+":"+("0"+t%60).slice(-2)}
+HL.juega=function(id){var L=ruta();P0={id:id||N.S.sel,i:0,L:L,t:0,snap:null,sub:7,cd:1,dmg:1,beat:Object.assign({},N.S.beat)};S().n++;N.save();va()};
+function va(){var H=P0;N.go("game",function(){HL.sig=H;N.startRun({stage:H.L[H.i],hero:H.id,risk:1,players:1,pacts:[]})})}
+var oS=N.startRun;N.startRun=function(o){var H=HL.sig;HL.sig=null;if(!H)return oS.apply(this,arguments);o.daily="alhilo";var r=oS.apply(this,arguments),R=N.R;if(!R)return r;R.daily=null;
+ try{R.hilo=H;R.bossCalled=1;R.miniCalled=1;R.evAt=[];R.eliteAt=[];R.posaT=[];R.noLot=1;R.sinBugs=1;R.t=600;R.wonOnce=0;if(H.snap){var s=H.snap;s.t=600;N.RESUME.apply(s);R.t=600;R.P.inv=1.5}H.w8=1.4;H.fa="arma";N.banner("Jefe "+(H.i+1)+" de "+H.L.length,nj(H.L[H.i])+(H.i?"":". Primero arma tu equipo"))}catch(e){warn(e)}return r};
+var oU=N.update;N.update=function(dt){var r=oU.apply(this,arguments),R=N.R,H=R&&R.hilo;if(!H||R.paused||R.choosing||R.over)return r;try{
+  if(H.fa==="arma"){if((H.w8-=dt)>0)return r;if(H.sub>0){H.sub--;H.w8=.35;R.P.xp=R.P.xpN;return r}H.fa="pelea";N.BOSS.spawn(R.S.boss,false);H.t1=0}
+  else if(H.fa==="pelea"){if(R.boss&&!R.boss.dead){H.t+=dt;H.t1+=dt}if(R.won&&H.fa==="pelea"){H.fa="gano";N.S.beat=Object.assign({},H.beat);N.save()}}}catch(e){warn(e)}return r};
+var oM=N.pasMul;N.pasMul=function(P,o){if(oM)oM.apply(this,arguments);var H=N.R&&N.R.hilo;if(H){o.cd*=H.cd;o.dmg*=H.dmg}};
+if(N.RESUME&&N.RESUME.save){}
+/* ---------- descanso ---------- */
+var AY=[{id:"suadero",q:"chela",n:"Suadero con todo",d:"Recuperas 60 % de tu vida",l:"Siéntese. Los jefes no se van a ningún lado.",f:function(H){H.snap.hp=Math.min(H.snap.max,H.snap.hp+H.snap.max*.6)}},
+ {id:"mejoras",q:"tecnico",n:"Caja de herramientas",d:"Dos mejoras más antes de pelear",l:"No es mía. Pero nadie ha preguntado.",f:function(H){H.sub+=2}},
+ {id:"cofre",q:"chamaco",n:"Lo que me encontré",d:"Un cofre junto a ti al llegar",l:"Pesa. A lo mejor trae algo bueno.",f:function(H){H.cofre=1}},
+ {id:"cafe",q:"mama",n:"Café de olla",d:"+20 % de vida máxima",l:"Mi hijo dice que con uno basta. Llévese dos.",f:function(H){var k=Math.round(H.snap.max*.2);H.snap.max+=k;H.snap.hp+=k}},
+ {id:"parche",q:"don",n:"Rosca de fusible",d:"Una revivida",l:"Es de los buenos. Aguanta un trancazo.",f:function(H){H.snap.rev=(H.snap.rev||0)+1}},
+ {id:"cumbia",q:"joven",n:"Cumbia rebajada al revés",d:"Tus armas van 8 % más rápido",l:"Si se te pega el ritmo, ya no se te quita.",f:function(H){H.cd*=.92}},
+ {id:"pintura",q:"senora",n:"Bendición y pellizco",d:"Pegas 10 % más fuerte",l:"Váyase con cuidado y pegue recio.",f:function(H){H.dmg*=1.1}}];HL.AY=AY;
+function descanso(R){var H=R.hilo,ya=H.i,L=H.L;R.paused=true;R.shown=1;R.over=true;H.snap=N.RESUME.pack(R);H.snap.hp=Math.min(H.snap.max,R.P.hp+R.P.max*.2);H.snap.pacts=[];H.snap.lot=[];H.i++;var s=S(),rec=H.i>s.b;if(rec){s.b=H.i;N.S.chips+=40;N.S.earned=(N.S.earned||0)+40}N.S.chips+=60;N.S.earned=(N.S.earned||0)+60;N.save();H.sub=1;
+ if(H.i>=L.length)return fin(R,true);
+ U.OV.innerHTML="";N.onLvlKey=null;var d=h("div","res hlR");d.appendChild(h("small","hisk","Jefes al hilo · "+H.i+" de "+L.length+(rec?" · ¡tu mejor racha!":"")));d.appendChild(h("h2",null,esc(nj(L[ya]))+" cayó"));var br=h("div","hlB");L.forEach(function(q,i){br.appendChild(h("i",i<H.i?"ok":i===H.i?"va":""))});d.appendChild(br);
+ d.appendChild(h("p","sub","En "+mmss(H.t1)+". Sigue <b>"+esc(nj(L[H.i]))+"</b> en "+esc(N.STAGES[L[H.i]].n)+".<br>Escoge una ayuda:"));
+ var P=AY.slice(),G=[];if(H.snap.hp>H.snap.max*.85)P=P.filter(function(a){return a.id!=="suadero"});while(G.length<3&&P.length)G.push(P.splice(F(Math.random()*P.length),1)[0]);if(H.snap.hp<H.snap.max*.45&&!G.some(function(a){return a.id==="suadero"}))G[0]=AY[0];
+ var row=h("div","hlA");d.appendChild(row);G.forEach(function(a){var b=btn("","hlC",function(){try{a.f(H)}catch(e){warn(e)}SFX.play("cofre");U.OV.innerHTML="";N.R=null;P0=H;va()}),c=document.createElement("canvas");c.width=c.height=64;if(N.GENTE)c.getContext("2d").drawImage(N.GENTE.busto(a.q,0),0,0);b.appendChild(c);b.appendChild(h("span",null,"<b>"+a.n+"</b><em>"+a.d+"</em><small>«"+a.l+"»</small>"));row.appendChild(b)});
+ var x=btn("Cobrar y salir","",function(){U.OV.innerHTML="";N.R=null;N.go("menu")},"Tus chips ya son tuyos");d.appendChild(x);U.OV.appendChild(d);SFX.music("menu")}
+function fin(R,ok){var H=R.hilo,s=S(),n=H.i,L=H.L,ch=n*60;R.over=true;R.paused=true;R.shown=1;N.S.beat=Object.assign({},H.beat);if(ok){N.S.chips+=2000;ch+=2000;if(!s.t||H.t<s.t)s.t=Math.round(H.t);N.S.titles=N.S.titles||{};N.S.titles.alhilo=1}try{if(n>=5)N.unlock("hilo5");if(n>=10)N.unlock("hilo10");if(ok)N.unlock("hilo16")}catch(e){}N.save();U.OV.innerHTML="";N.onLvlKey=null;SFX.play(ok?"victoria":"derrota");
+ var d=h("div","res hlR "+(ok?"win":"lose"));d.appendChild(h("small","hisk","Jefes al hilo"));d.appendChild(h("h2",null,ok?"¡Todos cayeron!":n?n+(n===1?" jefe":" jefes")+" al hilo":"Te tumbó el primero"));var br=h("div","hlB");L.forEach(function(q,i){br.appendChild(h("i",i<n?"ok":i===n?"mal":""))});d.appendChild(br);
+ d.appendChild(h("p","sub",(ok?"Los "+L.length+" en "+mmss(H.t)+" de pelea.":"Te tumbó "+esc(nj(L[n]))+".")+"<br>Tu mejor racha: <b>"+s.b+" de "+L.length+"</b>"+(s.t?" · mejor tiempo "+mmss(s.t):"")+"<br>+"+ch.toLocaleString("es-MX")+" chips"));
+ var row=h("div","rrow");row.appendChild(btn("Otra vez","big prim",function(){U.OV.innerHTML="";N.R=null;HL.juega(H.id)}));row.appendChild(btn("Menú","",function(){U.OV.innerHTML="";N.R=null;N.go("menu")}));d.appendChild(row);U.OV.appendChild(d)}
+var oR=N.results;N.results=function(win){var R=N.R,H=R&&R.hilo;if(H){if(R.shown)return;if(R.won&&!(R.P.hp<=0)&&H.fa==="gano")descanso(R);else fin(R,false);return}return oR.apply(this,arguments)};
+var oI=N.infAsk;N.infAsk=function(){if(N.R&&N.R.hilo){N.results(true);return}return oI.apply(this,arguments)};
+/* al llegar: el cofre que escogiste */
+var oU2=N.update;N.update=function(dt){var r=oU2.apply(this,arguments),R=N.R,H=R&&R.hilo;if(H&&H.cofre&&!R.paused&&!R.choosing&&H.fa==="arma"){H.cofre=0;H.w8=2.6;N.G.drop("chest",R.P.x+34,R.P.y+4,5)}return r};
+if(N.TITLES)N.TITLES.push({id:"alhilo",n:"Los tumbó a todos"});
+if(N.ACH)N.ACH.push(["hilo5","Cinco al hilo","Vence a 5 jefes seguidos en Jefes al hilo.",300],["hilo10","Diez al hilo","Vence a 10 jefes seguidos en Jefes al hilo.",800],["hilo16","De corrido","Vence a todos en Jefes al hilo.",3000]);
+/* ---------- pantalla ---------- */
+U.SCR.alhilo=function(u){SFX.music("menu");var s=S(),L=ruta(),w=h("div","hlS");u.appendChild(w);w.appendChild(h("h1",null,"Jefes al hilo"));w.appendChild(h("p","hiI","Los <b>"+L.length+" jefes</b> seguidos, cada uno en su zona. Entre peleas descansas y un vecino te echa la mano. Tu equipo viaja contigo."+(s.b?"<br>Tu mejor racha: <b>"+s.b+" de "+L.length+"</b>"+(s.t?" · mejor tiempo <b>"+mmss(s.t)+"</b>":""):"")));
+ var g=h("div","hlG");w.appendChild(g);L.forEach(function(q,i){var S0=N.STAGES[q],b=h("div","hlJ"+(i<s.b?" ok":"")),c=document.createElement("canvas");c.width=72;c.height=44;var x=c.getContext("2d");x.fillStyle="#0d0820";x.fillRect(0,0,72,44);if(N.FOTO)N.FOTO(S0.id,function(im){x.drawImage(im,108,59,72,44,0,0,72,44);if(i>=s.b){x.fillStyle="rgba(8,4,20,.55)";x.fillRect(0,0,72,44)}});b.appendChild(c);b.appendChild(h("span",null,"<em>"+(i+1)+"</em>"+esc(nj(q))));g.appendChild(b)});
+ w.appendChild(h("h3",null,"Tu héroe"));var row=h("div","hiF");w.appendChild(row);N.HEROES.forEach(function(H0){if(!N.S.owned[H0.id])return;var b=btn("",H0.id===N.S.sel?"on":"",function(){N.S.sel=H0.id;N.save();SFX.play("elegir");U.show("alhilo")});b.setAttribute("aria-label",H0.id);b.appendChild(U.heroCanvas(H0.id,48,"idle"));row.appendChild(b)});
+ w.appendChild(btn("¡Que pase el primero!","big prim posaJ",function(){HL.juega(N.S.sel)}));w.appendChild(U.back("menu"));var on=row.querySelector(".on");if(on)row.scrollLeft=on.offsetLeft-row.clientWidth/2+on.offsetWidth/2};
+var oMe=U.SCR.menu;U.SCR.menu=function(u){var r=oMe.apply(this,arguments);try{var F0=u.querySelector(".m3foot"),pa=u.querySelector(".paB");if(F0){var s=S(),b=btn("","paB hlM",function(){SFX.play("elegir");N.go("alhilo")});if(N.icoUI)b.appendChild(N.icoUI({k:"o",id:"nada"},24)&&U.pxIcon?U.pxIcon("logros"):document.createElement("i"));b.appendChild(h("span",null,"Jefes al hilo"+(s.b?" · "+s.b+"/"+ruta().length:"")));var d=h("div","m3duo b");F0.insertAdjacentElement("beforebegin",d);d.appendChild(b);if(pa)d.appendChild(pa)}}catch(e){warn(e)}return r};
+var st=document.createElement("style");st.textContent=".hlS{max-width:720px;margin:0 auto}.hlG{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}.hlJ{background:#17122e;padding:5px;display:flex;flex-direction:column;gap:4px;min-width:0}.hlJ canvas{width:100%;image-rendering:pixelated;display:block}.hlJ span{font-size:12px;line-height:1.2;color:#cfc8f4}.hlJ em{font:13px var(--px);font-style:normal;color:#ff9ae4;margin-right:4px}.hlJ.ok{box-shadow:inset 0 -3px 0 #3dff7a}.hlJ.ok span{color:#fff}@media(min-width:760px){.hlG{grid-template-columns:repeat(8,1fr)}}"
++".hlR{text-align:center}.hlB{display:flex;gap:4px;justify-content:center;flex-wrap:wrap;margin:6px 0 10px}.hlB i{width:14px;height:14px;background:#2a2148;box-shadow:0 0 0 2px #07050e}.hlB i.ok{background:#3dff7a}.hlB i.va{background:#ffd23c;animation:hisv .7s steps(2) infinite}.hlB i.mal{background:#ff3d4d}.hlA{display:grid;gap:8px;margin:8px 0 12px}#ui button.hlC,#ov button.hlC{display:grid;grid-template-columns:72px 1fr;gap:10px;align-items:center;text-align:left;margin:0;padding:6px 12px 6px 6px;width:100%;box-sizing:border-box}.hlC canvas{width:64px;height:64px;image-rendering:pixelated}.hlC b{display:block;font:18px var(--px);color:#ffe27a}.hlC em{display:block;font-style:normal;font-size:14px;color:#fff;margin:2px 0}.hlC small{display:block;font-size:12.5px;color:#b8aee0!important}@media(min-width:760px){.hlA{grid-template-columns:repeat(3,1fr)}}"
++"#ui .m3duo.b{margin:8px 0 0}#ui .m3duo.b button.paB{margin:0;width:100%;padding:9px 6px;gap:8px}#ui .m3duo.b .paB span{font-size:15px}";document.head.appendChild(st);
+})(N);
