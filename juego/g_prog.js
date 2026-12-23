@@ -54,7 +54,7 @@ G.tick=function(dt){var R=R_();if(!R||!R.P||R.paused||R.choosing)return;var P=R.
  R.pgT=(R.pgT||0)-dt;if(R.pgT>0)return;R.pgT=3;
  var gap=G.target(R.t)-P.lv,dom=hits30()===0&&R.t>60&&P.hp>P.max*.8,m=1+.08*gap+(struggle()?.12:0)-(dom?.06:0);m=Math.max(.7,Math.min(1.45,m));
  R.xpAI=R.xpAI==null?m:R.xpAI+(m-R.xpAI)*.5;
- if(R.xpAI>1.15&&!R.pgSaid&&R.t>45&&!R.his&&!(R.boss&&!R.boss.dead)){R.pgSaid=1;if(N.STORY&&N.STORY.toast)N.STORY.toast(["op","Te veo en apuros. Te mando experiencia extra mientras te recuperas."])}};
+ if(R.xpAI>1.15&&!R.pgSaid&&R.t>45&&!R.his&&!R.ctr&&!(R.boss&&!R.boss.dead)){R.pgSaid=1;if(N.STORY&&N.STORY.toast)N.STORY.toast(["op","Te veo en apuros. Te mando experiencia extra mientras te recuperas."])}};
 var oU=N.update;N.update=function(dt){oU.apply(this,arguments);if(N.scr==="game")G.tick(dt)};
 
 /* ---------- biblia de objetos ---------- */

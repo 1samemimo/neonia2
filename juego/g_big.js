@@ -20,12 +20,13 @@ function rgba(h,a){var n=parseInt(h.slice(1),16);return"rgba("+(n>>16&255)+","+(
 B.start=function(e){var R=N.R,P=R.P;if(!R||!P)return;var id=R.S&&R.S.id||"",c=COL[e.bid]||COL[id]||["#ff4fd8","#2cf5ff"];
  var L=[[P.x,P.y]],i;if(R.coop&&N.NET)for(var kf in N.NET.fr){var fo=N.NET.fr[kf];if(fo&&!fo.out)L.push([fo.x,fo.y])}
  var px0=L[0][0],py0=L[0][1];if(!R.mirror&&L.length>1){px0=py0=0;L.forEach(function(q){px0+=q[0]/L.length;py0+=q[1]/L.length});if(Math.hypot(px0-P.x,py0-P.y)>420){px0=P.x;py0=P.y}}
- var r=B.radio(e),ry0=Math.round(r*.76),mx=px0+cl((e.x-px0)/2,-70,70),my=py0+cl((e.y-py0)/2,-60,60),mp=R.map;
+ var r=B.radio(e),ry0=Math.round(r*.74),mx=px0+cl((e.x-px0)/2,-70,70),my=py0+cl((e.y-py0)/2,-60,60),mp=R.map;
  if(mp){if(mp.W>r*2+40)mx=cl(mx,r+18,mp.W-r-18);if(mp.H>ry0*2+110)my=cl(my,ry0+76,mp.H-ry0-20)}
  if(e.arx!=null){mx=e.arx;my=e.ary}else if(!R.mirror){e.arx=Math.round(mx);e.ary=Math.round(my);mx=e.arx;my=e.ary}
  R.arena={x:mx,y:my,r:r,ry:ry0,t:0,end:0,e:e,c:c[0],c2:c[1],k:e.bid==="badbuncio"?"pista":e.bid==="mia"?"stream":"jefe",bump:0,arc:[]};if(typeof SFX!=="undefined")SFX.play("sube",{gap:.2})};
-/* más cerrada que antes (170 → 156) y un poco más amplia si van varios */
-B.radio=function(e){var R=N.R,n=R&&R.coop?Math.max(1,R.pl|0):1;return 156+(n-1)*8+(e&&(e.w||0)>130?8:0)};
+/* un poco más amplia si van varios */
+/* 23 dic: Samuel lo sintió encerrado y el jefe lo tapaba. Ahora caben el jefe, tú y una vuelta completa alrededor */
+B.radio=function(e){var R=N.R,n=R&&R.coop?Math.max(1,R.pl|0):1,gr=e&&(N.HOJA&&N.HOJA[e.bid]);return(gr?252:206)+(n-1)*10+(e&&!gr&&(e.w||0)>130?8:0)};
 B.tick=function(dt){var R=N.R,A=R&&R.arena;if(!A)return;A.t+=dt;var e=A.e;if(!e||e.dead||R.boss!==e){A.end+=dt;if(A.end>1.1)R.arena=null;return}
  var lim=function(o,m){var dx=(o.x-A.x)/(A.r-m),dy=(o.y-A.y)/(A.ry-m*.7),q=Math.hypot(dx,dy);if(q>1){o.x=A.x+dx/q*(A.r-m);o.y=A.y+dy/q*(A.ry-m*.7);return 1}return 0};
  if(A.t>.5){if(lim(R.P,8)){A.bump-=dt;if(A.bump<=0){A.bump=.35;if(N.G)N.G.spark(R.P.x,R.P.y-10,A.c,5);if(typeof SFX!=="undefined")SFX.play("hover",{gap:.2})}if(N.MAP&&N.MAP.unstick)N.MAP.unstick(R.P)}
