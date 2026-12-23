@@ -280,5 +280,5 @@ L.saul3={
   E.vl.forEach(function(q,i){if(q[1]>y)return;vela(g,q,t,i)});/* golondrinas */for(i=0;i<5;i++){var X=x+cs(t*.8+i*1.3)*(90+i*14),Y=70+sn(t*1.1+i)*34,f=fl(t*9+i)%2;px(g,X-1,Y,4,2,"#04121c");px(g,X-5,Y-(f?3:0),4,2,"#04121c");px(g,X+3,Y-(f?3:0),4,2,"#04121c")}},
  f:function(g,t,E,x,y,r,ry){delante(g,E);E.vl.forEach(function(q,i){if(q[1]<=y)return;vela(g,q,t,i)});for(var i=0;i<14;i++){var k=(t*.5+i*.21)%1,X=(i*97)%E.W;px(g,X,k*E.H*.5,1,5,"#c8fff4");}for(i=0;i<14;i++){var X=x+sn(t*.4+i*2.1)*r,Y=y+cs(t*.5+i*1.4)*ry-20;px(g,X,Y,2,2,sn(t*4+i)>0?"#e8ff8a":"#4a9a6a")}}};
 function vela(g,q,t,i){var Y=q[1]+sn(t*1.4+q[2])*2,X=q[0];elip(g,X,Y+2,10,4,"#0a5060");elip(g,X,Y,8,3.4,"#ff8a3a");elip(g,X,Y-1,6,2.4,"#ffd23c");px(g,X-1,Y-8,3,7,"#fff6e0");px(g,X-1,Y-12+fl(t*8+i)%2,3,4,"#ffb02e");px(g,X,Y-11,1,2,"#ffffff");g.globalAlpha=.16;elip(g,X,Y-6,14,9,"#ffd23c");g.globalAlpha=1}
-/* ===== USO ===== */
+/* pinceles para los demás escenarios */EA.U2={cielo:cielo,capa:capa,delante:delante,borde:borde,mata:mata,charco:charco,haz:haz,viga:viga,vol:vol,mirones:mirones,pintaMi:pintaMi,bola:bola,lienzo:lienzo,baranda:baranda,trozo:trozo};
 })(N);

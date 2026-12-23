@@ -1,7 +1,8 @@
 /* NEONIA · Novedades: la primera vez que abres una versión nueva, una tarjeta te cuenta qué cambió (para los cuates que regresan). */
 (function(N){"use strict";
-var VER="23 dic 2026 · tarde 2",U=N.UI,h=U.h,btn=U.btn;N.NOV=VER;
-var LIST=[["🏟️","Peleas con más aire","El ruedo es mucho más grande y ya no se cierra: ahora crece con cada fase. Si un jefe enorme te tapa, su dibujo se abre donde estás tú y ves el piso y los avisos."],
+var VER="23 dic 2026 · noche",U=N.UI,h=U.h,btn=U.btn;N.NOV=VER;
+var LIST=[["🚧","El Rey Bache y La Piñatota, de nuevo","Los dos primeros jefes de la historia ya tienen el mismo trato que Badbuncio, Mia y Saúl. Bache sale de su hoyo, se traga la aplanadora y termina hecho chapopote hirviendo. La Piñatota cuelga de su mecate, se rompe y le gusta, y al final explota alrededor de su corazón de caramelo. Cada fase tiene su lugar: la calle en obra, la excavación y el barrio derretido; el tianguis, la vecindad y la fiesta por dentro de la piñata."],
+ ["🏟️","Peleas con más aire","El ruedo es mucho más grande y ya no se cierra: ahora crece con cada fase. Si un jefe enorme te tapa, su dibujo se abre donde estás tú y ves el piso y los avisos."],
  ["🎠","Nueve lugares nuevos para Badbuncio, Mia y Saúl","Uno por fase: el patio con jacarandas, el Gran Premio con tribuna que hace la ola, la pantalla rota; el cuarto del stream, la cocina con un pastel gigante, la siesta en la nube; la hacienda, la cancha de pelota y el cenote. Algunos se usan: carril rápido, almohadas que te avientan y agua que cura."],
  ["📜","Contratos","Diez partidas de dos minutos con una regla rara: solo la chancla, sin quedarte quieto, sin armas, a oscuras, tres golpes y ya, puro bug gigante… El héroe se presta. Tienen tres estrellas y cada una regala una estela que no sale en ningún otro lado: brasas, luciérnagas, burbujas, pasos sobre el agua. Uno al día paga doble."],
  ["🔦","La linterna del apagón","La luz ya es redonda y alcanza más lejos."],
