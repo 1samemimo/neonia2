@@ -202,8 +202,8 @@ EA.de=de;EA.U={cl:cl,R0:R0,spr:spr,pie:pie,px:px,elip:elip,aro:aro,recorta:recor
 var ant=null,camT=0,LISTA=[];
 function crece(n){var c=[1,1.07,1.14];return c[n-1]||1}
 function prepara(e,Q){LISTA.length=0;var b=e.bid;if(!L[b+"1"])return;for(var n=1;n<=3;n++)LISTA.push([b+n,n])}
-function sigue(Q){if(!LISTA.length||!Q||Q.end)return;var q=LISTA[0],r=(Q.r0||Q.r)*crece(q[1]),rr=Q.rr||Q.ry/Q.r;LISTA.shift();try{arma(q[0],{r:rd(r),ry:rd(r*rr)})}catch(x){if(!EA.err){EA.err=String(x&&x.stack||x);console.error("escenario",x)}}}
-EA.tick=function(R,Q){if(!Q||!Q.esc||!Q.e)return;if(LISTA.length&&Q.t>.9&&(Q._pz=(Q._pz||0)+1)%22===0)sigue(Q);var id=de(Q.e);if(id!==Q.esc&&id){var n=+id.slice(-1)||1,r=(Q.r0||Q.r)*crece(n),rr=Q.rr||Q.ry/Q.r;ant=cur;camT=0;try{cur=arma(id,{r:rd(r),ry:rd(r*rr)});cur.m=R.map}catch(x){cur=ant;if(!EA.err){EA.err=String(x&&x.stack||x);console.error("escenario",x)}}Q.esc=id;Q.cam=0}};
+function sigue(Q){if(!LISTA.length||!Q||Q.end)return;var q=LISTA[0],r=(Q._r0||Q.r)*crece(q[1]),rr=Q._rr||Q.ry/Q.r;LISTA.shift();try{arma(q[0],{r:rd(r),ry:rd(r*rr)})}catch(x){if(!EA.err){EA.err=String(x&&x.stack||x);console.error("escenario",x)}}}
+EA.tick=function(R,Q){if(!Q||!Q.esc||!Q.e)return;if(LISTA.length&&Q.t>.9&&(Q._pz=(Q._pz||0)+1)%22===0)sigue(Q);var id=de(Q.e);if(id!==Q.esc&&id){var n=+id.slice(-1)||1,r=(Q._r0||Q.r)*crece(n),rr=Q._rr||Q.ry/Q.r;ant=cur;camT=0;try{cur=arma(id,{r:rd(r),ry:rd(r*rr)});cur.m=R.map}catch(x){cur=ant;if(!EA.err){EA.err=String(x&&x.stack||x);console.error("escenario",x)}}Q.esc=id;Q.cam=0}};
 /* mientras dura el escenario, el mapa de abajo no estorba: ni muros ni objetos */
 function tapa(m,Q){if(m.__esc)return;m.__esc={cell:m.cell,vis:m.visible};var o=m.__esc;m.cell=function(x,y){return Q&&Math.pow((x-Q.x)/(Q.r+12),2)+Math.pow((y-Q.y)/(Q.ry+12),2)<1?0:o.cell.call(m,x,y)};m.visible=function(){return EA.cub>.55?[]:o.vis.apply(m,arguments)}}
 function destapa(m){if(!m||!m.__esc)return;delete m.cell;delete m.visible;if(m.cell!==m.__esc.cell)m.cell=m.__esc.cell;if(m.visible!==m.__esc.vis)m.visible=m.__esc.vis;delete m.__esc;if(N.R&&N.R.P&&M.unstick){M.unstick(N.R.P)}}

@@ -56,10 +56,10 @@ function drawH(g,t,top){var R=R_();if(!R)return;var bl=Math.floor(t*10)%2;H.forE
 function bosses(){var R=R_(),L=[];if(R.boss&&!R.boss.dead)L.push(R.boss);if(R.mini&&!R.mini.dead)L.push(R.mini);return L}
 function tickB(dt){var R=R_();if(!R)return;bosses().forEach(function(e){var dmg=Math.max(0,(e._lhp==null?e.hp:e._lhp)-e.hp);e._lhp=e.hp;
   /* guardia */if(e.pzCd>0)e.pzCd-=dt;else{e.pz=Math.max(0,(e.pz||0)+dmg/(e.max*(e.mini?.07:.09))-dt*.06);if(e.pz>=1&&!(e.trans>0)){e.pz=0;e.pzCd=9;e.tired=3;e.act=null;e.dash=0;e.st="";G().shake(5);R.stop=4;G().burst(e.x,e.y-(e.h||60)*.5,"#ffd23c",26);N.banner("¡Guardia rota!","Aturdido 3 s: pégale con todo");SFX.play("critico",{gap:0})}}
-  /* último aliento */if(!e.mini&&!e.rage&&e.hp<e.max*.12&&e.hp>0){e.rage=1;e.trans=1.2;e.act=null;var d=D[e.bid]||{};N.banner("¡Último aliento!",(d.n||"El jefe")+" se lanza con todo");BO.say(e,"¡No me voy solo!");G().shake(7);SFX.play("jefe");if(R.arena&&R.arena.r0==null)R.arena.r0=R.arena.r;
+  /* último aliento */if(!e.mini&&!e.rage&&e.hp<e.max*.12&&e.hp>0){e.rage=1;e.trans=1.2;e.act=null;var d=D[e.bid]||{};N.banner("¡Último aliento!",(d.n||"El jefe")+" se lanza con todo");BO.say(e,"¡No me voy solo!");G().shake(7);SFX.play("jefe");
    BO.later(e,1.3,function(){if(e.dead)return;BO.run(e,{n:d.sig||"anillos"},3)});BO.later(e,3.2,function(){if(!e.dead)BO.run(e,{a:"anillos",n2:1},3)})}
   if(e.rage&&!(e.trans>0)&&e.pt>0)e.pt-=dt*.45;
-  /* la arena se cierra en cada fase */if(R.arena&&R.arena.e===e){if(R.arena.r0==null){R.arena.r0=R.arena.r;R.arena.ry0=R.arena.ry}var f=1-.07*((e.ph||1)-1)-(e.rage?.05:0);R.arena.r+=(R.arena.r0*f-R.arena.r)*Math.min(1,dt*1.5);R.arena.ry+=(R.arena.ry0*f-R.arena.ry)*Math.min(1,dt*1.5)}
+  /* la arena se cierra en cada fase *//* la arena ya no se cierra: crece (g_ruedo.js) */
   /* llave luchística: si te alcanza durante la embestida, te agarra y te azota */if(e.grab>0){e.grab-=dt;var P=R.P;if(Math.hypot(P.x-e.x,P.y-e.y)<18&&!(P.inv>0)){e.grab=0;G().hurt(e.dmg*1.2,"una llave");P.pull={x:(P.x-e.x)*9,y:(P.y-e.y)*9-60,t:.35};G().shake(6);N.banner("¡Llave!","Te azotaron contra las cuerdas")}}
   /* estado de animación */var s=e.dead?"death":e.trans>0?(e.rage&&e.trans<1.25?"rage":"phase"):e.tired>0?"tired":e.st==="tele"?"windup":(e.dash>0||e.act)?"attack":dmg>e.max*.004?"hurt":(Math.hypot(e.x-(e._lx||e.x),e.y-(e._ly||e.y))>dt*6?"move":"idle");
   if(s==="hurt"&&e.anS!=="hurt"&&e.anT<.25&&e.anS!=="idle"&&e.anS!=="move")s=e.anS;if(s!==e.anS){e.anP=e.anS;e.anS=s;e.anT=0}else e.anT=(e.anT||0)+dt;e._lx=e.x;e._ly=e.y})}

@@ -117,7 +117,8 @@ function barra(L,x1,y1,x2,y2,g,R,tt,op){var st=ab(y2-y1)>ab(x2-x1),o={g:g,gx:st?
 function torre(L,p,o){o=o||{};var q=sp(p,3,0,10),n=q.length/3,S=[0],i,j,ca=o.ca||1.15,pf=o.pf==null?.55:o.pf,sg=pf<0?-1:1,nb=o.nb||2,b=o.b||0,c0=o.c0||0,R1=o.R1||ROJ,R2=o.R2||BLA;
  for(i=1;i<n;i++)S.push(S[i-1]+Math.hypot(q[i*3]-q[i*3-3],q[i*3+1]-q[i*3-2]));var T=S[n-1];
  function en(s){s=cl(s,0,T);for(var i=0;i<n-2&&S[i+1]<s;i++);var t=(s-S[i])/((S[i+1]-S[i])||1),d=N2(q[i*3+3]-q[i*3],q[i*3+4]-q[i*3+1]),i2=mn(n-2,i+1),e=N2(q[i2*3+3]-q[i2*3],q[i2*3+4]-q[i2*3+1]);d=N2(mz(d[0],e[0],t),mz(d[1],e[1],t));return{x:mz(q[i*3],q[i*3+3],t),y:mz(q[i*3+1],q[i*3+4],t),w:mz(q[i*3+2],q[i*3+5],t),n:[-d[1]*sg,d[0]*sg],t:d}}
- var B=[0],s=0,lg=[];while(s<T-.01){var h=en(s).w*2*ca;h=mx(5,h);s+=h;B.push(s)}if(B.length>2&&(B[B.length-1]-T)>.5*(B[B.length-1]-B[B.length-2]))B.pop();var f=T/B[B.length-1];B=B.map(function(v){return v*f});
+ /* tramos proporcionales al ancho (se ven más largos donde la torre engorda). o.nt fija cuántos son: así las franjas no brincan cuando el hueso respira */
+ var B=[0],C=[0],NN=80,s;for(i=1;i<=NN;i++){s=(i-.5)/NN*T;C.push(C[i-1]+T/NN/(2*ca*mx(2.2,en(s).w)))}var nt=o.nt||mx(1,rd(C[NN]));if(torre.mira)torre.mira(o.id,nt);for(i=1;i<nt;i++){var cc=C[NN]*i/nt;for(j=1;j<NN&&C[j]<cc;j++);B.push((j-1+(cc-C[j-1])/((C[j]-C[j-1])||1))/NN*T)}B.push(T);
  var m=B.length-1,K=B.map(function(s){var e=en(s),W=e.w,a=ab(pf);return{s:s,e:e,a:[e.x-e.n[0]*W,e.y-e.n[1]*W],b:[e.x+e.n[0]*W,e.y+e.n[1]*W],c:[e.x+e.n[0]*W*(1+a*2)-e.t[0]*W*a*.5,e.y+e.n[1]*W*(1+a*2)-e.t[1]*W*a*.5],d:[e.x-e.n[0]*W*(1-a*1.5)-e.t[0]*W*a*.6,e.y-e.n[1]*W*(1-a*1.5)-e.t[1]*W*a*.6],w:W}});
  function R(i){return md(fl(i/nb)+c0,2)?R2:R1}
  function lado(k,s){var e=en(s),W=e.w,a=ab(pf);return k==="a"?[e.x-e.n[0]*W,e.y-e.n[1]*W]:k==="b"?[e.x+e.n[0]*W,e.y+e.n[1]*W]:[e.x+e.n[0]*W*(1+a*2)-e.t[0]*W*a*.5,e.y+e.n[1]*W*(1+a*2)-e.t[1]*W*a*.5]}
@@ -255,7 +256,7 @@ function block(L,x,y,a,k,b){var M=mco(x,y,a,k||1),g;b=b||0;
  L.poly(M([-6,-13.2,-3.4,-15.8,8,-15.8,5.4,-13.2]),CON,0,{li:-1});return g}
 /* pierna de torre: cada hueso es una pluma de grúa que se adelgaza en las bisagras. cadera → rodilla → tobillo */
 function pluma2(L,A1,B1,w,o){function m(u){return[mz(A1[0],B1[0],u),mz(A1[1],B1[1],u)]}var a=m(.22),b=m(.74);return torre(L,[A1[0],A1[1],w*.42,a[0],a[1],w,b[0],b[1],w*.92,B1[0],B1[1],w*.36],o)}
-function pata(L,H,K,T,w0,w1,o){o=o||{};var b=o.b||0,q={pf:o.pf==null?.45:o.pf,b:b,c0:o.c0||0,ca:o.ca||1.15,nb:o.nb||2,r:.26,cm:99};pluma2(L,H,K,w0,q);q.c0++;q.pf=-q.pf;pluma2(L,K,T,w1,q);gozne(L,K[0],K[1],w0*.8,b<0?PLA:MET,{so:[1,2,1]})}
+function pata(L,H,K,T,w0,w1,o){o=o||{};var b=o.b||0,q={pf:o.pf==null?.45:o.pf,b:b,c0:o.c0||0,ca:o.ca||1.15,nb:o.nb||2,r:.26,cm:99,nt:o.n1,id:'femur'};pluma2(L,H,K,w0,q);q.c0++;q.pf=-q.pf;q.nt=o.n2;q.id='tibia';pluma2(L,K,T,w1,q);gozne(L,K[0],K[1],w0*.8,b<0?PLA:MET,{so:[1,2,1]})}
 /* TINACO: panza de anillos. M marco local, W medio ancho, Hh medio alto */
 function tinaco(L,M,W,Hh,o){o=o||{};var pr=function(y){var t=y/Hh;return W*(ab(t)>.8?1-(ab(t)-.8)*1.15:1)*(1-.05*t*t)},an=Hh*2/(o.na||5);
  function cu(x,w){return(1-sq2(1-x*x/(w*w)))*-W*.2}
@@ -317,7 +318,7 @@ function fase1(st,f,n){var L=new Lz(264,232),J=pose1(st,f,n),M=mco(J.ti.x,J.ti.y
  var cp=[];for(i=0;i<=8;i++){q=cu(i/8);cp.push(q[0],q[1])}
  [["calceta",.14,1.05],["playera",.5,1.12],["calzon",.94,1.1]].forEach(function(e,i){q=cu(e[1]);prenda(L,e[0],q[0],q[1],J.v,e[2],i*1.7+J.w)});L.ln(cp,BLA,3,{sp:1});
  /* pierna y brazo de allá */
- pata(L,J.HF,J.KF,J.AF,6.2,5.4,{b:-1,c0:1,pf:0});block(L,J.AF[0],J.AF[1]+15,J.fF,.92,-1);
+ pata(L,J.HF,J.KF,J.AF,6.2,5.4,{b:-1,c0:1,pf:0,n1:3,n2:4});block(L,J.AF[0],J.AF[1]+15,J.fF,.92,-1);
  telesc(L,J.SF,J.EF,4.6,4,2,{b:-1});telesc(L,J.EF,J.WF,3.8,3,3,{b:-1});gozne(L,J.EF[0],J.EF[1],5,MET);
  /* plato en la oreja */
  var pl=J.pl;barra(L,J.WF[0]+2,J.WF[1],pl.x-6,pl.y+8,3,MET,[4,3,1]);platoP(L,pl.x,pl.y,pl.r,pl.a,pl.sq,{fo:15,so:[2,3,1]});guante(L,J.WF[0],J.WF[1],J.aF,"agarra",1,.9);
@@ -331,7 +332,7 @@ function fase1(st,f,n){var L=new Lz(264,232),J=pose1(st,f,n),M=mco(J.ti.x,J.ti.y
  pelvis(L,M,W,Hh);
  tinaco(L,M,W,Hh,{});
  medidor(L,M,-7,9,.95,J.w,CIA);
- pata(L,J.HN,J.KN,J.AN,7,6.4,{c0:0,pf:0});gozne(L,J.HN[0],J.HN[1],7,MET,{so:[1,2,1]});block(L,J.AN[0],J.AN[1]+15,J.fN,1.05,0);
+ pata(L,J.HN,J.KN,J.AN,7,6.4,{c0:0,pf:0,n1:3,n2:3});gozne(L,J.HN[0],J.HN[1],7,MET,{so:[1,2,1]});block(L,J.AN[0],J.AN[1]+15,J.fN,1.05,0);
  /* tele */
  var G=tele(L,{x:tv.x,y:tv.y,yaw:tv.yaw,pit:tv.pit,rol:tv.rol,k:tv.k,w:tv.w,h:tv.h,d:tv.d,D:330,per:J.per,RP:CIA});
  var g=J.g;ojo(L,G,g.oi);ojo(L,G,g.od);ceja(L,G,g.ci);ceja(L,G,g.cd);if(g.ba)bocaA(L,G,g.ba);else trazo(L,G,g.bo,1.3,{sp:0});reflejo(L,G);
@@ -344,12 +345,12 @@ function fase1(st,f,n){var L=new Lz(264,232),J=pose1(st,f,n),M=mco(J.ti.x,J.ti.y
  return L}
 /* ═════════ 06 · FASE 2 · SEÑAL AL CIEN ═════════ */
 /* GAJO del plato: pluma de lámina doblada por el nervio (media en luz, media en sombra), con su ojo de pavorreal en la punta */
-function gajo(L,x,y,a,r0,r1,w,o){o=o||{};var M=mco(x,y,a,1),b=o.b||0,R=PAV,RL=o.RL||AMB,i,m=r0+(r1-r0)*.8;function e(s){return[r0,s*w*.3,r0+(r1-r0)*.45,s*w*.72,m,s*w,m+(r1-m)*.62,s*w*.82,r1,s*w*.3]}
+function gajo(L,x,y,a,r0,r1,w,o){o=o||{};var M=mco(x,y,a,1),b=o.b||0,R=PAV,RL=o.RL||AMB,i,m=r0+(r1-r0)*.8;function e(s){return[r0,s*w*.3,r0+(r1-r0)*.5,s*w*.58,m,s*w,m+(r1-m)*.62,s*w*.82,r1,s*w*.3]}
  function rv(p){var o=[];for(var i=p.length-2;i>=0;i-=2)o.push(p[i],p[i+1]);return o}
  var up=luzN(sin(a),-cos(a))>luzN(-sin(a),cos(a))?-1:1,A1=e(-1),B1=e(1),g=L.poly(M(A1.concat(rv(B1))),R,1+b,{so:o.so}),C=up<0?A1:B1;
  L.poly(M(C.concat([r1,0,r0,0])),R,2+b+(o.lu||0),{en:g});
  /* nervio y costillas */
- for(i=0;i<3;i++){var u=r0+(r1-r0)*(.3+i*.2),v=w*(.3+.42*(.3+i*.2)/.45)*.98;v=mn(v,w*.98);L.ln(M([u-2,-v,u+1.6,0,u-2,v]),R,-1,{en:g,rel:1})}
+ for(i=0;i<3;i++){var u=r0+(r1-r0)*(.3+i*.2),v=w*(.3+.28*(.3+i*.2)/.5)*.98+(i===2?w*.12:0);v=mn(v,w*.98);L.ln(M([u-2,-v,u+1.6,0,u-2,v]),R,-1,{en:g,rel:1})}
  L.ln(M([r0,0,r1-w*1.1,0]),R,3+b+(o.lu||0),{en:g});
  /* orilla que recibe luz */
  L.ln(M(C.map(function(q,i){return i%2?q-(C===A1?-1:1)*.8:q-(i===8?.8:0)})),R,3+b+(o.hi||0),{en:g});
@@ -357,25 +358,25 @@ function gajo(L,x,y,a,r0,r1,w,o){o=o||{};var M=mco(x,y,a,1),b=o.b||0,R=PAV,RL=o.
  var q=M([m-w*.02,0]),k=w*.62;L.ell(q[0],q[1],k,k,R,3+b,{li:0});L.ell(q[0],q[1],k*.74,k*.74,PLA,0,{li:-1});L.ell(q[0],q[1],k*.52,k*.52,RL,o.lz==null?3:o.lz,{li:-1});if(k>3)L.ell(q[0]-k*.14,q[1]-k*.16,k*.24,k*.24,RL,5,{li:-1});return g}
 /* abanico de gajos: de a0 a a1, ab apertura 0..1 (cerrado los junta en am) */
 function pavo(L,F,w){var n=F.n||9,i,or=[],am=(F.a0+F.a1)/2;for(i=0;i<n;i++)or.push(i);or.sort(function(a,b){return ab(b-(n-1)/2)-ab(a-(n-1)/2)});
- or.forEach(function(i){var u=i/(n-1),a=mz(am,mz(F.a0,F.a1,u),F.ab),r=F.r*(i%2?.9:1)*(1+sin(w+i*.8)*.015);gajo(L,F.x,F.y,a+sin(w+i*.7)*.012,F.r*.2,r,F.r*(i%2?.125:.15)*(F.an||1),{b:0,hi:i<n/2?1:0,lu:i>0&&i<n*.42?1:0,lz:F.lz&&F.lz[i],so:null})});L.ell(F.x,F.y,F.r*.24,F.r*.24,PAV,function(X,Y,A){return A.d>.72?(luzN(A.nx,A.ny)>0?4:2):A.d>.5?0:luzN(A.nx,A.ny)>-.2?2:1},{})}
+ or.forEach(function(i){var u=i/(n-1),a=mz(am,mz(F.a0,F.a1,u),F.ab),r=F.r*(i%2?F.al||.9:1)*(1+sin(w+i*.8)*.015);gajo(L,F.x,F.y,a+sin(w+i*.7)*.012,F.r*.2,r,F.r*(i%2?.106:.128)*(F.an||1),{b:0,hi:i<n/2?1:0,lu:i>0&&i<n*.42?1:0,lz:F.lz&&F.lz[i],so:null})});L.ell(F.x,F.y,F.r*.24,F.r*.24,PAV,function(X,Y,A){return A.d>.72?(luzN(A.nx,A.ny)>0?4:2):A.d>.5?0:luzN(A.nx,A.ny)>-.2?2:1},{})}
 /* pata de araña: fémur y tibia de grúa; el pie es un tabicón */
-function pataA(L,P,o){o=o||{};var b=o.b||0,k=P.pk||1,kp=k*(P.pp||1),q={pf:o.pf==null?.5:o.pf,b:b,c0:o.c0||0,ca:1.05,nb:2,r:.23,cm:99};var H=P.H,K=P.K,T=P.A;
+function pataA(L,P,o){o=o||{};var b=o.b||0,k=P.pk||1,kp=k*(P.pp||1),q={pf:o.pf==null?.5:o.pf,b:b,c0:o.c0||0,ca:1.05,nb:2,r:.23,cm:99,nt:o.n1,id:'femur'};var H=P.H,K=P.K,T=P.A;
  function m(A1,B1,u){return[mz(A1[0],B1[0],u),mz(A1[1],B1[1],u)]}var a=m(H,K,.3),c=m(H,K,.8);
  function pie(){var z=mv([0,16*kp],T[0],T[1],P.f||0);block(L,z[0],z[1],P.f||0,1.02*kp,b)}if(!P.pp)pie();
- var a2=m(K,T,.16),c2=m(K,T,.6),q2={};for(var i in q)q2[i]=q[i];q2.pf=-q.pf;q2.c0=q.c0+1;
+ var a2=m(K,T,.16),c2=m(K,T,.6),q2={};for(var i in q)q2[i]=q[i];q2.pf=-q.pf;q2.c0=q.c0+1;q2.nt=o.n2;q2.id='tibia';
  torre(L,[K[0],K[1],3.4*k,a2[0],a2[1],8*k,c2[0],c2[1],5.8*kp,T[0],T[1],2.6*kp],q2);if(P.pp)pie();
  torre(L,[H[0],H[1],3.6*k,a[0],a[1],8*k,c[0],c[1],8*k,K[0],K[1],4*k],q);
  gozne(L,K[0],K[1],8.4*k,b<0?PLA:MET,{so:[1,2,1]});var g=N2(T[0]-K[0],T[1]-K[1]);if(b===0)L.ell(K[0],K[1],2,2,AMB,4,{li:-1})}
 /* qué ojos del plato están prendidos: la señal corre de un lado al otro */
 function barre(n,w,k){var r=[],c=((w/TAU*1+.3)%1)*(n+3)-1.5;for(var i=0;i<n;i++){var d=ab(i-c);r.push(d<.8?4:d<1.9?3:2)}return r}
 function base2(w){var b=sin(w),c=cos(w),d=sin(w-.9);return{w:w,hub:{x:126,y:152+b*1.2,a:-.07},
- F:{x:122,y:112+b,a0:-3.62,a1:-.2,ab:1,r:106,n:11},
+ F:{x:122,y:112+b,a0:-3.62,a1:-.2,ab:1,r:106,n:11,al:.9},
  P:{NI:{H:[102,157],K:[42,112+b],A:[24,206],f:0,pk:1},FI:{H:[110,150],K:[78,124+b],A:[70,193],f:0,pk:.84},FD:{H:[146,150],K:[190,122+b],A:[194,196],f:0,pk:.88},ND:{H:[159,162],K:[221,113+b*1.4],A:[238,165+b*2.4],f:.32+b*.04,pk:1,pp:1.3}},
  T:[{x:139+d*1.2,y:42+b*1.6,yaw:.52,pit:.1,rol:-.17},{x:121+d*.8,y:74+b*1.5,yaw:.34,pit:.1,rol:.09},{x:132,y:114+b*1.3,yaw:.44,pit:.18,rol:-.08}],
  or:[-2.7,33,-.5,29],
  g:{ci:{x:-9,y:-1,w:16,a:.42,c:0,g:2.2},cd:{x:9,y:-1,w:16,a:-.42,c:0,g:2.2},oi:{x:-13.5,y:0,w:21,h:20,ar:[.0,.3],ab:[0,.05],mx:.75,my:.1,pu:.4},od:{x:13.5,y:0,w:19,h:19,ar:[.32,.0],ab:[.05,0],mx:.75,my:.1,pu:.4},ba:{x:0,y:0,w:52,h:22,ce:5,di:6,db:5,ld:.5}}}}
 var D2={},B2=base2(0);
-D2.ata=[[-1,{}],[5,dif(B2,{hub:{x:104,y:156,a:.16},F:{x:112,y:122,a0:-4.0,a1:-1.35,ab:.86,r:104},
+D2.ata=[[-1,{}],[5,dif(B2,{hub:{x:104,y:156,a:.16},F:{x:112,y:122,a0:-4.0,a1:-1.35,ab:.9,r:108,al:.76},
  P:{NI:{H:[84,158],K:[40,116],A:[17,205]},FI:{H:[92,150],K:[62,130],A:[56,192]},FD:{H:[124,152],K:[166,146],A:[172,195]},ND:{H:[134,164],K:[196,160],A:[232,203],f:0,pp:1.12}},
  T:[{x:146,y:52,yaw:.62,pit:.05,rol:.14},{x:158,y:82,yaw:.66,pit:.12,rol:-.12},{x:178,y:120,yaw:.72,pit:.24,rol:-.2}],or:[-2.9,33,-2.5,34],nk:1,
  g:{ci:{a:.6,y:1},cd:{a:-.6,y:1},oi:{ar:[.05,.5],mx:.6,pu:.34},od:{ar:[.5,.05],mx:.6,pu:.34},ba:{x:0,y:1,w:54,h:28,lz:1,ce:0}}})],[11.5,{}]];
@@ -383,7 +384,7 @@ function pose2(st,f,n){var w=f/(n||12)*TAU,E=base2(w),K=D2[st];if(typeof K==="fu
 var MO2=[{mod:"plast",RC:BLA,w:46,h:27,d:24,pw:0,vi:3.4,ch:4},{mod:"plast",RC:ROJ,w:66,h:35,d:30,pw:0,vi:4.2,ch:7},{mod:"madera",RC:MAD,w:80,h:44,d:36,pw:11,vi:4.4}];
 function fase2(st,f,n){var L=new Lz(264,232),J=pose2(st,f,n),i,G=[],M=mco(J.hub.x,J.hub.y,J.hub.a,1);
  if(!J.F.lz)J.F.lz=barre(J.F.n,J.w);pavo(L,J.F,J.w);
- pataA(L,J.P.FI,{b:-1,c0:1});pataA(L,J.P.FD,{b:-1,c0:0,pf:-.5});
+ pataA(L,J.P.FI,{b:-1,c0:1,n1:3,n2:6});pataA(L,J.P.FD,{b:-1,c0:0,pf:-.5,n1:3,n2:6});
  pelvis(L,M,30,16);tinaco(L,M,30,17,{na:3});medidor(L,M,4,3,.9,J.w,AMB);
  /* cuello: en reposo queda escondido; en el latigazo se estira */
  if(J.nk>.05){var T2=J.T[2],nb=camara({x:T2.x,y:T2.y,yaw:T2.yaw,pit:T2.pit,rol:T2.rol,D:300})(0,2,-28),nk=M([4,-22]);poliducto(L,[nk[0],nk[1],8.4,mz(nk[0],nb[0],.3)-2,mn(nk[1],nb[1])-4,8,mz(nk[0],nb[0],.7),mn(nk[1],nb[1])-8,7.6,nb[0],nb[1],7.4])}
@@ -392,7 +393,7 @@ function fase2(st,f,n){var L=new Lz(264,232),J=pose2(st,f,n),i,G=[],M=mco(J.hub.
  var g=J.g;ceja(L,G[0],g.ci);ceja(L,G[0],g.cd);ojo(L,G[1],g.oi);ojo(L,G[1],g.od);bocaA(L,G[2],g.ba);reflejo(L,G[2]);
  var q=G[0].V(1,13.5,-2);orejas(L,q[0],q[1],J.or[0],J.or[1],J.or[2],J.or[3],AMB,0);
  if(g.ba.lz){q=G[2].Q(g.ba.x+6,g.ba.y);descarga(L,q[0],q[1],.22,AMB,f,50,28)}
- pataA(L,J.P.NI,{c0:0});pataA(L,J.P.ND,{c0:1,pf:-.5});gozne(L,J.P.NI.H[0],J.P.NI.H[1],7.6,MET,{so:[1,2,1]});gozne(L,J.P.ND.H[0],J.P.ND.H[1],7.6,MET,{so:[1,2,1]});
+ pataA(L,J.P.NI,{c0:0,n1:4,n2:7});pataA(L,J.P.ND,{c0:1,pf:-.5,n1:4,n2:4});gozne(L,J.P.NI.H[0],J.P.NI.H[1],7.6,MET,{so:[1,2,1]});gozne(L,J.P.ND.H[0],J.P.ND.H[1],7.6,MET,{so:[1,2,1]});
  neon(L,[[140,0,264,232]],CEL,5,{co:.45});
  return L}
 /* ═════════ 07 · FASE 3 · FRECUENCIA MÁXIMA ═════════ */
@@ -465,10 +466,10 @@ function fase3(st,f,n){var L=new Lz(264,232),J=pose3(st,f,n),M=mco(J.ti.x,J.ti.y
  halo(L,H.x-4,H.y+2,w,ROS);
  /* brazo del cielo */
  B=J.bI;q=aislador(L,B.S[0],B.S[1],at(B.E[1]-B.S[1],B.E[0]-B.S[0]),3,8);
- pataA(L,J.P.D,{b:-1,c0:1,pf:-.45});
- torre(L,t,{pf:.42,c0:0,ca:.95,nb:2,r:.21});
+ pataA(L,J.P.D,{b:-1,c0:1,pf:-.45,n1:2,n2:3});
+ torre(L,t,{pf:.42,c0:0,nb:2,r:.21,nt:7});
  pelvis(L,M,24,17);tinaco(L,M,24,18,{na:3});medidor(L,M,3,2,.95,w,ROS);
- pataA(L,J.P.I,{c0:0});gozne(L,J.P.I.H[0],J.P.I.H[1],7.6,MET,{so:[1,2,1]});
+ pataA(L,J.P.I,{c0:0,n1:2,n2:3});gozne(L,J.P.I.H[0],J.P.I.H[1],7.6,MET,{so:[1,2,1]});
  rayoB(L,[q[0],q[1],B.E[0],B.E[1],B.W[0],B.W[1]+6],4.6,fl(w*2)+1,ROS,{ra:1});q=aislador(L,B.W[0],B.W[1]+10,B.a,2,6);manoAn(L,q[0],q[1],B.a,B.cur,1,-1,ROS);
  /* cabeza */
  var C=cabezaP(L,H,J.g,w);q=C.G[2].V(0,12,-2);orejas(L,q[0],q[1],-2.5,24,-.7,22,ROS,0);
