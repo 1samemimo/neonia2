@@ -565,6 +565,64 @@ function mcu(M,k){if(M.c[k])return M.c[k];var P=M.P,b={w:M.w,h:M.h,d:new Uint8Cl
  if(!k)P.forEach(function(p){pn(b,p[0]+MX,p[1]+MA,mz([p[2],p[3],p[4]],BL,p[2]+p[3]+p[4]<150?.5:.86))});else{K0=k;MM=M;try{(DIE[M.fam]||DIE.puf)(F,P,M.sw,M.sh,M.q)}catch(e){if(!AE.err2){AE.err2=1;console.warn("muerte",M.fam,e)}}}
  var c=document.createElement("canvas");c.width=b.w;c.height=b.h;var g=c.getContext("2d"),im=g.createImageData(b.w,b.h);im.data.set(b.d);g.putImageData(im,0,0);if(++M.n===6)M.P=M.G=null;return M.c[k]=c}
 AE.muerte=function(id,mod,ver){var M=muerte(AE.fr(id,0,mod,ver),FAM[id]||"puf");return[0,1,2,3,4,5].map(function(k){return mcu(M,k)})};AE.fam=FAM;AE.MV=MV;
+/* ================= REDIBUJADOS (28 dic): los que no se entendían en el teléfono ================= */
+function tam(id,w,h){var D=E[id];if(D){D.w=w;D.h=h}}
+/* Chispín: hurón de rayo; se ve la cabeza, las orejas y la cola en zigzag desde lejos */
+tam("veloz",28,20);A("veloz",{v:2.3,m:"puf",pal:{x1:"#ff7a3c"}},function(s,f,T,p,go){var b=T?1.2:LT([0,-1,-1.4,0,-1,-1.4],f),L=T?-1.6:0,w=LT([0,1,2,1,0,-1],f),y=11+b;
+ s.poly([8,y-2,3.4,y-3.4+w*.4,5.4,y-6+w*.5,0,y-9.4+w,3.6,y-9+w,8.4,y-7.6+w*.6,6.6,y-4.4,10,y-3.4],"b",function(a,c){return c<y-6?4:3});
+ pata(s,f,3,10,y+2,17.6,1.1,"b",T?1:go?4.4:3.4,2.8,0);pata(s,f,1,16,y+2,17.6,1.1,"b",T?1:go?4.4:3.4,2.8,0);
+ s.ell(12.4+L*.4,y,6.6,go?3.4:3.9,"b",sph(10.6,y-2.4,7.4,4.8,.1));s.ell(12.6+L*.4,y+2.2,4.4,1.5,"t",3);
+ pata(s,f,0,9,y+2.4,18,1.2,"b",T?1:go?4.4:3.4,2.8,2);pata(s,f,4,15.4,y+2.4,18,1.2,"b",T?1:go?4.4:3.4,2.8,2);
+ var hx1=19.4+L,hy=y-3.4+(T?1.4:0);s.poly([hx1-3.6,hy-2.4,hx1-5.4,hy-7.6,hx1-.6,hy-4],"b",2);s.poly([hx1+.2,hy-3.4,hx1+.6,hy-8.4,hx1+3.4,hy-3],"b",3);s.poly([hx1+.9,hy-3.6,hx1+1.1,hy-6.4,hx1+2.4,hy-3.4],"x1",3);
+ s.ell(hx1,hy,4.9,4.3,"b",sph(hx1-1.6,hy-2,5.6,5,.12));s.ell(hx1+3,hy+1.8,2.6,1.9,"t",3);s.dot(hx1+5,hy+.6,K);
+ ojo(s,hx1-.4,hy-2,3.4,3.4,T?1:1.2,T?1:.8,1.6,T?1.4:2,T?YL:0);s.rect(hx1-2.6,hy+1,1.6,1,"x1",3,FX);if(T)s.cap(hx1-1,hy-3.4,hx1+3,hy-2,.5,K,0);if(go||T)bx(s,hx1+2,hy+2.6,2.4,1,K)});
+/* Mosquito: panza roja llena, alas claras y trompa larga */
+tam("mosco",28,22);A("mosco",{v:3.4,m:"plu"},function(s,f,T,p,go){var w=LT([[-5,3],[-3.6,2.2],[-1.4,1.2],[1.6,2.4],[-.4,1.4],[-3.6,2.4]],f),y=11+LT([0,-1,-1,0,1,1],f);
+ [[8,-1],[11,0],[14,1]].forEach(function(q,i){s.cap(q[0]+3,y+2,q[0]+(f%2?.6:0),y+7+i%2,.45,"#3a3458",2);s.cap(q[0]+(f%2?.6:0),y+7+i%2,q[0]-1.4,y+9.4,.4,"#3a3458",2)});
+ s.ell(12.6,y-3+w[0],2.6,Math.max(1.2,w[1]*1.6),"#8ec8f0",2,{nol:1});
+ s.ell(7.6,y+1.4,5.2,3.6,"#e83048",sph(5.8,y-.4,6,4.6,.2));s.rect(5.4,y-2,1.2,7,"#a01838",2,{on:1,onm:["#e83048"]});s.rect(8.6,y-2,1.2,7,"#a01838",2,{on:1,onm:["#e83048"]});s.dot(5,y-.4,"#ffc0c8");
+ s.ell(14,y-.4,3.4,3,"#6a6090",sph(12.8,y-1.8,4,4,.1));s.ell(18.6,y+.2,3,2.8,"#6a6090",sph(17.6,y-1,3.6,3.4,.2));s.cap(21,y+1,T?27.4:26.4,y+(T?2:3.4),.55,"#d8d0f0",T?4:3);s.cap(19,y-2.4,20.6,y-5,.4,"#3a3458",3);
+ ojo(s,18,y-2,3,3.2,T?1:1.4,1,1.4,1.6,T?YL:"#ff6a5a");s.dot(18,y-2,"#ffe0d8");
+ s.ell(12.4,y-3+w[0]*1.1,4.4,Math.max(1.4,w[1]*1.5),"#c8ecff",sph(11,y-4+w[0],5,4,.2),{nol:1})});
+/* Paloma: gris clara, pecho tornasol y alas que sí aletean */
+tam("paloma",34,26);A("paloma",{v:2.2,m:"plu",pal:{x1:"#c8d0e8"}},function(s,f,T,p,go){var a=T?-7:go?5:LT([-8,-4,2,6,3,-4],f),y=15+(T?1:go?0:LT([1,.4,-.6,-1,0,.8],f)),t=go?1:0;
+ s.poly([4,y+1,0,y+3,1,y+5.4,9,y+3.4],"g",function(x){return x<3?1:2});s.poly([15,y-2,9,y-2+a*1.1,14,y-3+a*1.3,19,y-1],"g",1);
+ s.cap(14,y+4,13,y+8.4,.7,"o",2);s.cap(17,y+4,17.4,y+8.4,.7,"o",3);s.rect(12,y+8,3,1,"o",2);s.rect(16.4,y+8,3,1,"o",3);
+ s.ell(14.6,y+.6,8.4,4.9,"g",sph(11.6,y-2,9.4,6,.12));s.ell(20.6,y-.4,3.8,4,"n",function(x,c){return c<y-1.6?3:2});s.ell(21.4,y+1.4,3,2.4,"p",function(x){return x<21?2:3});
+ s.ell(24,y-5.4,4.2,3.9,"x1",sph(22.6,y-7.2,5,4.6,.15));s.poly([27.4,y-6,33,y-4.4,27.4,y-3.4],"o",function(x,c){return c<y-4.6?3.6:2});s.rect(26.4,y-6.6,2,1.4,"#ffffff",3);
+ ojo(s,23.6,y-7.4,3.4,3.4,T?1.2:1.4,1,1.6,1.8,T?YL:"#ffb84a");
+ s.poly([11,y-2,4,y-1+a,6,y-2.4+a*1.25,11,y-2.6+a*1.35,17,y-2+a*.6,19,y],"x1",function(x,c){return a<0?(c<y+a*.8?3.6:2.2):(c>y+a*.7?1.4:2.4)});s.cap(6,y-1.4+a,15,y-1+a*.5,.6,"g",1);s.cap(8,y-.6+a*.6,16,y-.4,.6,"g",1);
+ if(f===2||T===2){s.rect(3,y-4,5,1,"n",3,FX);s.rect(20,y+6,6,1,"p",3,FX)}});
+/* Piñatín: piñata de estrella con patitas, contenta de que no la alcances */
+tam("pinatin",34,36);A("pinatin",{v:2,m:"con"},function(s,f,T,p,go){var C=["c","b","a","g","v"],b=LT([0,-1.4,-2,0,-1.4,-2],f),cx=17,cy=16+b,r=LT([0,.05,.08,0,-.05,-.08],f);
+ pata(s,f,3,14,cy+9,33.6,1.2,"o",3,3,2);pata(s,f,0,20,cy+9,33.6,1.2,"o",3,3,2);
+ for(var i=0;i<5;i++){var a=i/5*TAU-1.571+r,x=cx+Math.cos(a)*15,y=cy+Math.sin(a)*14.4,q=C[i];s.poly([cx+Math.cos(a-.5)*8,cy+Math.sin(a-.5)*8,x,y,cx+Math.cos(a+.5)*8,cy+Math.sin(a+.5)*8],q,function(X,Y){return Y<cy-3?3.4:X>cx+5?1.6:2.4});
+  s.cap(cx+Math.cos(a-.36)*10.4,cy+Math.sin(a-.36)*10.4,cx+Math.cos(a+.36)*10.4,cy+Math.sin(a+.36)*10.4,.8,"#ffffff",3);s.cap(x,y,x+Math.sin(f+i)*1.4,y+4,.7,C[(i+2)%5],3);s.cap(x,y,x-1.6,y+3.4,.6,C[(i+3)%5],2)}
+ s.ell(cx,cy,9,9,"c",sph(cx-3,cy-4,10,10,.12));for(i=-1;i<2;i++)s.rect(cx-9,cy+i*5.4-1,18,2,["a","#ffffff","b"][i+1],i<0?3:2.4,{on:1,onm:["c"]});
+ ojo(s,cx-5.4,cy-4,4,4.6,T?1:1.8,1.2,1.8,2.2,T?YL:0);ojo(s,cx+1.6,cy-4,4,4.6,T?1:1.8,1.2,1.8,2.2,T?YL:0);s.poly([cx-3,cy+2.4,cx+4,cy+2.4,cx+.6,cy+5.4],K,0);s.rect(cx-1,cy+2.4,3,1,"#ffffff",4,FX)});
+/* Boleto: boleto del metro con banda negra y orilla de sierra */
+tam("boleto",28,24);A("boleto",{v:1.7,m:"pap",pal:{x1:"#3a2a4a",x2:"#e84a78"}},function(s,f,T,p,go){var b=T?1:LT([0,-1,-1.6,0,-1,-1.6],f),y=3+b,k=go?3:T?-1:LT([0,.6,1,0,-.6,-1],f),i;
+ if(!go){pata(s,f,3,10,y+15,21.6,1.1,"x1",2.6,2.4,2);pata(s,f,0,18,y+15,21.6,1.1,"x1",2.6,2.4,2)}
+ s.poly([3+k,y,25+k,y,24-k*.4,y+15,2-k*.4,y+15],"w",function(X,Y){return Y<y+2?4:X>21?2:3});for(i=0;i<6;i++)s.poly([2.6+i*3.7,y+14.6,4.4+i*3.7,y+17.6+(go?1:0),6.2+i*3.7,y+14.6],"#e8eeff",i%2?3.8:2.6);
+ s.poly([3+k,y+1.6,25+k,y+1.6,24.8+k,y+4.8,2.8+k,y+4.8],"x1",1.4);s.poly([2.6,y+11,24.4,y+11,24.2,y+13.2,2.4,y+13.2],"p",3);
+ ojo(s,8.4,y+5.8,4,4.2,T?.8:1.6,1.2,1.8,2,T?YL:0);ojo(s,15.4,y+5.8,4,4.2,T?.8:1.6,1.2,1.8,2,T?YL:0);s.cap(7.6,y+5,12.4,y+6.8,.7,K,0);s.cap(20,y+5,15.4,y+6.8,.7,K,0);if(go){s.rect(0,y+4,3,1,"#ffffff",4,FX);s.rect(0,y+9,4,1,"#ffffff",4,FX)}});
+/* Nanobot: canica de metal con un ojo verde y cuatro patas de araña */
+tam("nanobot",22,22);A("nanobot",{v:2.4,m:"maq"},function(s,f,T,p,go){var b=T?1:LT([0,-1,-.6,0,-1,-.6],f),y=9+b;
+ [[-1,0,3.2],[1,3,3.2],[-1,3,6.4],[1,0,6.4]].forEach(function(q){var l=LT([0,1,2,1,0,0],f+q[1]),x=11+q[0]*3,X=11+q[0]*(q[2]+4);s.cap(x,y+2,X-q[0],y+1-l*.5,.9,"#5a6488",q[0]<0?3:1.6);s.cap(X-q[0],y+1-l*.5,X,20-l,.9,"#5a6488",q[0]<0?3:1.6);s.dot(X,20-l,"#3dff7a",3)});
+ s.cap(11,y-5,11,y-8,.6,"#5a6488",3);s.ell(11,y-8.4,1.5,1.5,"#3dff7a",f%2||T?4:2);
+ s.ell(11,y,6.6,6,"#a8b4d4",sph(8.6,y-3,7.6,7,.15));s.rect(4.6,y+2.4,12.8,1.2,"#5a6488",1.6,{on:1,onm:["#a8b4d4"]});s.ell(11.8,y-.4,3.7,3.5,K,0);s.ell(11.8,y-.4,2.8,2.6,T?"#ff4a5a":"#3dff7a",T?3.6:3);s.rect(T?11.4:12.2,y-1.2,1.6,1.8,K,0,FX);s.dot(10.4,y-2,"#e8fff0")});
+/* Foco: bombilla prendida con cara de pocos amigos */
+tam("foco",24,30);A("foco",{v:1.3,m:"vid",pal:{x1:"#ffd84a",x2:"#ff9a2a",x3:"#8a94b8"}},function(s,f,T,p,go){var b=T?0:LT([0,-1,-1.6,-1,0,.6],f),y=11+b,li=T?1:LT([0,1,1,0,1,0],f),i;
+ if(li)for(i=0;i<8;i++){var a=i/8*TAU+f*.13;s.cap(12+Math.cos(a)*10,y+Math.sin(a)*10,12+Math.cos(a)*(T===2?12.4:11.4),y+Math.sin(a)*(T===2?12.4:11.4),.6,"x1",4)}
+ s.rect(8,y+7,8,6.6,"x3",function(x){return x<10.4?3.6:x>14?1.2:2.4});s.rect(8,y+9,8,1,K,0,{on:1,onm:["x3"]});s.rect(8,y+11.4,8,1,K,0,{on:1,onm:["x3"]});s.ell(12,y+14.4,2.4,1.4,K,1);
+ s.ell(12,y,8.4,8.2,"x1",sph(8.8,y-4,10,10,.2));s.poly([6.6,y+5,17.4,y+5,15.6,y+8.4,8.4,y+8.4],"x1",1.8);s.ell(8.4,y-4,2,2.4,"#ffffff",4,{nol:1});
+ s.cap(9,y+5,10,y+2.6,.5,"x2",2);s.cap(10,y+2.6,12,y+4.4,.5,"x2",2);s.cap(12,y+4.4,14,y+2.6,.5,"x2",2);s.cap(14,y+2.6,15,y+5,.5,"x2",2);
+ ojo(s,7.6,y-2.4,3.8,4,T?1:1.6,1,1.8,2,T?"#ff5a5a":0);ojo(s,13.2,y-2.4,3.8,4,T?1:1.6,1,1.8,2,T?"#ff5a5a":0);if(T){s.cap(7,y-4,11,y-2.2,.6,K,0);s.cap(17.4,y-4,13.4,y-2.2,.6,K,0)}});
+/* Chispa: chispazo vivo de ocho picos */
+tam("chispa",26,26);A("chispa",{v:2.2,m:"fan",pal:{x1:"#ffd23c",x2:"#fff6c8",x3:"#ff8a2a"}},function(s,f,T,p,go){var g0=LT([0,.2,.4,.2,0,-.2],f),y=13+LT([0,-1,0,1,0,-1],f),i,a,P0=[],P1=[];
+ for(i=0;i<16;i++){a=i/16*TAU+g0*.5;var r=i%2?5.4:(i%4?9+((f+i)%3):12-((f+i)%2)*1.6)*(T?.84:1);P0.push(13+Math.cos(a)*r,y+Math.sin(a)*r);P1.push(13+Math.cos(a)*r*.66,y+Math.sin(a)*r*.66)}
+ s.poly(P0,"x3",function(X,Y){return Y<y-2?3.4:2.4});s.poly(P1,"x1",3.4);s.ell(13,y,5.8,5.4,"x2",sph(11.4,y-2,7,6.6,.3));
+ ojo(s,9.6,y-2.2,3,3.8,T?.8:1.2,1,1.4,1.8,T?"#ff5a5a":0);ojo(s,14,y-2.2,3,3.8,T?.8:1.2,1,1.4,1.8,T?"#ff5a5a":0);bx(s,12,y+2.8,3,1,K)});
 /* ================= CONEXIÓN CON EL JUEGO ================= */
 /* tono y ojos por versión: los ojos son un color exacto, así un cuerpo claro ya no se pinta de rojo en 2.0 y 3.0 */
 function tono(src,o){var w=src.width,h=src.height,c=document.createElement("canvas");c.width=w;c.height=h;var g=c.getContext("2d",{willReadFrequently:true});g.drawImage(src,0,0);var id=g.getImageData(0,0,w,h),d=id.data,X=hx(o.eye),Dk=hx("#1b1230"),R=o.rim?hx(o.rim):null,i;

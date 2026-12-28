@@ -1,11 +1,13 @@
 /* NEONIA · Modo pruebas (para probar con los amigos)
-   Con PRUEBAS = true todos los héroes salen desbloqueados para todos los que abran el juego.
+   Con PRUEBAS encendido todos los héroes y zonas salen abiertos.
    Lo que se regala queda anotado en N.S.pruebaH; si luego se apaga (PRUEBAS = false), se quita solo lo regalado. */
 (function(N){"use strict";
 /* red de seguridad: un degradado con números rotos ya no tumba el cuadro completo */
 (function(){var P=CanvasRenderingContext2D.prototype,oR=P.createRadialGradient,oL=P.createLinearGradient;function f(v){return isFinite(v)?v:0}
  P.createRadialGradient=function(a,b,c,d,e,g){return oR.call(this,f(a),f(b),Math.max(0,f(c)),f(d),f(e),Math.max(0,f(g)))};P.createLinearGradient=function(a,b,c,d){return oL.call(this,f(a),f(b),f(c),f(d))}})();
-var PRUEBAS=true;N.PRUEBAS=PRUEBAS;
+/* quien llega por primera vez juega el juego de verdad: abre zonas y héroes jugando.
+   El modo pruebas queda para quien ya lo traía (tus amigos) y para quien abra el enlace con ?pruebas=1; con ?pruebas=0 se quita. */
+var PRUEBAS=(function(){try{var q=/[?&#]pruebas=([01])/.exec(location.search+location.hash),S=N.S;if(q){S.modoP=+q[1];N.save()}if(S.modoP!=null)return!!S.modoP;return!!(S.pruebaH&&S.pruebaH.length)}catch(e){return false}})();N.PRUEBAS=PRUEBAS;
 function grant(){var S=N.S;if(!S||!N.HEROES)return;S.owned=S.owned||{};var g=S.pruebaH||(S.pruebaH=[]),ch=0;
  N.HEROES.forEach(function(H){if(!S.owned[H.id]){S.owned[H.id]=1;if(g.indexOf(H.id)<0)g.push(H.id);ch=1}});if(ch)try{N.save()}catch(e){}}
 function revoke(){var S=N.S;if(!S||!S.pruebaH||!S.pruebaH.length)return;S.pruebaH.forEach(function(id){if(S.owned&&id!=="nova")delete S.owned[id]});if(S.owned&&!S.owned[S.sel])S.sel="nova";S.pruebaH=[];try{N.save()}catch(e){}}
@@ -32,8 +34,8 @@ if(U&&U.SCR){U.SCR.pruebas=function(u){var h=U.h,w=h("div","ptest");u.appendChil
  function pb(id,n,sub,fn,cls){var b=U.btn("","pbb"+(cls||""),fn);var c=null;try{c=id?(N.retratoJefe?N.retratoJefe(id,56):U.cxSpr?U.cxSpr("boss",id,true,56):null):null}catch(e){}if(c)b.appendChild(c);var t=h("div");t.appendChild(h("b",null,n));t.appendChild(h("small",null,sub));b.appendChild(t);g.appendChild(b)}
  function draw(){g.innerHTML="";var D=N.BOSS.D;if(TAB==="amigos"||TAB==="jefes")N.STAGES.forEach(function(S0,i){var am=!!BN[S0.boss];if(am!==(TAB==="amigos"))return;pb(S0.boss,D[S0.boss]?D[S0.boss].n:S0.bn,S0.n,function(){startAt(i,true)},am?" sec":"")});
   else if(TAB==="mini")Object.keys(D).filter(function(k){return D[k].mini}).forEach(function(k){var s=N.STAGES.filter(function(q){return q.mini===k})[0];pb(k,D[k].n,s?s.n:"Errante",function(){startMini(k)})});
-  else N.STAGES.forEach(function(S0,i){pb(null,S0.n,S0.secret?"Reto de amigo":"Mundo "+(S0.w||1),function(){startAt(i,false)})})}
- [["amigos","Amigos ★"],["jefes","Jefes"],["mini","Minijefes"],["stages","Stages"]].forEach(function(q){var b=U.btn(q[1],"wt"+(TAB===q[0]?" on":""),function(){TAB=q[0];[].forEach.call(tabs.children,function(x){x.classList.remove("on")});b.classList.add("on");draw()});tabs.appendChild(b)});draw();
+  else N.STAGES.forEach(function(S0,i){pb(null,S0.n,S0.secret?"Función Estelar":"Mundo "+(S0.w||1),function(){startAt(i,false)})})}
+ [["amigos","Estrellas ★"],["jefes","Jefes"],["mini","Minijefes"],["stages","Stages"]].forEach(function(q){var b=U.btn(q[1],"wt"+(TAB===q[0]?" on":""),function(){TAB=q[0];[].forEach.call(tabs.children,function(x){x.classList.remove("on")});b.classList.add("on");draw()});tabs.appendChild(b)});draw();
  w.appendChild(U.back("menu"))}}
 var U=N.UI;if(U&&U.SCR&&U.SCR.menu){var oM=U.SCR.menu;U.SCR.menu=function(u){try{run()}catch(e){}var r=oM.apply(this,arguments);
  if(PRUEBAS)try{var w=u.querySelector(".menu3");if(w&&!u.querySelector(".prueba")){var b=document.createElement("button");b.className="prueba";b.textContent="🧪 Panel de pruebas";b.onclick=function(){try{SFX.play("confirmar")}catch(e){}N.go("pruebas")};u.appendChild(b)}}catch(e){}return r}}

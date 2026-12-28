@@ -187,8 +187,10 @@ function mod(id,f,m,st){var D=E[id],c;if(m==="gigante"){var s=new S(Math.ceil(D.
  if(m==="veloz"){g.fillStyle=col;for(var i=0;i<3;i++)g.fillRect(0,8+i*4,3,1)}
  if(m==="espejo"){g.fillStyle="#ffffff";g.fillRect(o.width-6,5,1,3);g.fillRect(o.width-7,6,3,1)}
  return o}
-function ver(id,f,v,st){var D=E[id],pal={},sh=v===2?55:110;for(var k in D.pal){var q=PX.toHsv(D.pal[k]);pal[k]=PX.hsv(q[0]+sh,Math.min(100,q[1]+8),q[2])}var s=new S(D.w,D.h,pal);if(EN.txDe)s.tx=EN.txDe(id,D);s.gk="e"+id+"v"+v;D.draw(s,f||0,st);return s.render({rim:s.tx?null:"#ff6fb0"})}
+/* los bugs se dibujan nativos a 1.5: en el teléfono medían menos de medio centímetro y no se entendía qué eran */
+function ek(D){return D.esc||(D.ae&&!D.min&&!D.hero?1.5:1)}
+function ver(id,f,v,st){var D=E[id],pal={},sh=v===2?55:110;for(var k in D.pal){var q=PX.toHsv(D.pal[k]);pal[k]=PX.hsv(q[0]+sh,Math.min(100,q[1]+8),q[2])}var k0=ek(D),s=new S(Math.ceil(D.w*k0)+(k0>1?2:0),Math.ceil(D.h*k0)+(k0>1?2:0),pal);s.sc=k0;if(EN.txDe)s.tx=EN.txDe(id,D);s.gk="e"+id+"v"+v;D.draw(s,f||0,st);return s.render({rim:s.tx?null:"#ff6fb0"})}
 /* ---------- render ---------- */
-function frame(id,f,st){var D=E[id]||B[id];var s=new S(D.w,D.h,D.pal);if(EN.txDe)s.tx=EN.txDe(id,D);s.gk="e"+id;D.draw(s,f||0,st);return s.render({rim:s.tx?null:EN.B&&EN.B[id]?"#ffb04f":"#ff6fb0"})}
+function frame(id,f,st){var D=E[id]||B[id];var k0=E[id]?ek(D):1,s=new S(Math.ceil(D.w*k0)+(k0>1?2:0),Math.ceil(D.h*k0)+(k0>1?2:0),D.pal);s.sc=k0;if(EN.txDe)s.tx=EN.txDe(id,D);s.gk="e"+id;D.draw(s,f||0,st);return s.render({rim:s.tx?null:EN.B&&EN.B[id]?"#ffb04f":"#ff6fb0"})}
 function elite(id,f,st){var e=EL[id],D=E[e.base],k=e.k,s=new S(Math.ceil(D.w*k)+2,Math.ceil(D.h*k)+2,D.pal);s.sc=k;if(EN.txDe)s.tx=EN.txDe(e.base,D);s.gk="el"+id;D.draw(s,f||0,st);e.extra(s,f||0);return s.render({rim:"#ffd23c"})}
-return{E:E,EL:EL,B:B,MODS:MODS,mod:mod,ver:ver,EXTRA:EN_EXTRA,frame:frame,elite:elite,ORDER:["bitito","veloz","zumbi","tanque","escupin","embestidor","bomba","gelatin","fantasmin","curita","nido","antenita","topo","pulpo","pinatin","iman"]}})();
+return{E:E,EL:EL,B:B,MODS:MODS,mod:mod,ver:ver,EXTRA:EN_EXTRA,frame:frame,ek:ek,elite:elite,ORDER:["bitito","veloz","zumbi","tanque","escupin","embestidor","bomba","gelatin","fantasmin","curita","nido","antenita","topo","pulpo","pinatin","iman"]}})();

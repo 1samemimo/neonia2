@@ -6,7 +6,7 @@
 (function(N){"use strict";
 var U=N.UI,h=U.h,btn=U.btn,SCR=U.SCR,RES=null;
 function ok(R){return R&&R.P&&N.scr==="game"&&!R.won&&!R.over&&!R.coop&&!R.daily&&!R.inf&&!(N.NET&&N.NET.rj)&&R.t>5&&!R.his&&!R.hilo&&!R.clasif}
-function pack(R){var P=R.P,i=N.STAGES.indexOf(R.S);if(i<0)return null;
+function pack(R){var P=R.P,i=N.STAGES.indexOf(R.S);if(i<0)i=R.si;if(!(i>=0)||R.ll&&R.ll.st===2)return null;
  return{v:1,ts:Date.now(),stage:i,hero:P.id,risk:R.risk,pacts:(R.pacts||[]).slice(),t:R.t,lv:P.lv,xp:P.xp,xpN:P.xpN,hp:P.hp,max:P.max,
   w:P.w.map(function(w){return{id:w.id,lv:w.lv,ev:!!w.ev,fb:w.fb?{id:w.fb.id,lv:w.fb.lv,ev:!!w.fb.ev}:null}}),pas:JSON.parse(JSON.stringify(P.pas||{})),
   chips:R.chips||0,kills:R.kills||0,rer:R.rer,banN:R.banN,ban:R.ban||null,lot:R.lot?R.lot.has.slice():[],mini:!!R.miniCalled,rev:P.rev}}

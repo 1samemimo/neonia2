@@ -41,4 +41,6 @@ pon("cajita",{m:"pap",pal:{c:"#c08848",t:"#ecd8a8",r:"#d8404e",p:"#6a4630"},tx:{
  s.poly([3+li,y,16+li,y,16,y+11.6,3,y+11.6],"c",function(a){var k=a<5?3:a>13?1:2;PX.lv(k+.4);return k},{ink:"c"});s.rect(8.2+li*.6,y,2.6,11.6,"t",3,{on:1,nocast:1});s.rect(3,y+8.6,13,1.6,"r",2,{on:1,nocast:1});
  s.poly([3+li,y+.4,8.6+li,y+.4,6.4+li,y-op,.6+li,y-op+1.2],"c",3,{ink:"t1"});s.poly([10.4+li,y+.4,16+li,y+.4,18.6+li,y-op+1.4,12.8+li,y-op],"c",2,{ink:"t2"});
  var ey=Math.round(y+3);s.rect(5,ey,2,T?4:3,K,null,FX);s.rect(12,ey,2,T?4:3,K,null,FX);s.rect(5,ey,1,1,W,null,FX);s.rect(12,ey,1,1,W,null,FX);s.rect(4,ey-1,3,1,K,null,FX);s.rect(12,ey-1,3,1,K,null,FX);if(T){s.rect(7,ey+4,5,2,K,null,FX);s.rect(8,ey+4,1,1,W,null,FX);s.rect(10,ey+4,1,1,W,null,FX)}else s.rect(8,ey+4,3,1,K,null,FX)});
+/* la gente chica de los jefes, al mismo tamaño que los demás bugs */
+["conito","dulcito","archivito","canastilla","velita","calaquita","rudito","kilito","lirio","charal","abanderado","serpentin","enfermerobot","foquito","memorin","ojito","tuerquita","brasita","palomito","teporingo"].forEach(function(id){if(E[id])E[id].esc=1.5});["satelitin","popupcito"].forEach(function(id){if(E[id])E[id].esc=1.25});
 })(N);

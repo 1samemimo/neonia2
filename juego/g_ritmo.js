@@ -10,7 +10,7 @@ function vivoMini(R){return R&&R.mini&&!R.mini.dead}
 /* ---------- 3 · un suceso grande a la vez ---------- */
 RT.libre=function(R,gap){if(!R)return false;if(R.t<(R.bigT||0)+(gap||30)||vivoMini(R))return false;R.bigT=R.t;return true};
 /* ---------- 4 · mínimo de bugs vivos ---------- */
-var MIN=[10,20,35,52,70,86,100,112,122,130];
+var MIN=[9,17,30,44,58,71,82,92,100,108];
 RT.vivos=function(R,t){var n=0;for(var i=0;i<R.E.length;i++){var e=R.E[i];if(!e.dead&&(!t||e.t===t))n++}return n};
 RT.falta=function(R){if(R.t<12||R.arena||R.tut)return 0;if(R.rtT==null||R.t-R.rtT>.5||R.t<R.rtT){R.rtT=R.t;R.rtN=RT.vivos(R)}
  var m=Math.min(9,R.t/60),i=Math.floor(m),lo=MIN[i],hi=MIN[Math.min(9,i+1)],mn=(lo+(hi-lo)*(m-i))*(vivoMini(R)?.35:1)*(R.ad&&R.ad.br>0?.6:1)*(R.lowfx?.75:1)*(N.DIF?N.DIF.oleada():1);

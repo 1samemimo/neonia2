@@ -14,14 +14,14 @@ function min(){return R_().t/60}
 /* ---------- curva ---------- */
 function pot(R){if(R._pot)return R._pot;var u=N.S.up||{},t=N.S.tal,k=0;if(R.clasif)return R._pot={d:1,h:1};if(R.tk)for(var q in R.tk)if(typeof R.tk[q]==="number")k++;return R._pot={d:Math.pow((1+.05*(u.dmg||0))*(1+.04*(u.xp||0))*(1+.03*(u.spd||0))*(1+.012*k),1.15),h:Math.pow((1+.1*(u.hp||0))*(1+.22*(u.revive||0))*(1+.03*(u.spd||0))*(1+.012*k),.85)}}
 function zon(R,a,b){var z=R.si||0;return z>14?1:a+(b-a)*mn(1,z/13)}
-DF.hp=function(m){var R=R_();return zon(R,.8,1.1)*(1+m*.12+m*m*.0115)*pot(R).d};
+DF.hp=function(m){var R=R_();return zon(R,.8,1.1)*(1.06+m*.13+m*m*.0125)*pot(R).d};
 DF.dmg=function(){var R=R_(),m=min();return zon(R,.74,1)*(.72+.28*mn(1,mx(0,m-1)/4.5))*(1+m*.05+mx(0,m-5)*.03)*pot(R).h*(1+mn(14,R.si||0)*.012)};
 DF.vel=function(){var R=R_();if(R._velT===R.t)return R._vel;R._velT=R.t;return R._vel=1+mn(.14,mx(0,min()-2)*.016)};
 DF.prisa=function(){return mx(.55,1-min()*.045)};
 /* ---------- hora pico y valle ---------- */
 var PI=[[205,20],[305,24],[405,27],[510,30]];
-DF.fase=function(){var R=R_();if(!R||R.boss||R.arena||R.tut||R.sinBugs||R.ctr)return 0;for(var i=0;i<PI.length;i++){var a=R.t-PI[i][0];if(a>=0&&a<PI[i][1])return 1;if(a>=PI[i][1]&&a<PI[i][1]+13)return -1}return 0};
-DF.oleada=function(){var f=DF.fase(),R=R_();if(R.mini&&!R.mini.dead)return 1;return f===1?1.16+min()*.04:f===-1?.45:1};
+DF.fase=function(){var R=R_();if(!R||R.boss||R.ll||R.arena||R.tut||R.sinBugs||R.ctr)return 0;for(var i=0;i<PI.length;i++){var a=R.t-PI[i][0];if(a>=0&&a<PI[i][1])return 1;if(a>=PI[i][1]&&a<PI[i][1]+13)return -1}return 0};
+DF.oleada=function(){var f=DF.fase(),R=R_();if(R.mini&&!R.mini.dead)return 1;if(R.ll)return .74;return f===1?1.16+min()*.04:f===-1?.45:1};
 /* ---------- zarpazo ---------- */
 var CER={chase:1,swarm:1,rata:1,split:1},vivos=0,vT=-1;
 DF.zarpa=function(e,d,ux,uy,dt,sp){if(!DF.on||!CER[e.beh]||e.stampede)return 0;var R=R_();if(vT!==R.t){vT=R.t;DF.act=vivos;vivos=0}

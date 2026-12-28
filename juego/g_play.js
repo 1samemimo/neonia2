@@ -71,7 +71,7 @@ function collect(gm){var P=R.P;if(gm.k==="gem"){var xg=gm.v*(1+.05*(R.clasif?0:N
 function onScreen(e){var c=R.cam;return e.x>c.x-20&&e.x<c.x+N.LW+20&&e.y>c.y-20&&e.y<c.y+N.LH+40}
 /* ---------- aparecer enemigos ---------- */
 function spawn(t,x,y,o){var st=N.EST[t];if(R.mirror&&!(N.SH&&N.SH.allow))return o&&(o.boss||o.mini)?null:{t:t,x:x,y:y,hp:0,max:1,dead:1,r:8,h:16,w:16,kx:0,ky:0,spd:0,dmg:0,xp:0,f:0,tt:0,sc:1,st:"",fl:0,stub:1};if(!st||(R.E.length>320&&!(o&&o.force)))return null;var m=R.t/60,hpM=dk("hp")*(R.S.hpK||1)*(N.DIF?N.DIF.hp(m):1+m*.12+m*m*.009)*(1+(R.shared?.1:.05)*(R.pl-1))*(R.inf?1+R.inf.t/60*.25:1),D=EN.E[t]||{};
- var e={t:t,x:x,y:y,hp:st[0]*hpM,max:st[0]*hpM,spd:st[1],dmg:st[2],r:st[3],xp:st[4],beh:st[5],h:D.h||16,w:D.w||16,kx:0,ky:0,fl:0,st:"",tt:rnd(0,2),f:Math.random()*4,vx:0,vy:0,sc:1,col:(D.pal&&(D.pal.b||D.pal.r||D.pal.p||D.pal.g||D.pal.j||D.pal.o||D.pal.m))||"#ff4fd8"};
+ var e={t:t,x:x,y:y,hp:st[0]*hpM,max:st[0]*hpM,spd:st[1],dmg:st[2],r:st[3],xp:st[4],beh:st[5],h:(D.h||16)*(EN.ek?EN.ek(D):1),w:(D.w||16)*(EN.ek?EN.ek(D):1),kx:0,ky:0,fl:0,st:"",tt:rnd(0,2),f:Math.random()*4,vx:0,vy:0,sc:1,col:(D.pal&&(D.pal.b||D.pal.r||D.pal.p||D.pal.g||D.pal.j||D.pal.o||D.pal.m))||"#ff4fd8"};
  if(o)for(var k in o)e[k]=o[k];
  if(R.pk.prisa&&!e.boss&&!e.mini)e.spd*=1.2;if(!e.boss&&!e.mini)e.spT=.4;
  if(!e.boss&&!e.mini)N.AI.role(e);

@@ -47,6 +47,6 @@ function caen(g){var t=now();for(var i=CAE.length-1;i>=0;i--){var q=CAE[i],k=t-q
  var on=N.S&&N.S.opts&&N.S.opts.flash!==false;g.fillStyle="rgba(8,4,20,.4)";g.beginPath();g.ellipse(q.x,q.y,84,12,0,0,Math.PI*2);g.fill();g.save();if(q.fl&&!s._fijo){g.translate(q.x*2,0);g.scale(-1,1)}g.drawImage(k<.1&&on?N.flashF(s,"ko","#ffffff"):s,q.x-rd(s.width/2),q.y+3-s.height+(s._dy||0));g.restore()}}
 var AN=N.ANIM;if(AN&&AN.draw){var oAD=AN.draw;AN.draw=function(g){if(CAE.length)try{caen(g)}catch(x){warn(x);CAE.length=0}return oAD.apply(this,arguments)}}
 /* ---------- plan B: si faltando poco las hojas no llegaron, se preparan los dibujos de antes ---------- */
-var oU2=N.update;N.update=function(){var r=oU2.apply(this,arguments),R=N.R,id=R&&R.S&&R.S.boss;if(R&&!R._pb&&!R.boss&&DAT[id]&&!HJ.amigo(id)&&R.t>(R.S.bossAt||600)-22){R._pb=1;if(Z.falta(id)&&N.jefeCocer)N.jefeCocer(id)}return r};
+var oU2=N.update;N.update=function(){var r=oU2.apply(this,arguments),R=N.R,id=R&&R.S&&R.S.boss;if(R&&!R._pb&&!R.boss&&DAT[id]&&!HJ.amigo(id)&&(R.t>(R.S.bossAt||600)-22||R.ll)){R._pb=1;if(Z.falta(id)&&N.jefeCocer)N.jefeCocer(id)}return r};
 Z.falta=function(id){return!DAT[id]||HJ.falla>3||!HJ.tiene(id,1,["idle"])};
 })(N);
