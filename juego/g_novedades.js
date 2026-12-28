@@ -2,6 +2,7 @@
 (function(N){"use strict";
 var VER="28 dic 2026",U=N.UI,h=U.h,btn=U.btn;N.NOV=VER;
 var LIST=[["🏟️","Dieciocho lugares más","Ya todos los jefes de zona pelean en su propio mundo, uno por fase. El Ajolote: el embarcadero, bajo el agua y la laguna que brilla. El Árbitro: la final, la cabina del VAR y el tiempo extra. La Serpiente: la cima, la cámara de glifos y el quinto sol. La Dra. Cuarentena te mete en una caja de Petri. El Apagón te sube a su tormenta. Y con NEONIA.EXE la ciudad se dobla… y luego se borra."],
+ ["👑","Trajes de Reyes","Hasta el 6 de enero: Reina de Oriente para Nova, Rey del desierto para Volt y Doña Rosca para Lupe, con su rosca de sombrero. Salen en la máquina De Reyes o los compras con chips en Héroes. Si lo consigues, es tuyo para siempre."],
  ["🎟","Las Cápsulas se hicieron de nuevo","Tres máquinas: la del barrio, la destacada que cambia cada lunes y la de Reyes hasta el 6 de enero. Le das vuelta a la manivela y las cápsulas se abren una por una. Ahora salen compañeros, trajes, remates y adornos para tu tarjeta, y lo que ya tienes no se repite."],
  ["🐾","Quince compañeros","Un tlacuache que te junta chips, un xolo que muerde, un alebrije que escupe fuego de colores… Te siguen en la partida, hacen su gracia solos y tus amigos también los ven. Los repetidos suben de nivel."],
  ["👁️","Vitrina: escoge lo que quieres","Ahí ves todo lo que puede salir, animado, y casi todo se canjea con estrellitas. El épico es seguro cada 10 y el legendario a las 50."],

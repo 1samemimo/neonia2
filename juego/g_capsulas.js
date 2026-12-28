@@ -28,7 +28,7 @@ function trajesDe(f){var L=[];N.HEROES.forEach(function(H){if(!N.S.owned[H.id])r
 CP.maquinas=function(){var w=semana(),L=CO.L.filter(function(q){return q.r==="l"&&!q.temp}),T=trajesDe(0),F=G.featured(),out=[];
  out.push({id:"barrio",n:"La del barrio",c:"#ff4fd8",th:{a:"#ff4fd8",d:"#8a2a78",l:"#ffb0ec",t:"CAPSULAS"},sub:"De todo un poco. Aquí salen todos los premios.",L:L[(w+1)%L.length].id,T:T.length?T[(w*7+3)%T.length]:null});
  out.push({id:"dest",n:"Destacada",c:"#ffd23c",th:{a:"#ffd23c",d:"#a87a10",l:"#fff1a8",t:"DESTACADA",oro:1},L:L[w%L.length].id,T:T.length?T[(w*5+1)%T.length]:null,F:F,dias:quedan(),sub:CO.BY[L[w%L.length].id].n+(T.length?" y "+N.SKINS[T[(w*5+1)%T.length][1]].n:"")+" salen más."});
- if(TE&&TE.viva())out.push({id:"temp",n:"De Reyes",c:"#ff5a6a",th:{a:"#e8304e",d:"#1f7a44",l:"#ffe98a",t:"REYES",oro:1},L:"camellito",T:null,E:"pinatita",dias:TE.dias(),sub:"Camellito y Piñatita solo salen aquí."});return out};
+ if(TE&&TE.viva())out.push({id:"temp",n:"De Reyes",c:"#ff5a6a",th:{a:"#e8304e",d:"#1f7a44",l:"#ffe98a",t:"REYES",oro:1},L:"camellito",T:X.trajesTemp?X.trajesTemp()[0]:null,E:X.trajesTemp?null:"pinatita",dias:TE.dias(),sub:"Camellito, Piñatita y los trajes de Reyes solo salen aquí."});return out};
 function maq(id){var L=CP.maquinas();return L.filter(function(q){return q.id===id})[0]||L[0]}
 
 /* ================= PREMIOS ================= */
@@ -46,7 +46,7 @@ function premio(r,B,g){var SS=SH.S(),T=[];
  if(r==="c")return saldo([[36,{k:"chips",v:100+fl(M.random()*11)*10}],[40,{k:"boost",id:pick(N.BOOSTS).id,q:1}],[24,{k:"estr",v:2+fl(M.random()*2)}]]);
  if(r==="r"){N.TRAILS.forEach(function(t){if(t.p&&!SS.trails[t.id])T.push({k:"trail",id:t.id})});["cazabugs","noctambulo","tianguis"].forEach(function(t){if(!SS.titles[t])T.push({k:"title",id:t})});
   return saldo([[30,compa("r")],[14,rand(remates("r"))],[24,rand(cosm("r"))],[21,{k:"stamp",id:estampa(B),q:1}],[8,rand(T)],[4,{k:"boost",id:pick(N.BOOSTS).id,q:2}]])}
- if(r==="e"){if(B.id==="temp"&&M.random()<.55){var te=remates("e",1).concat(cosm("e",1));if(te.length&&M.random()<.55)return pick(te);return{k:"comp",id:"pinatita"}}
+ if(r==="e"){if(B.id==="temp"&&M.random()<.55){var te=remates("e",1).concat(cosm("e",1),(X.trajesTemp?X.trajesTemp():[]).filter(function(q){return N.S.owned[q[0]]&&!X.skinOwned(q[0],q[1])}).map(function(q){return{k:"skin",pick:q}}));if(te.length&&M.random()<.55)return pick(te);return{k:"comp",id:"pinatita"}}
   if(B.id==="dest"&&M.random()<.5){if(B.T&&!X.skinOwned(B.T[0],B.T[1]))return{k:"skin",pick:B.T};return{k:"stamp",id:pick(B.F),q:2}}
   return saldo([[26,compa("e")],[20,traje()],[14,rand(cosm("e"))],[9,rand(remates("e"))],[12,{k:"stamp",id:estampa(B),q:2}],[10,dorada()],[5,recolor()],[4,mejora()]])}
  /* legendario: en las máquinas con estrella, mitad y mitad; si no te tocó, el siguiente es seguro */
@@ -100,7 +100,7 @@ function rareza(p){return p.k==="comp"?CO.BY[p.id].r:p.k==="remate"?CO.RB[p.id].
 function nombre(p){return p.k==="comp"?CO.BY[p.id].n:p.k==="remate"?CO.RB[p.id].n:p.k==="fondo"?CU.FB[p.id].n:p.k==="marco"?CU.MB[p.id].n:p.k==="skin"?N.SKINS[p.pick[1]].n:p.k==="hero"||p.k==="stamp"?hn(p.id):p.k==="gold"?N.LOT.card(p.id).n:p.id}
 /* ficha de un premio */
 function ficha(p,re,res){p.r=p.r||rareza(p);var R=rar(p.r),v=CU.ventana(tipo(p),"gcF"),c=v.c,t=tengo(p),b=h("div","gcFa");v.o.style.setProperty("--rc",R.col);b.appendChild(arte(p,1));c.appendChild(b);c.appendChild(h("i","gcSt",R.st+" "+R.n));var n=h("b","gcFn");n.textContent=nombre(p);c.appendChild(n);
- var d=p.k==="comp"?CO.BY[p.id].d:p.k==="skin"?"Traje para "+hn(p.pick[0])+(t?".":". Se anima igual que el original."):p.k==="remate"?"Así truenan los bugs que vences. Solo se ve, no pega más.":p.k==="fondo"||p.k==="marco"?"Se ve en tu tarjeta de jugador y en el menú.":p.k==="stamp"?(t?G.famaTxt(p.id):"Con 5 fragmentos se desbloquea. Llevas "+((N.S.frag&&N.S.frag[p.id])||0)+"."):p.k==="gold"?"Esa carta de la Lotería te da +8 % de daño cada vez que la eliges.":res?res.s:"";c.appendChild(h("p","onote",d));
+ var d=p.k==="comp"?CO.BY[p.id].d:p.k==="skin"?"Traje para "+hn(p.pick[0])+(t?".":". Se anima igual que el original.")+(N.S.owned[p.pick[0]]?"":" Todavía no tienes a "+hn(p.pick[0])+"."):p.k==="remate"?"Así truenan los bugs que vences. Solo se ve, no pega más.":p.k==="fondo"||p.k==="marco"?"Se ve en tu tarjeta de jugador y en el menú.":p.k==="stamp"?(t?G.famaTxt(p.id):"Con 5 fragmentos se desbloquea. Llevas "+((N.S.frag&&N.S.frag[p.id])||0)+"."):p.k==="gold"?"Esa carta de la Lotería te da +8 % de daño cada vez que la eliges.":res?res.s:"";c.appendChild(h("p","onote",d));
  if(p.k==="comp"){var lv=CO.lv(p.id),l=h("div","gcLv");for(var i=1;i<=5;i++)l.appendChild(h("i",i<=lv?"on":""));l.appendChild(h("span",null,lv?"Nivel "+lv+" de 5 · su gracia sale cada "+rd(CO.cd(p.id,lv))+" s":"Repetido sube de nivel (máximo 5)"));c.appendChild(l)}
  var ro=h("div","gcBo");c.appendChild(ro);
  if(t&&puesto(p)!==null){var on=puesto(p);ro.appendChild(btn(on?"✓ Puesto":p.k==="comp"?"Que me acompañe":p.k==="hero"?"Elegirlo":"Ponérmelo",on?"":"big prim",function(){ponte(p);v.cierra();re&&re()}))}
@@ -169,7 +169,7 @@ function probas(){var v=CU.ventana("Probabilidades"),c=v.c;RAR.forEach(function(
 /* ================= VITRINA ================= */
 function lista(k){var temp=TE&&TE.viva();function o(L,kk){return L.filter(function(q){return q.r!=="c"&&(!q.temp||temp||tengo({k:kk,id:q.id}))}).sort(function(a,b){return RI[b.r]-RI[a.r]}).map(function(q){return{k:kk,id:q.id,r:q.r}})}
  if(k==="comp")return o(CO.L,"comp");if(k==="remate")return o(CO.RM,"remate");if(k==="fondo")return o(CU.FO,"fondo");if(k==="marco")return o(CU.MA,"marco");
- if(k==="skin")return trajesDe(0).map(function(q){return{k:"skin",pick:q,r:"e"}});if(k==="stamp")return pool().map(function(H){return{k:"stamp",id:H.id,r:"r"}});if(k==="gold")return N.LOT?N.LOT.CARDS.map(function(c){return{k:"gold",id:c.id,r:"e"}}):[];return[]}
+ if(k==="skin")return(X.trajesTemp?X.trajesTemp().filter(function(q){return temp||X.skinOwned(q[0],q[1])}):[]).concat(trajesDe(0)).map(function(q){return{k:"skin",pick:q,r:"e"}});if(k==="stamp")return pool().map(function(H){return{k:"stamp",id:H.id,r:"r"}});if(k==="gold")return N.LOT?N.LOT.CARDS.map(function(c){return{k:"gold",id:c.id,r:"e"}}):[];return[]}
 function vitrina(re,k0){var v=CU.ventana("Vitrina","gcV"),c=v.c,tp=h("p","onote"),tabs=h("div","gcVt"),g=h("div","gcG"),k=k0||"comp";c.appendChild(tp);c.appendChild(tabs);c.appendChild(g);
  var fi=btn("1 ficha · ✦ 10","gcFi",function(){if(S().st<10){SFX.play("bloqueado");N.toast("Te faltan estrellitas","Cada tirada te da 1");return}S().st-=10;S().f++;N.save();SFX.play("compra");pinta();re&&re()});
  [["comp","Compañeros"],["skin","Trajes"],["remate","Remates"],["fondo","Fondos"],["marco","Marcos"],["stamp","Estampas"],["gold","Doradas"]].forEach(function(q){var b=btn(q[1],q[0]===k?"act":"",function(){k=q[0];[].forEach.call(tabs.children,function(z){z.classList.remove("act")});b.classList.add("act");pinta()});tabs.appendChild(b)});
