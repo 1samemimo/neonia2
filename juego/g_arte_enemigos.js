@@ -669,8 +669,12 @@ N.eliteF=function(id,f){var e=EN.EL&&EN.EL[id],D=e&&E[e.base];if(!D||!D.ae||D.mi
 function preE(R,t){var L=R.E;for(var i=0;i<L.length;i++){var e=L[i],id=e.dead?null:e.elite&&!e.boss?e.elite:e.mini&&e.art==="EL"?e.bid:null,q=id&&EN.EL&&EN.EL[id];if(!q)continue;var t0=e.t;if(e.t!==q.base){e.t=q.base;EX[id]=cual(e,t);e.t=t0}else EX[id]=cual(e,t)}}
 var oR2=N.render;N.render=function(t){DIB=1;try{if(N.R&&N.R.E)preE(N.R,t);return oR2.apply(this,arguments)}finally{DIB=0}};
 /* los adornos de élite siguen el cuerpo nuevo (antes quedaban flotando o tapaban la cara) */
-if(EN.EL){if(EN.EL.reina)EN.EL.reina.extra=function(s,f){var y=6.4+LT([0,-1,-1,0,1,1],f)*.8;s.poly([12.6,y,12.2,y-3.4,14,y-1.8,15.2,y-4.2,16.4,y-1.8,18.2,y-3.4,17.8,y],"#ffd23c",function(a){return a<15?4:2});s.dot(15,y-1.4,"#ff4fd8",3)};
- if(EN.EL.gelaton)EN.EL.gelaton.extra=function(s,f){var y=LT([14.6,13,11,9.6,11.4,14],f);s.ell(5.6,y+1,1.5,1.3,"#118a8a",3,{on:1,onm:["j"],nocast:1});s.ell(17,y+2,1.3,1.1,"#118a8a",2,{on:1,onm:["j"],nocast:1})};
+/* desde que los bugs crecieron una mitad, la élite se veía del mismo tamaño: ahora sí impone (se dibuja nativa a esta escala) */
+if(EN.EL)[["megaEmb",2.35],["reina",2.35],["fortaleza",2.2],["gelaton",2.5]].forEach(function(q){if(EN.EL[q[0]])EN.EL[q[0]].k=q[1]});
+if(EN.EL){if(EN.EL.reina)EN.EL.reina.extra=function(s,f){var y=6.4+LT([0,-1,-1,0,1,1],f)*.8;s.poly([12.6,y,12.2,y-3.4,14,y-1.8,15.2,y-4.2,16.4,y-1.8,18.2,y-3.4,17.8,y],"#ffd23c",function(a){return a<15?4:2});s.dot(15,y-1.4,"#ff4fd8",3);
+  /* franjas de miel y aguijón doble */[8.6,11].forEach(function(x){s.rect(x,y+2,1.2,7,"#ffc42e",3,{on:1,onm:["b","g","c","v"],nocast:1})});s.poly([5.4,y+5.2,1,y+6.6,5.6,y+7.2],"#ffd23c",3)};
+ if(EN.EL.gelaton)EN.EL.gelaton.extra=function(s,f){var y=LT([14.6,13,11,9.6,11.4,14],f);s.ell(5.6,y+1,1.5,1.3,"#118a8a",3,{on:1,onm:["j"],nocast:1});s.ell(17,y+2,1.3,1.1,"#118a8a",2,{on:1,onm:["j"],nocast:1});
+  /* merengue, cereza y dientes: heredero del Gelatón */var ty=y-7.3;s.ell(8.4,ty+1.8,2.6,1.7,"#f4eeff",3);s.ell(14.2,ty+1.8,2.6,1.7,"#f4eeff",2);s.ell(11.3,ty+.8,3,2.1,"#f4eeff",3);s.ell(11.6,ty-1.8,1.7,1.7,"#e8304e",PX.sph(11,ty-2.4,2,2,.3));s.rect(11.2,ty-2.8,.8,.8,"#ffffff",null,{fx:1,nol:1});s.cap(12,ty-3.2,13.4,ty-5,.35,"#3a8a4a",2)};
  if(EN.EL.megaEmb)EN.EL.megaEmb.extra=function(s,f){var y=12+LT([0,-1,-1,0,-1,-1],f);[[5,-3.6],[8.4,-4.8],[12,-5.6]].forEach(function(q){s.poly([q[0],y+q[1]+1.4,q[0]+1.2,y+q[1]-2.4,q[0]+3,y+q[1]+1],"#ffd23c",function(a){return a<q[0]+1.4?4:2})});s.rect(7,y-1,7,1.4,"#c9c2e8",3,{on:1,onm:["r"],nocast:1})}}
 /* ---------- movimiento sin escalar: los cuadros ya traen el aplastar y estirar ---------- */
 var AN=N.ANIM;if(AN){var oAe=AN.e,QU={sx:1,sy:1,r:0,dx:0};AN.e=function(e,t){var D=E[e.t];if(e.boss||e.mini||!D||!D.ae||D.hero)return oAe.apply(this,arguments);if(e.bn==null)e.bn=t;QU.dx=0;if(N.S&&N.S.opts&&N.S.opts.rm)return QU;
