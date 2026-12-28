@@ -1,7 +1,8 @@
 /* NEONIA · Novedades: la primera vez que abres una versión nueva, una tarjeta te cuenta qué cambió (para los cuates que regresan). */
 (function(N){"use strict";
 var VER="28 dic 2026",U=N.UI,h=U.h,btn=U.btn;N.NOV=VER;
-var LIST=[["▶️","Tocas JUGAR y juegas","El botón grande te lleva directo a la zona que sigue; abajo está el de escoger zona, héroe y pactos. Los botones de jugar y repetir ya no se pierden hasta abajo de la pantalla."],
+var LIST=[["🍩","La Rosca Mayor: jefe de temporada","Hasta el 6 de enero, en Función Estelar. Una rosca de Reyes viva que cargan cuatro muñequitos: se echa a rodar, la parten con un cuchillo gigante, te encierra en un cerco de pan y termina bañada en chocolate. Agarra al muñequito dorado para que se atragante. Son cinco premios según cuántas veces la venzas: chips, fichas, una estela y dos títulos."],
+ ["▶️","Tocas JUGAR y juegas","El botón grande te lleva directo a la zona que sigue; abajo está el de escoger zona, héroe y pactos. Los botones de jugar y repetir ya no se pierden hasta abajo de la pantalla."],
  ["🩹","Qué te tumbó y cómo evitarlo","Al perder sale el bug que te tumbó con un consejo contra él. Y las primeras cuatro partidas perdonan más y dan armas más pronto."],
  ["⏩","Ritmo","Cuando ganas tu primera zona puedes jugar en Rápido (8 min) o Relámpago (6.7 min)."],
  ["🐞","Ahora sí se ve qué son","Todos los bugs se dibujan una mitad más grandes, con más detalle. Chispín, Mosquito, la Paloma, Piñatín, el Boleto, Nanobot, el Foco y Chispa se hicieron de nuevo. Salen menos a la vez, pero aguantan más."],
