@@ -11,7 +11,7 @@
    · Los bugs heridos se repliegan hacia el curita más cercano.
    Todo escala con la dificultad adaptativa (R.rk.ai). */
 (function(N){"use strict";
-var Q={};N.SQUAD=Q;var TAU=Math.PI*2;
+var Q={};N.SQUAD=Q;Q.T=null;var TAU=Math.PI*2;
 function K(){var R=N.R;return(R&&R.rk&&R.rk.ai)||1}
 function F(){return .55+.45*K()}
 function rnd(a,b){return a+Math.random()*(b-a)}
@@ -26,7 +26,7 @@ function drop(e){var s=e.sq;if(s&&s.base!=null)e.spd=s.base;e.sq=null}
 function live(k){var R=N.R,n=0;for(var i=0;i<R.E.length;i++){var e=R.E[i];if(!e.dead&&e.sq&&e.sq.k===k)n++}return n}
 
 /* ---------------- director de tácticas ---------------- */
-Q.reset=function(){var R=N.R;if(R)R.sq={next:rnd(80,105),cur:null,last:"",pend:[],n:0,heal:[],hk:0}};
+Q.reset=function(){var R=N.R;if(R)R.sq={next:rnd(66,86),cur:null,last:"",pend:[],n:0,heal:[],hk:0}};
 var T={};
 T.cerco=function(){var R=N.R,P=R.P,n=Math.min(18,Math.round((10+R.t/100)*F())),ty=melee(),r0=124,dir=Math.random()<.5?1:-1,a0=Math.random()*TAU;
  R.sq.cur={k:"cerco",t0:R.t+1,dur:9};
@@ -41,7 +41,9 @@ T.manada=function(){var R=N.R,G=N.G,ty=melee(),p=G.around(165),best=ty[0];ty.for
  G.burst(a.x,a.y-6,"#ff3d4d",14);var n=Math.min(9,Math.round(7*F()));
  for(var i=0;i<n;i++){var f=G.spawn(ty[i%ty.length],a.x+rnd(-18,18),a.y+rnd(-18,18),{force:1});if(f){f.role="directo";f.mod=null;if(!f.ver)f.ver=2;f.sq={k:"manada",al:a,slot:i}}}return 1};
 function launch(){var R=N.R,S=R.sq,pm=R.pm,sty=(pm&&pm.style)||"equilibrado",L=(PREF[sty]||PREF.equilibrado).filter(function(k){return k!==S.last});if(!L.length)L=PREF.equilibrado;
- var k=L[Math.floor(Math.random()*L.length)];S.next=rnd(52,78);if(!T[k]())return;S.last=k;S.n++;N.banner(TAC[k][0],TAC[k][1]);SFX.play("aviso")}
+ var k=L[Math.floor(Math.random()*L.length)];S.next=rnd(40,58)*(N.DIF?N.DIF.prisa():1);if(!T[k]()){S.next=6;S.last=k;return}S.last=k;S.n++;N.banner(TAC[k][0],TAC[k][1]);SFX.play("aviso");/* después del minuto 5 a veces llegan dos jugadas juntas */if(R.t>300&&Math.random()<.18+R.t/3000){var k2=k==="emboscada"?"pinza":"emboscada";BO_later(1.6,k2)}}
+function BO_later(d,k2){setTimeout(function(){var R=N.R;if(R&&!R.paused&&!R.boss&&!R.over&&!R.won&&T[k2])T[k2]()},d*1000)}
+Q.TAC=TAC;Q.PREF=PREF;Q.fix=fix;Q.melee=melee;Q.heading=heading;Q.F=F;Q.mas=function(k,tx,fn,es){T[k]=fn;TAC[k]=tx;es.forEach(function(s){(PREF[s]||(PREF[s]=[])).push(k)})};
 Q.force=function(k){var R=N.R;if(!R)return;if(!R.sq)Q.reset();if(T[k]&&T[k]()){R.sq.last=k;N.banner(TAC[k][0],TAC[k][1]);SFX.play("aviso")}};
 function spawnAt(p){var R=N.R,G=N.G,e=G.spawn(p.ty,p.x,p.y,{force:1});if(!e)return;e.mod=null;
  if(p.sq){e.sq={k:p.sq.k,a:p.sq.a,dir:p.sq.dir,t0:R.t};e.role="directo"}if(p.role)e.role=p.role;
@@ -51,7 +53,7 @@ Q.tick=function(dt){var R=N.R;if(!R||!R.P||!R.E)return;if(!R.sq)Q.reset();var S=
  if(S.cur&&R.t>S.cur.t0+S.cur.dur)S.cur=null;
  S.hk-=dt;if(S.hk<=0){S.hk=.5;S.heal=R.E.filter(function(e){return!e.dead&&e.beh==="healer"})}
  if(R.won||R.over||R.boss||(R.mini&&!R.mini.dead)||R.arena||R.ev||R.tut||R.S&&R.S.noTac)return;
- S.next-=dt*(.7+.3*K());if(S.next<=0&&R.t>75){if(N.banT&&Date.now()-N.banT<3500||N.RITMO&&!N.RITMO.libre(R,30)){S.next=2;return}launch()}};
+ S.next-=dt*(.7+.3*K());if(S.next<=0&&R.t>62){if(N.banT&&Date.now()-N.banT<3500||N.RITMO&&!N.RITMO.libre(R,16)){S.next=2;return}launch()}};
 
 /* ---------------- conducta de escuadra (se monta sobre AI.steer) ---------------- */
 var SQ={};

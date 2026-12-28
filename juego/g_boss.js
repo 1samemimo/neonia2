@@ -93,7 +93,7 @@ BO.ai=function(e,dt){var R=N.R,P=R.P,d=D[e.bid]||D.bache,g=G();
  if(e.dash>0){e.dash-=dt;e.x+=e.dvx*dt;e.y+=e.dvy*dt;if(Math.random()<.5)g.spark(e.x,e.y,"#ff9a4d",2);if(e.trail&&Math.random()<dt*14)hz({k:"pool",x:e.x,y:e.y,r:12,t:3,d:3,dmg:e.dmg*.3,c:e.trail,cd:0});return}
  if(e.av){e.av.t+=dt;if(e.av.t<e.av.T){e.st="tele";return}var sp0=e.av.s;e.av=null;e.st="";if(N.GOLPE)N.GOLPE.suelta(e,sp0);lanza(e,sp0);return}
  if(e.act)act(e,dt);
- var tgt=N.AI&&R.pm&&(R.pm.style==="corredor"||R.pm.style==="circulos")?N.AI.predict(1.2):[P.x,P.y],dx=tgt[0]-e.x,dy=tgt[1]-e.y,dd=Math.hypot(dx,dy)||1,sp=(d.spd||34)*(1+(e.ph-1)*.15)*(R.pm&&R.pm.style==="corredor"?1.25:1);
+ var tgt=N.AI&&R.pm&&(R.pm.style==="corredor"||R.pm.style==="circulos")?N.AI.predict(1.2):[P.x,P.y],dx=tgt[0]-e.x,dy=tgt[1]-e.y,dd=Math.hypot(dx,dy)||1,sp=(d.spd||34)*(1+(e.ph-1)*.15)*(R.pm&&R.pm.style==="corredor"?1.25:1)*(N.GOLPE?N.GOLPE.quieto(e):1);
  if(d.mv==="keep"){var want=(d.keep||130)*(R.pm&&R.pm.style==="peleador"?1.3:1),k=Math.max(-1,Math.min(1,(dd-want)/want));e.x+=dx/dd*sp*dt*k*1.2-dy/dd*sp*.35*dt;e.y+=dy/dd*sp*dt*k*1.2+dx/dd*sp*.35*dt}
  else{e.x+=dx/dd*sp*dt*.6;e.y+=dy/dd*sp*dt*.6}
  e.pt-=dt;if(e.pt<=0&&!e.act){var list=d.ph[Math.min(e.ph,d.ph.length)-1],spec=N.AI?N.AI.choose(e,list):list[e.pat++%list.length];if(N.AI)N.AI.used(e,spec);var T0=N.GOLPE?N.GOLPE.aviso(e,spec):0;if(T0>0){e.av={t:0,T:T0,s:spec};e.st="tele";return}lanza(e,spec)}};

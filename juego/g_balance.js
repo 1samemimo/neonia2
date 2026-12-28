@@ -52,8 +52,8 @@ function agota(R,d){var e=R.boss,q=75;if(!e||e.dead){e=R.mini;q=45}if(!e||e.dead
 
 /* dificultad adaptativa: subía de Normal a Difícil en un minuto en cuanto dejabas de recibir golpes y luego te aplastaba.
    Ahora sube más despacio y con tope por minuto, y afloja antes cuando vas mal. Sigue siendo la única dificultad */
-var X=N.X,oAT=X&&X.adaptTick;if(oAT)X.adaptTick=function(R,dt){var A=R&&R.ad,a=A?A.lv:0,r=oAT.apply(this,arguments);if(!A||!BA.on||R.coop||A.lv===a)return r;var P=R.P,l=A.lv,h=P.hp/P.max,w=solo(R)?mem().w:0,tope=.85+R.t/60*.17+Math.max(0,w)*.12;
- if(l>a){l=a+(l-a)*(R.t<180?.4:.6)*(w<=-2?.7:1);if(l>tope)l=Math.max(a,tope)}else if(h<.5)l=Math.max(0,l-.05);if(h<.42&&A.br<=0)A.br=7;A.lv=cl(l,0,3);R.rk=X.adaptRk(A.lv);R.risk=Math.min(3,Math.round(A.lv));return r};
+var X=N.X,oAT=X&&X.adaptTick;if(oAT)X.adaptTick=function(R,dt){var A=R&&R.ad,a=A?A.lv:0,r=oAT.apply(this,arguments);if(!A||!BA.on||R.coop||A.lv===a)return r;var P=R.P,l=A.lv,h=P.hp/P.max,w=solo(R)?mem().w:0,tope=1+R.t/60*.29+Math.max(0,w)*.12;
+ if(l>a){l=a+(l-a)*(R.t<120?.55:1)*(w<=-2?.7:1);if(l>tope)l=Math.max(a,tope)}else if(h<.5)l=Math.max(0,l-.05);if(h<.42&&A.br<=0)A.br=7;/* 28 dic: la noche siempre avanza; ni jugando mal se queda en el nivel del minuto uno */var piso=w<=-3?0:Math.max(0,(R.t/60-1.5)*(w<0?.06:.1));if(!(R.boss||R.mini))l=Math.max(l,Math.min(1.1,piso));A.lv=cl(l,0,4);R.rk=X.adaptRk(A.lv);R.risk=Math.min(3,Math.round(A.lv));return r};
 /* el hilo también pega: quien se metía entre tú y lo que gira quedaba a salvo y te mordía sin parar */
 function hilo(R,d){var P=R.P,L=P.w,i,j,w,W,e,E=R.E,n=E.length;if(P.down)return;for(i=0;i<L.length*2;i++){w=L[i>>1];if(i&1)w=w.fb;if(!w||!(W=N.WEAP[w.id])||W.k!=="orbit"||!w.p0)continue;w._h=(w._h||0)-d;if(w._h>0)continue;w._h=.3;
   var x=w.p0[0]-P.x,y=(w.p0[1]-P.y+12)/.7,rg=(x*x+y*y)*.55,v=W.dmg*(1+.22*(w.lv-1))*(w.ev?1.6:1)*(P.h&&P.h.w===w.id?1.15:1)*N.famMul(w.id,0)*.55,cw=R.cw;R.cw=w.id;
@@ -167,7 +167,7 @@ function aprende(R){var a=mem(),k,p,q,s=0,win=!!(R.won||R.wonOnce);a.n++;a.w=win
 BA.aprende=aprende;
 var oHU=AI.hurt;AI.hurt=function(src){try{var R=N.R;if(H&&H.R===R&&src&&src.t&&!src.boss&&!src.mini){var g=H.go||(H.go={});g[src.t]=(g[src.t]||0)+1}}catch(x){}return oHU.apply(this,arguments)};
 /* la partida que sigue arranca pareja: si te tumbaron temprano, más suave; si vienes ganando, un poco más viva */
-var oSR=N.startRun;N.startRun=function(o){var r=oSR.apply(this,arguments),R=N.R;try{H=null;var qh=R&&PA.heroes[R.P.id];if(qh&&qh.hp){R.P.max=Math.max(20,Math.round(R.P.max*qh.hp));R.P.hp=R.P.max}if(R&&BA.on){horda(R);if(solo(R)&&R.ad){var a=mem(),z=a.t0>0?-.16*a.t0:a.w<=-3?-.12:a.w>=2?.07*Math.min(4,a.w):0;if(z){R.ad.lv=cl(R.ad.lv+z,0,1.6);R.rk=N.X.adaptRk(R.ad.lv);R.risk=Math.min(3,Math.round(R.ad.lv))}
+var oSR=N.startRun;N.startRun=function(o){var r=oSR.apply(this,arguments),R=N.R;try{H=null;var qh=R&&PA.heroes[R.P.id];if(qh&&qh.hp){R.P.max=Math.max(20,Math.round(R.P.max*qh.hp));R.P.hp=R.P.max}if(R&&BA.on){horda(R);if(solo(R)&&R.ad){var a=mem(),z=a.t0>0?-.16*a.t0:a.w<=-3?-.12:a.w>=2?.13*Math.min(5,a.w):0;if(z){R.ad.lv=cl(R.ad.lv+z,0,1.9);R.rk=N.X.adaptRk(R.ad.lv);R.risk=Math.min(3,Math.round(R.ad.lv))}
    var B=R.S&&R.S.base?R.S.base.concat(R.S.ex||[]):[];H.gu=B.length?B[Math.floor(Math.random()*B.length)]:null}}}catch(x){warn(x)}return r};
 /* de los bugs que tocan: cada noche uno sale un poco más, y el que te trae frito sale menos si vienes perdiendo (más si vienes ganando) */
 var oPT=AI.pickType;AI.pickType=function(list){var t=oPT.apply(this,arguments),R=N.R;if(!BA.on||!H||H.R!==R||R.mirror)return t;try{if(!t&&H.gu&&list.indexOf(H.gu)>=0&&H.gu!=="traga"&&H.gu!=="pinatin"&&Math.random()<.13)t=H.gu;if(!solo(R))return t;var a=mem(),k,b=null,bv=.22;for(k in a.e)if(a.e[k]>bv&&list.indexOf(k)>=0){bv=a.e[k];b=k}

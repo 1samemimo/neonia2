@@ -46,7 +46,7 @@ function kill(e){if(e.dead)return;e.dead=1;if(R.shared&&N.SH)N.SH.onKill(e);if(e
  if(e.beh==="balloon")radial(e.x,e.y,8,70,5,"#ff4fd8")}
 /* ---------- daño al héroe ---------- */
 function hurt(d,src){var P=R.P;if(R.shared&&src&&src._tgG&&Math.abs(src.x-P.x)+Math.abs(src.y-P.y)>(src.r||10)+44)return;if(P.inv>0||R.won||R.over||(N.DEV&&N.DEV.god)||(N.ANIM&&N.ANIM.safe()))return;if((P.id==="brinco"&&Math.random()<.15)||(R.tk&&R.tk.dodge&&Math.random()<R.tk.dodge)){P.inv=.4;R.TX.push({x:P.x,y:P.y-30,v:"ESQUIVE!",t:.8,c:"#3dff7a"});return}if(P.nitro>0&&src&&src.t){return}if(P.shield){P.shield=0;P.shT=20;P.inv=.6;SFX.play("aviso");burst(P.x,P.y-16,"#5fe1d0",12);return}
- d=Math.max(1,d*dk("dmg")*(1+(R.shared?.05:.03)*(R.pl-1))*(1+.05*R.t/60)-(P.pas.arm||0)-(R.tk&&R.tk.arm||0));P.hp-=d;P.inv=.7;N.AI.hurt(src);N.SEC.hurt(d);if(N.dbgDmg){var dkey=src&&src.t?(src.elite?"élite":src.boss?"jefe":src.t):(typeof src==="string"?src:"otro");N.dbgDmg[dkey]=(N.dbgDmg[dkey]||0)+Math.round(d)}R.dmgEarly+=R.t<180?d:0;if(R.boss)R.bossNoDmg=false;SFX.play("dano");shake(3);R.flash=.12;N.X.vib(d>20?70:35);N.X.adaptHurt(R,d);
+ d=Math.max(1,d*dk("dmg")*(1+(R.shared?.05:.03)*(R.pl-1))*(N.DIF?N.DIF.dmg():1+.05*R.t/60)-(P.pas.arm||0)-(R.tk&&R.tk.arm||0));P.hp-=d;P.inv=.7;N.AI.hurt(src);N.SEC.hurt(d);if(N.dbgDmg){var dkey=src&&src.t?(src.elite?"élite":src.boss?"jefe":src.t):(typeof src==="string"?src:"otro");N.dbgDmg[dkey]=(N.dbgDmg[dkey]||0)+Math.round(d)}R.dmgEarly+=R.t<180?d:0;if(R.boss)R.bossNoDmg=false;SFX.play("dano");shake(3);R.flash=.12;N.X.vib(d>20?70:35);N.X.adaptHurt(R,d);
  if(src&&src.mod==="vampiro"){src.hp=Math.min(src.max,src.hp+d*2)}
  if(P.hp<=0){if(P.rev<=0&&N.NET.down())return;if(P.rev>0){P.rev--;P.hp=P.max*.5;P.inv=2;burst(P.x,P.y-16,"#3dff7a",30);SFX.play("curar");N.banner("¡De vuelta!","Usaste una revivida");return}R.over=true;P.hp=0;SFX.play("derrota");SFX.stop(1);setTimeout(function(){N.results(false)},1400)}}
 /* ---------- efectos ---------- */
@@ -70,7 +70,7 @@ function collect(gm){var P=R.P;if(gm.k==="gem"){var xg=gm.v*(1+.05*(R.clasif?0:N
  else if(gm.k==="chest"){R.chips+=25;SFX.play("cofre");(R.chestQ||(R.chestQ=[])).push(gm.v||1)}}
 function onScreen(e){var c=R.cam;return e.x>c.x-20&&e.x<c.x+N.LW+20&&e.y>c.y-20&&e.y<c.y+N.LH+40}
 /* ---------- aparecer enemigos ---------- */
-function spawn(t,x,y,o){var st=N.EST[t];if(R.mirror&&!(N.SH&&N.SH.allow))return o&&(o.boss||o.mini)?null:{t:t,x:x,y:y,hp:0,max:1,dead:1,r:8,h:16,w:16,kx:0,ky:0,spd:0,dmg:0,xp:0,f:0,tt:0,sc:1,st:"",fl:0,stub:1};if(!st||(R.E.length>320&&!(o&&o.force)))return null;var m=R.t/60,hpM=dk("hp")*(R.S.hpK||1)*(1+m*.12+m*m*.009)*(1+(R.shared?.1:.05)*(R.pl-1))*(R.inf?1+R.inf.t/60*.25:1),D=EN.E[t]||{};
+function spawn(t,x,y,o){var st=N.EST[t];if(R.mirror&&!(N.SH&&N.SH.allow))return o&&(o.boss||o.mini)?null:{t:t,x:x,y:y,hp:0,max:1,dead:1,r:8,h:16,w:16,kx:0,ky:0,spd:0,dmg:0,xp:0,f:0,tt:0,sc:1,st:"",fl:0,stub:1};if(!st||(R.E.length>320&&!(o&&o.force)))return null;var m=R.t/60,hpM=dk("hp")*(R.S.hpK||1)*(N.DIF?N.DIF.hp(m):1+m*.12+m*m*.009)*(1+(R.shared?.1:.05)*(R.pl-1))*(R.inf?1+R.inf.t/60*.25:1),D=EN.E[t]||{};
  var e={t:t,x:x,y:y,hp:st[0]*hpM,max:st[0]*hpM,spd:st[1],dmg:st[2],r:st[3],xp:st[4],beh:st[5],h:D.h||16,w:D.w||16,kx:0,ky:0,fl:0,st:"",tt:rnd(0,2),f:Math.random()*4,vx:0,vy:0,sc:1,col:(D.pal&&(D.pal.b||D.pal.r||D.pal.p||D.pal.g||D.pal.j||D.pal.o||D.pal.m))||"#ff4fd8"};
  if(o)for(var k in o)e[k]=o[k];
  if(R.pk.prisa&&!e.boss&&!e.mini)e.spd*=1.2;if(!e.boss&&!e.mini)e.spT=.4;
@@ -83,7 +83,7 @@ function spawn(t,x,y,o){var st=N.EST[t];if(R.mirror&&!(N.SH&&N.SH.allow))return 
  R.E.push(e);if(R.shared&&N.SH)N.SH.onSpawn(e);return e}
 function around(d,dir){var mp=R.map,cx0=R.P.x,cy0=R.P.y;if(R.shared&&N.SH&&!dir){var cc=N.SH.center();if(cc){cx0=cc[0];cy0=cc[1]}}for(var k=0;k<10;k++){var a=(dir&&k<5?N.AI.spawnAngle():null);if(a==null)a=Math.random()*TAU;var ca=Math.cos(a),sa=Math.sin(a),ek=dir?Math.min(430,1/Math.max(Math.abs(ca)/(N.LW/2+44),Math.abs(sa)/(N.LH/2+44)))+k*6:0,x=cx0+ca*(dir?ek:d*1.3),y=cy0+sa*(dir?ek:d);if(!mp||(x>24&&y>24&&x<mp.W-24&&y<mp.H-24&&mp.free(x,y)))return[x,y]}var a2=Math.random()*TAU;return[cx0+Math.cos(a2)*d*1.3,cy0+Math.sin(a2)*d]}
 function pool(){if(R.mini&&!R.mini.dead&&N.RITMO){var mp=N.RITMO.gente(R.mini.bid);if(mp)return mp}var m=R.t/60,S0=R.S,b=S0.base,x=S0.ex,p=[b[0],b[1]];if(m>=1)p.push(b[2]);if(m>=2){p.push(b[3]);p.push(x[0])}if(m>=4){p.push(b[4]);p.push(x[1])}if(m>=6){p.push(x[2]);if(x[3])p.push(x[3]);p.push("traga")}if(m>=8)p=p.concat(b).concat(x);return p}
-function spawner(dt){var m=R.t/60;if(R.mirror||R.boss||R.sinBugs||(N.DEV&&N.DEV.noSpawn))return;if(R.mini&&R.mini.dead){R.mGone=(R.mGone||0)+dt;if(R.mGone>2){R.mini=null;R.mGone=0}}var mOn=R.mini&&!R.mini.dead;if(mOn)dt*=.45;var rate=(1.1+m*.48+m*m*.022)*dk("rate")*(R.S.rateK||1)*(1+(R.shared?.55:.2)*(R.pl-1))*(R.ev&&R.ev.k==="apagon"?1.6:1)*(R.pk.horda?1.4:1)*(R.inf?1.15+R.inf.t/60*.2:1)*(R.ad&&R.ad.br>0?.55:1);if(N.RITMO)rate=rate*N.RITMO.tope(R)+N.RITMO.falta(R);R.acc+=rate*dt;var D=Math.max(N.LW,N.LH)*.62;
+function spawner(dt){var m=R.t/60;if(R.mirror||R.boss||R.sinBugs||(N.DEV&&N.DEV.noSpawn))return;if(R.mini&&R.mini.dead){R.mGone=(R.mGone||0)+dt;if(R.mGone>2){R.mini=null;R.mGone=0}}var mOn=R.mini&&!R.mini.dead;if(mOn)dt*=.45;var rate=(1.1+m*.48+m*m*.022)*dk("rate")*(R.S.rateK||1)*(1+(R.shared?.55:.2)*(R.pl-1))*(R.ev&&R.ev.k==="apagon"?1.6:1)*(R.pk.horda?1.4:1)*(R.inf?1.15+R.inf.t/60*.2:1)*(R.ad&&R.ad.br>0?.55:1)*(N.DIF?N.DIF.oleada():1);if(N.RITMO)rate=rate*N.RITMO.tope(R)+N.RITMO.falta(R);R.acc+=rate*dt;var D=Math.max(N.LW,N.LH)*.62;
  while(R.acc>=1){R.acc--;var pl0=pool(),t=N.AI.pickType(pl0)||pick(pl0);if(t==="pinatin"&&Math.random()<.7)t=mOn?t:"bitito";if(t==="traga"&&N.RITMO&&N.RITMO.vivos(R,"traga")>=2)t=R.S.base[2];var p=around(D,1);if(t==="topo")spawn(t,p[0],p[1],{under:1});else if(t==="popup"){var q=around(50);spawn(t,q[0],q[1],{life:8})}else spawn(t,p[0],p[1])}
  if(!mOn&&Math.random()<dt*.012)spawn("pinatin",around(D)[0],around(D)[1]);
  /* formaciones */
@@ -274,13 +274,14 @@ function enemies(dt){var mp=R.map,P=R.P,i,e,tgx=P.decoy?P.decoy.x:P.x,tgy=P.deco
  for(i=0;i<R.E.length;i++){e=R.E[i];if(e.dead)continue;var k=gkey(e.x,e.y);(GRID[k]||(GRID[k]=[])).push(e)}
  for(i=R.E.length-1;i>=0;i--){e=R.E[i];if(e.dead){R.E.splice(i,1);continue}
   e.f+=dt*6;e.fl-=dt;e.oh=(e.oh||0)-dt;e.sh=(e.sh||0)-dt;e.tt-=dt;if(e.life!=null){e.life-=dt;if(e.life<=0){e.dead=1;continue}}
-  var tpp=R.shared&&N.SH?N.SH.tgt(e,tgx,tgy):null,dx=(tpp?tpp[0]:tgx)-e.x,dy=(tpp?tpp[1]:tgy)-e.y,d=Math.hypot(dx,dy)||1,ux=dx/d,uy=dy/d,sp=e.spd*(e.slow>0?.55:1)*(R.ev&&R.ev.k==="apagon"?1.15:1);e.slow=(e.slow||0)-dt;var fly=isFly(e),ox=e.x,oy=e.y;
+  var tpp=R.shared&&N.SH?N.SH.tgt(e,tgx,tgy):null,dx=(tpp?tpp[0]:tgx)-e.x,dy=(tpp?tpp[1]:tgy)-e.y,d=Math.hypot(dx,dy)||1,ux=dx/d,uy=dy/d,sp=e.spd*(N.DIF&&!e.boss&&!e.mini?N.DIF.vel():1)*(e.slow>0?.55:1)*(R.ev&&R.ev.k==="apagon"?1.15:1);e.slow=(e.slow||0)-dt;var fly=isFly(e),ox=e.x,oy=e.y;
   var sr=!e.boss&&!e.mini&&!P.decoy?N.AI.steer(e,dt,ux,uy,d):null;if(sr){ux=sr[0];uy=sr[1]}
   else if(mp&&!fly&&d>28&&!P.decoy){var fd=N.MAP.dir(e.x,e.y);if(fd){ux=fd[0];uy=fd[1]}}
   if(d>Math.max(N.LW,N.LH)*1.3&&!e.boss&&!e.elite&&e.beh!=="spawner"&&!e.stampede){var p=around(Math.max(N.LW,N.LH)*.6);e.x=p[0];e.y=p[1];continue}
   if(e.stun>0){e.stun-=dt;e.x+=e.kx*dt;e.y+=e.ky*dt;e.kx*=.85;e.ky*=.85;continue}
   if(e.fear>0){e.fear-=dt;e.x-=ux*sp*1.2*dt;e.y-=uy*sp*1.2*dt;continue}
   if(e.boss||e.mini){N.BOSS.ai(e,dt)}
+  else if(N.DIF&&N.DIF.zarpa(e,d,ux,uy,dt,sp)){}
   else if(e.stampede){e.x+=e.stampede*150*dt;e.life=e.life==null?6:e.life}
   else switch(e.beh){
    case"chase":case"rata":e.x+=ux*sp*dt;e.y+=uy*sp*dt;break;

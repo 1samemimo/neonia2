@@ -10,13 +10,13 @@ function vivoMini(R){return R&&R.mini&&!R.mini.dead}
 /* ---------- 3 · un suceso grande a la vez ---------- */
 RT.libre=function(R,gap){if(!R)return false;if(R.t<(R.bigT||0)+(gap||30)||vivoMini(R))return false;R.bigT=R.t;return true};
 /* ---------- 4 · mínimo de bugs vivos ---------- */
-var MIN=[10,20,34,48,62,72,80,88,96,100];
+var MIN=[10,20,35,52,70,86,100,112,122,130];
 RT.vivos=function(R,t){var n=0;for(var i=0;i<R.E.length;i++){var e=R.E[i];if(!e.dead&&(!t||e.t===t))n++}return n};
 RT.falta=function(R){if(R.t<12||R.arena||R.tut)return 0;if(R.rtT==null||R.t-R.rtT>.5||R.t<R.rtT){R.rtT=R.t;R.rtN=RT.vivos(R)}
- var m=Math.min(9,R.t/60),i=Math.floor(m),lo=MIN[i],hi=MIN[Math.min(9,i+1)],mn=(lo+(hi-lo)*(m-i))*(vivoMini(R)?.35:1)*(R.ad&&R.ad.br>0?.6:1)*(R.lowfx?.75:1);
+ var m=Math.min(9,R.t/60),i=Math.floor(m),lo=MIN[i],hi=MIN[Math.min(9,i+1)],mn=(lo+(hi-lo)*(m-i))*(vivoMini(R)?.35:1)*(R.ad&&R.ad.br>0?.6:1)*(R.lowfx?.75:1)*(N.DIF?N.DIF.oleada():1);
  return Math.max(0,Math.min(14,(mn-R.rtN)*.45))};
 /* tope suave: con la pantalla llena salen menos, para que no sea injusto ni pese en el celular */
-RT.tope=function(R){var n=R.rtN||0;return n>170?.15:n>140?.4:n>115?.7:1};
+RT.tope=function(R){var n=R.rtN||0;return n>200?.15:n>175?.4:n>150?.7:1};
 /* ---------- 5 · la gente de cada minijefe ---------- */
 var GENTE={megaEmb:["embestidor","embestidor","cono"],gelaton:["gelatin","gelatin","mini"],reina:["zumbi"],fortaleza:["torniquete","boleto"],ventanota:["cursor","spam","fragmento"],toro:["patito","algodon","globo"],alebrije:["calaverita","vela"],rudo:["luchadorcito"],montacargas:["masa","tortilla"],trajinera:["ajolotito","mosco"],mascota:["balon","porrista"],jaguar:["jaguarcito","glifo"],dron:["nanobot","probeta"],torre:["chispa","foco"],eco:["fragmento"],mariachi:["calaverita","vela"],rataMetro:["rata"],pinatero:["globo","algodon"]};
 var GB={apagador:["chispa","foco","fantasmin"]};

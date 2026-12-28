@@ -93,7 +93,7 @@ X.skinF=function(src,k){var K=N.SKINS[k];if(!K||!K.f)return src;var c=document.c
 
 /* ---------------- Dificultad adaptativa con IA ---------------- */
 var NUM=["ai","xpK","hp","dmg","rate","spd","mod","el","boss","heal","camp","chips"];
-X.adaptRk=function(lv){var a=Math.max(0,Math.min(3,lv)),i=Math.min(2,Math.floor(a)),f=a-i,A=N.DIFF[i],B=N.DIFF[i+1],r=N.DIFF[Math.min(3,Math.round(a))],o={id:"adapt",adapt:1,n:"IA · "+r.n,ch:r.ch,col:"#2cf5ff"};NUM.forEach(function(k){o[k]=A[k]+(B[k]-A[k])*f});o.el=Math.round(o.el);return o};
+X.adaptRk=function(lv){var ex=Math.max(0,Math.min(1,lv-3)),a=Math.max(0,Math.min(3,lv)),i=Math.min(2,Math.floor(a)),f=a-i,A=N.DIFF[i],B=N.DIFF[i+1],r=N.DIFF[Math.min(3,Math.round(a))],o={id:"adapt",adapt:1,n:"IA · "+r.n,ch:r.ch,col:"#2cf5ff"};NUM.forEach(function(k){o[k]=(A[k]+(B[k]-A[k])*f)*(ex&&/^(hp|dmg|rate|boss)$/.test(k)?1+ex*.35:1)});o.el=Math.round(o.el);return o};
 X.adaptInit=function(R){var s=N.S,st=s.adLv!=null?s.adLv:.6;R.ad={lv:Math.max(.2,st-.25),t:0,ev:0,dw:0,kw:0,br:0,hT:30,sum:0,n:0,peak:0};R.rk=X.adaptRk(R.ad.lv);R.risk=Math.min(3,Math.round(R.ad.lv))};
 X.adaptHurt=function(R,d){if(R.ad)R.ad.dw+=d};X.adaptKill=function(R){if(R.ad)R.ad.kw+=1};
 X.adaptTick=function(R,dt){var A=R.ad;if(!A)return;var k=Math.exp(-dt/20);A.dw*=k;A.kw*=k;A.t+=dt;A.br-=dt;A.hT-=dt;A.ev-=dt;if(A.ev>0)return;A.ev=4;
@@ -103,7 +103,7 @@ X.adaptTick=function(R,dt){var A=R.ad;if(!A)return;var k=Math.exp(-dt/20);A.dw*=
  else if(hp>.75&&dw<.06)lv+=Math.min(cap,.06+(kp>2?.03:0));
  else if(hp>.55&&dw<.15)lv+=Math.min(cap,.025);
  if(R.boss||R.mini)lv=Math.min(lv,A.lv);/* nunca sube en pleno jefe */
- A.lv=Math.max(0,Math.min(3,lv));A.sum+=A.lv;A.n++;A.peak=Math.max(A.peak,A.lv);R.rk=X.adaptRk(A.lv);R.risk=Math.min(3,Math.round(A.lv))};
+ A.lv=Math.max(0,Math.min(4,lv));A.sum+=A.lv;A.n++;A.peak=Math.max(A.peak,A.lv);R.rk=X.adaptRk(A.lv);R.risk=Math.min(3,Math.round(A.lv))};
 X.adaptEnd=function(R){if(!R.ad||!R.ad.n)return;var avg=R.ad.sum/R.ad.n;N.S.adLv=N.S.adLv!=null?N.S.adLv*.6+avg*.4:avg};
 
 /* ---------------- Accesibilidad ---------------- */
