@@ -111,7 +111,7 @@ N.DIFF=[
  {id:"dificil",n:"Difícil",ai:.75,xpK:1.25,ch:2,hp:1.3,dmg:1.3,rate:1.2,spd:1.08,mod:.08,el:1,boss:1.6,heal:.7,camp:7,chips:1.7,col:"#ffd23c",d:"Más bugs, más rápidos, curas menos y 1 élite extra."},
  {id:"pesadilla",n:"Pesadilla",ai:1,xpK:1.45,ch:3,hp:1.7,dmg:1.7,rate:1.45,spd:1.15,mod:.18,el:2,boss:2.3,heal:.45,camp:5,chips:2.6,col:"#ff7a1f",d:"Para expertos: 2 élites extra y el jefe aguanta el doble."},
  {id:"antisaul",n:"Anti Saúl",ai:1.25,xpK:1.7,ch:4,hp:2.3,dmg:2.2,rate:1.8,spd:1.25,mod:.3,el:3,boss:3.2,heal:0,camp:3,chips:4,col:"#ff3d4d",d:"Cero regeneración. Si te quedas quieto 3 s, te cazan. Nadie gana parado."},
- {id:"adapt",adapt:1,n:"Adaptativa",ai:.5,xpK:1,ch:0,hp:.8,dmg:.8,rate:.85,spd:1,mod:0,el:0,boss:1,heal:1,camp:9,chips:1,col:"#2cf5ff",d:"Única dificultad: la IA lee cómo juegas y sube o baja la presión en tiempo real, de Normal hasta Anti Saúl, con respiros cuando vas mal."}];
+ {id:"adapt",adapt:1,n:"Adaptativa",ai:.5,xpK:1,ch:0,hp:.8,dmg:.8,rate:.85,spd:1,mod:0,el:0,boss:1,heal:1,camp:9,chips:1,col:"#2cf5ff",d:"Única dificultad: la IA lee cómo juegas y sube o baja la presión en tiempo real, de Normal hasta Pesadilla, con respiros cuando vas mal."}];
 N.RISK=N.DIFF;
 /* ---------- logros ---------- */
 N.ACH=[

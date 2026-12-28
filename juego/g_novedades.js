@@ -1,7 +1,11 @@
 /* NEONIA · Novedades: la primera vez que abres una versión nueva, una tarjeta te cuenta qué cambió (para los cuates que regresan). */
 (function(N){"use strict";
 var VER="28 dic 2026",U=N.UI,h=U.h,btn=U.btn;N.NOV=VER;
-var LIST=[["📣","Al jefe lo llamas tú","Cerca del minuto 8, cada zona te pide algo distinto: tapar baches, meter dos goles, seguir la luz de una dresina, pisar glifos en orden, meterte bajo techo cuando llueve ceniza… Son 17. Si lo logras, el jefe sale antes y con menos vida. Si no, llega solo al minuto 10."],
+var LIST=[["▶️","Tocas JUGAR y juegas","El botón grande te lleva directo a la zona que sigue; abajo está el de escoger zona, héroe y pactos. Los botones de jugar y repetir ya no se pierden hasta abajo de la pantalla."],
+ ["🩹","Qué te tumbó y cómo evitarlo","Al perder sale el bug que te tumbó con un consejo contra él. Y las primeras cuatro partidas perdonan más y dan armas más pronto."],
+ ["⏩","Ritmo","Cuando ganas tu primera zona puedes jugar en Rápido (8 min) o Relámpago (6.7 min)."],
+ ["🐞","Ahora sí se ve qué son","Todos los bugs se dibujan una mitad más grandes, con más detalle. Chispín, Mosquito, la Paloma, Piñatín, el Boleto, Nanobot, el Foco y Chispa se hicieron de nuevo. Salen menos a la vez, pero aguantan más."],
+ ["📣","Al jefe lo llamas tú","Cerca del minuto 8, cada zona te pide algo distinto: tapar baches, meter dos goles, seguir la luz de una dresina, pisar glifos en orden, meterte bajo techo cuando llueve ceniza… Son 17. Si lo logras, el jefe sale antes y con menos vida. Si no, llega solo al minuto 10."],
  ["⭐","Función Estelar","Badbuncio, MiaWhikini y Saúl estrenan sección en el menú, cada quien con su cartel. Ahí mismo ves qué te falta para que acepten la pelea."],
  ["🥊","Las peleas ya pegan","Todos los jefes avisan antes de atacar: se encogen, les parpadea el filo y sale una señal que dice qué viene (embestida, salto, balas, rayo, golpe al piso). Al soltar el golpe, el piso truena. Si les pegas fuerte mientras se preparan, se los cortas. Y si te libras en el último instante, por un ratito haces más daño."],
  ["📈","Ahora sí se pone difícil","La dificultad sube cada minuto y en cada zona. Los bugs brincan para alcanzarte, forman muralla con tiradores atrás y te apuntan con láser. A ratos cae la Hora pico: puro bug, y luego un respiro con premio."],

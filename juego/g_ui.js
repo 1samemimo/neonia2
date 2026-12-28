@@ -234,7 +234,7 @@ document.addEventListener("visibilitychange",function(){if(document.hidden)N.onB
 /* ===================== BUCLE ===================== */
 var lastT=performance.now();
 function loop(now){var dt=Math.max(0,Math.min(.05,(now-lastT)/1000));lastT=now;T+=dt;N.pollPad();
- if(N.CLOUD)N.CLOUD.frame(dt);if(N.scr==="game"&&N.R){N.update(dt*(N.S.opts.speed||1)*(N.DEV?N.DEV.spd||1:1));N.render(T);N.hud(T)}else N.renderTitle(T);
+ if(N.CLOUD)N.CLOUD.frame(dt);if(N.scr==="game"&&N.R){N.update(dt*(N.S.opts.speed||1)*(N.R.rit||1)*(N.DEV?N.DEV.spd||1:1));N.render(T);N.hud(T)}else N.renderTitle(T);
  tickCanvases(T);requestAnimationFrame(loop)}
 show("boot");requestAnimationFrame(loop);
 N.UI={h:h,$:$,btn:btn,back:back,chipsTag:chipsTag,heroCanvas:heroCanvas,icon:icon,SCR:SCR,show:show,startCount:startCount,OV:OV,UI:UI,focusIn:focusIn,stageThumb:stageThumb};

@@ -31,7 +31,7 @@ function tile(ic,label,sub,fn,cls,badge){var b=btn("","tl "+(cls||""),fn);b.appe
 SCR.menu=function(u){SFX.music("menu");var S=N.S,X=N.X,w=h("div","menu3");u.appendChild(w);var L=h("div","m3l"),Rr=h("div","m3r");w.appendChild(L);w.appendChild(Rr);
  var logo=h("div","logo3","NEONIA");logo.setAttribute("role","heading");logo.setAttribute("aria-level","1");L.appendChild(logo);
  var si=Math.min(S.lastStage||0,N.STAGES.length-1),rk=N.DIFF[S.lastRisk!=null&&N.DIFF[S.lastRisk]?S.lastRisk:4];
- L.appendChild(tile("play","JUGAR",(S.st.runs?"Sigue en ":"Empieza en ")+N.STAGES[si].n+" · "+rk.n,function(){N.go("prep")},"big prim play"));
+ L.appendChild(tile("play","JUGAR",(S.st.runs?"Sigue en ":"Empieza en ")+N.STAGES[si].n+" · "+rk.n,function(){N.PULE?N.PULE.jugar():N.go("prep")},"big prim play"));
  var dy=X.daily(),dp=X.S().dlog[dy.key]!=null,r1=h("div","m3row");L.appendChild(r1);
  r1.appendChild(tile("cal","Reto diario",CH.D[dy.hero].n+" · "+N.STAGES[dy.stage].n,function(){N.go("diario")},"",dp?null:"HOY"));
  var av=N.NET.available();r1.appendChild(tile("amigos","Con amigos",av?(N.NET.rj?"Sala "+N.NET.code:"Salas en línea"):"Dentro de claude.ai",function(){if(N.NET.available())N.go("amigos");else N.toast("Con amigos","Abre NEONIA en claude.ai (desde el enlace) para crear o unirte a una sala.")}));
