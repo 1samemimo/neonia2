@@ -48,7 +48,7 @@ SCR.menu=function(u){SFX.music("menu");var S=N.S,X=N.X,w=h("div","menu3");u.appe
  G.appendChild(tile("logros","Logros",Object.keys(S.ach).length+"/"+N.ACH.length,function(){N.go("logros")}));
  if(N.SEC.secrets()>=3)G.appendChild(tile("club","Club","Poesía",function(){N.go("club")},"club"));
  if(N.CLOUD&&N.CLOUD.isDev())G.appendChild(tile("dev","Dev",N.sandbox?"Prueba ON":"Solo tú",function(){N.go("dev")},"devb"));
- var F=h("div","m3foot");L.appendChild(F);F.appendChild(tile("opc","Opciones",null,function(){N.go("opciones")}));if(N.PERFIL)F.appendChild(tile("heroe",N.PERFIL.yo?N.PERFIL.yo.n.replace(/[<>&]/g,""):"Perfil",null,function(){N.go("perfil")},"tperf"));F.appendChild(tile("cred","Créditos",null,function(){N.go("creditos")}));
+ var F=h("div","m3foot");L.appendChild(F);F.appendChild(tile("opc","Opciones",null,function(){N.go("opciones")}));F.appendChild(tile("cred","Créditos",null,function(){N.go("creditos")}));
  /* derecha: héroe en su pedestal */
  var top=h("div","m3top");Rr.appendChild(top);top.appendChild(U.chipsTag());if(sh){var pp=h("div","mpass","<span>Pase "+tier+"</span><i><u style='width:"+Math.round((tier>=N.SPASS.TIERS?1:(S.pass.xp%N.SPASS.XP)/N.SPASS.XP)*100)+"%'></u></i>");top.appendChild(pp)}
  var ped=h("div","ped");Rr.appendChild(ped);var hc=U.heroCanvas(S.sel,220,"idle");ped.appendChild(hc);var H0=N.hero(S.sel);

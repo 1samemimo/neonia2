@@ -8,7 +8,7 @@ async def pag(pw):
     pg.on('pageerror',lambda e:pg.errs.append(str(e)[:200]));await pg.route('**/*',lambda r:r.abort() if r.request.url.startswith('http') else r.continue_())
     await pg.add_init_script("window.__SINLUZ=1;window.__NO_DIRECTO=1;"+open(D+'reloj.js').read());await pg.goto('file://'+H)
     await pg.evaluate(open(D+'bot.js').read());await pg.evaluate("window.__Tgo=T.go;0");await pg.evaluate(open(D+'robots_minis.js').read());await pg.evaluate(open(D+'robots_jefes.js').read());await pg.evaluate("T.go=__Tgo;BOT.prep();0");await pg.evaluate(open(D+'arma.js').read())
-    await pg.evaluate("(u)=>{var o=N.S.up;N.TALLER.forEach(q=>o[q.id]=Math.min(q.max,u));window.__UP=JSON.stringify(o);var oS=N.startRun;N.startRun=function(){N.S.up=JSON.parse(window.__UP);return oS.apply(this,arguments)};0}",UP);return b,pg
+    await pg.evaluate("(u)=>{var o=N.S.up;N.TALLER.forEach(q=>o[q.id]=Math.min(q.max,u));window.__UP=JSON.stringify(o);var oS=N.startRun;N.startRun=function(){N.S.up=JSON.parse(window.__UP);N.S.st.runs=20;return oS.apply(this,arguments)};0}",UP);return b,pg
 async def main():
   async with async_playwright() as pw:
     J=[dict(stage=z,hero='nova',estilo='rec',sem=100+i*17+z) for z in ZS for i in range(N)];R=[None]*len(J);q=list(range(len(J)))

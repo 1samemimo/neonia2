@@ -78,13 +78,13 @@ function buy(it,sel){var g=S();if(g.st<it.c){SFX.play("bloqueado");N.toast("Te f
 function drawMachine(c,t,crank,drop,dest){var W=128,H=160;if(c.width!==W){c.width=W;c.height=H}var g=c.getContext("2d");g.imageSmoothingEnabled=false;g.clearRect(0,0,W,H);
  function R(x,y,w,hh,col){g.fillStyle=col;g.fillRect(x,y,w,hh)}
  function disc(cx,cy,r,col){g.fillStyle=col;for(var dy=-r;dy<=r;dy++){var w=Math.floor(Math.sqrt(r*r-dy*dy+.3));g.fillRect(cx-w,cy+dy,w*2+1,1)}}
- var acc=dest?"#ffd23c":"#ff4fd8",accD=dest?"#a87a10":"#8a2a78",accL=dest?"#fff1a8":"#ffb0ec",O="#1b1230";
+ var TM=dest&&typeof dest==="object"?dest:null;if(TM)dest=TM.oro;var acc=TM?TM.a:dest?"#ffd23c":"#ff4fd8",accD=TM?TM.d:dest?"#a87a10":"#8a2a78",accL=TM?TM.l:dest?"#fff1a8":"#ffb0ec",O="#1b1230";
  /* sombra en el piso */
  g.fillStyle="rgba(5,3,20,.55)";for(var sy=0;sy<5;sy++){var sw=52-sy*6;R(64-sw,153+sy,sw*2,1,"rgba(5,3,20,"+(.5-sy*.08)+")")}
  /* letrero de arriba con focos que corren */
  R(10,1,108,22,O);R(12,3,104,18,"#120a26");R(12,3,104,1,accD);
  for(var b=0;b<26;b++){var on=Math.floor(t*8+b)%4===0;var bx=12+b*4,col=on?accL:"#3a2a58";R(bx+1,4,2,1,col);R(bx+1,19,2,1,on?accL:"#3a2a58")}
- if(typeof ST!=="undefined"){var tx=dest?"DESTACADA":"CAPSULAS",tw=tx.length*4;ST.txt(g,tx,64-Math.round(tw/2)+1,9,O);ST.txt(g,tx,64-Math.round(tw/2),8,dest?"#ffd23c":"#ffe066")}
+ if(typeof ST!=="undefined"){var tx=TM?TM.t:dest?"DESTACADA":"CAPSULAS",tw=tx.length*4;ST.txt(g,tx,64-Math.round(tw/2)+1,9,O);ST.txt(g,tx,64-Math.round(tw/2),8,dest?"#ffd23c":"#ffe066")}
  /* domo de cristal */
  var gx=14,gy=24,gw=100,gh=74;R(gx,gy+6,gw,gh-6,O);R(gx+6,gy,gw-12,6,O);R(gx+2,gy+3,gw-4,4,O);
  R(gx+2,gy+7,gw-4,gh-9,"#13204a");R(gx+7,gy+2,gw-14,6,"#13204a");R(gx+3,gy+5,gw-6,3,"#13204a");

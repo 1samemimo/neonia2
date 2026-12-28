@@ -12,10 +12,10 @@ var DF=N.DIF={on:1,n:{z:0,p:0,m:0,l:0}},TAU=Math.PI*2,mn=Math.min,mx=Math.max;
 function R_(){return N.R}function G(){return N.G}
 function min(){return R_().t/60}
 /* ---------- curva ---------- */
-function pot(R){if(R._pot)return R._pot;var u=N.S.up||{},t=N.S.tal,k=0;if(R.clasif)return R._pot={d:1,h:1};if(R.tk)for(var q in R.tk)if(typeof R.tk[q]==="number")k++;return R._pot={d:Math.pow((1+.05*(u.dmg||0))*(1+.04*(u.xp||0))*(1+.03*(u.spd||0))*(1+.012*k),1.15),h:Math.pow((1+.1*(u.hp||0))*(1+.22*(u.revive||0))*(1+.03*(u.spd||0))*(1+.012*k),.85)}}
+function pot(R){if(R._pot)return R._pot;var u=N.S.up||{},t=N.S.tal,k=0;if(R.clasif)return R._pot={d:1,h:1};if(R.tk)for(var q in R.tk)if(typeof R.tk[q]==="number")k++;return R._pot={d:Math.pow((1+.05*(u.dmg||0))*(1+.04*(u.xp||0))*(1+.03*(u.spd||0))*(1+.012*k),1.42),h:Math.pow((1+.1*(u.hp||0))*(1+.22*(u.revive||0))*(1+.03*(u.spd||0))*(1+.012*k),1.08)}}
 function zon(R,a,b){var z=R.si||0;return z>14?1:a+(b-a)*mn(1,z/13)}
-DF.hp=function(m){var R=R_();return zon(R,.8,1.1)*(R.nov||1)*(1.06+m*.13+m*m*.0125)*pot(R).d};
-DF.dmg=function(){var R=R_(),m=min();return zon(R,.74,1)*(R.nov?R.nov*.9:1)*(.72+.28*mn(1,mx(0,m-1)/4.5))*(1+m*.05+mx(0,m-5)*.03)*pot(R).h*(1+mn(14,R.si||0)*.012)};
+DF.hp=function(m){var R=R_();return zon(R,.8,1.0)*(R.nov||1)*(1.06+m*.13+m*m*.0125)*pot(R).d};
+DF.dmg=function(){var R=R_(),m=min();return zon(R,.74,.92)*(R.nov?R.nov*.9:1)*(.72+.28*mn(1,mx(0,m-1)/4.5))*(1+m*.05+mx(0,m-5)*.03)*pot(R).h*(1+mn(14,R.si||0)*.012)};
 DF.vel=function(){var R=R_();if(R._velT===R.t)return R._vel;R._velT=R.t;return R._vel=1+mn(.14,mx(0,min()-2)*.016)};
 DF.prisa=function(){return mx(.55,1-min()*.045)};
 /* ---------- hora pico y valle ---------- */
