@@ -1,7 +1,8 @@
 /* NEONIA · Novedades: la primera vez que abres una versión nueva, una tarjeta te cuenta qué cambió (para los cuates que regresan). */
 (function(N){"use strict";
 var VER="28 dic 2026",U=N.UI,h=U.h,btn=U.btn;N.NOV=VER;
-var LIST=[["🍩","La Rosca Mayor: jefe de temporada","Hasta el 6 de enero, en Función Estelar. Una rosca de Reyes viva que cargan cuatro muñequitos: se echa a rodar, la parten con un cuchillo gigante, te encierra en un cerco de pan y termina bañada en chocolate. Agarra al muñequito dorado para que se atragante. Son cinco premios según cuántas veces la venzas: chips, fichas, una estela y dos títulos."],
+var LIST=[["🏟️","Dieciocho lugares más","Ya todos los jefes de zona pelean en su propio mundo, uno por fase. El Ajolote: el embarcadero, bajo el agua y la laguna que brilla. El Árbitro: la final, la cabina del VAR y el tiempo extra. La Serpiente: la cima, la cámara de glifos y el quinto sol. La Dra. Cuarentena te mete en una caja de Petri. El Apagón te sube a su tormenta. Y con NEONIA.EXE la ciudad se dobla… y luego se borra."],
+ ["🍩","La Rosca Mayor: jefe de temporada","Hasta el 6 de enero, en Función Estelar. Una rosca de Reyes viva que cargan cuatro muñequitos: se echa a rodar, la parten con un cuchillo gigante, te encierra en un cerco de pan y termina bañada en chocolate. Agarra al muñequito dorado para que se atragante. Son cinco premios según cuántas veces la venzas: chips, fichas, una estela y dos títulos."],
  ["▶️","Tocas JUGAR y juegas","El botón grande te lleva directo a la zona que sigue; abajo está el de escoger zona, héroe y pactos. Los botones de jugar y repetir ya no se pierden hasta abajo de la pantalla."],
  ["🩹","Qué te tumbó y cómo evitarlo","Al perder sale el bug que te tumbó con un consejo contra él. Y las primeras cuatro partidas perdonan más y dan armas más pronto."],
  ["⏩","Ritmo","Cuando ganas tu primera zona puedes jugar en Rápido (8 min) o Relámpago (6.7 min)."],
