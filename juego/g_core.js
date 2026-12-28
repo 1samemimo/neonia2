@@ -4,8 +4,13 @@ var N=window.N={};
 var cv=document.getElementById("cv"),G=cv.getContext("2d"),lo=document.createElement("canvas"),g=lo.getContext("2d");
 N.cv=cv;N.G=G;N.lo=lo;N.g=g;
 N.resize=function(){var d=Math.min(window.devicePixelRatio||1,3),W=Math.round(innerWidth*d),H=Math.round(innerHeight*d),cv0=N.GFX?N.GFX.cam:N.S&&N.S.opts?N.S.opts.cam2:2;/* cámara: 0 cerca · 1 normal · 2 lejos */if(cv0==null)cv0=2;var m=Math.min(W,H),k=Math.max(1,cv0===0?Math.floor(m/200):cv0===1?Math.round(m/290):Math.floor(m/345));while(k<12&&(W/k)*(H/k)>[150000,215000,400000][cv0])k++;
- N.k=k;N.d=d;N.LW=Math.ceil(W/k);N.LH=Math.ceil(H/k);cv.width=W;cv.height=H;lo.width=N.LW;lo.height=N.LH;g.imageSmoothingEnabled=false;G.imageSmoothingEnabled=false};
-N.present=function(){G.imageSmoothingEnabled=false;G.drawImage(lo,0,0,N.LW*N.k,N.LH*N.k);if(N.S&&N.S.opts.retro){G.fillStyle="rgba(0,0,0,.22)";for(var y=0;y<cv.height;y+=N.k*2)G.fillRect(0,y,cv.width,Math.max(1,N.k/2));G.fillStyle="rgba(80,255,140,.05)";G.fillRect(0,0,cv.width,cv.height)}};
+ /* 28 dic: en teléfono la vista es más amplia (472 de ancho; 610 contra jefes, para que quepa el ruedo). El lienzo va al doble y la
+   pantalla lo ajusta, así pesa menos que antes. En computadora y tableta la cámara solo se mueve en pasos enteros */
+ var tel=cv0===2&&Math.min(innerWidth,innerHeight)<=520&&d>=1.5;if(tel){var fz=d*(N.lejos?.645:.833);k=2;N.k=2;N.d=d;N.LW=Math.ceil(W/fz);N.LH=Math.ceil(H/fz);cv.width=N.LW*2;cv.height=N.LH*2;cv.style.imageRendering="auto"}
+ else{if(N.lejos&&k>=3&&(W/(k-1))*(H/(k-1))<=1000000)k--;N.k=k;N.d=d;N.LW=Math.ceil(W/k);N.LH=Math.ceil(H/k);cv.width=W;cv.height=H;cv.style.imageRendering=""}lo.width=N.LW;lo.height=N.LH;g.imageSmoothingEnabled=false;G.imageSmoothingEnabled=false};
+/* tamaño de la letra chica dentro del juego según qué tan lejos esté la cámara */
+N.TXK=function(){var q=innerWidth/(N.LW||1);return q<.75?3:q<1.9?2:1};
+N.present=function(){G.imageSmoothingEnabled=false;if(N.acerca>1){var zw=N.LW/N.acerca,zh=N.LH/N.acerca;G.drawImage(lo,(N.LW-zw)/2,(N.LH-zh)/2,zw,zh,0,0,N.LW*N.k,N.LH*N.k)}else G.drawImage(lo,0,0,N.LW*N.k,N.LH*N.k);if(N.S&&N.S.opts.retro){G.fillStyle="rgba(0,0,0,.22)";for(var y=0;y<cv.height;y+=N.k*2)G.fillRect(0,y,cv.width,Math.max(1,N.k/2));G.fillStyle="rgba(80,255,140,.05)";G.fillRect(0,0,cv.width,cv.height)}};
 window.addEventListener("resize",N.resize);N.resize();
 /* ---------- guardado ---------- */
 var SK="neonia2-save";

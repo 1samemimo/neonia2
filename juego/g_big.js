@@ -26,9 +26,9 @@ B.start=function(e){var R=N.R,P=R.P;if(!R||!P)return;var id=R.S&&R.S.id||"",c=CO
  R.arena={x:mx,y:my,r:r,ry:ry0,t:0,end:0,e:e,c:c[0],c2:c[1],k:e.bid==="badbuncio"?"pista":e.bid==="mia"?"stream":"jefe",bump:0,arc:[]};if(typeof SFX!=="undefined")SFX.play("sube",{gap:.2})};
 /* un poco más amplia si van varios */
 /* 23 dic: Samuel lo sintió encerrado y el jefe lo tapaba. Ahora caben el jefe, tú y una vuelta completa alrededor */
-B.radio=function(e){var R=N.R,n=R&&R.coop?Math.max(1,R.pl|0):1,gr=e&&(N.HOJA&&N.HOJA[e.bid]);return(gr?252:206)+(n-1)*10+(e&&!gr&&(e.w||0)>130?8:0)};
+B.radio=function(e){var R=N.R,n=R&&R.coop?Math.max(1,R.pl|0):1,gr=e&&(N.HOJA&&N.HOJA[e.bid]);return(gr?252:222)+(n-1)*10+(e&&!gr&&(e.w||0)>130?8:0)};
 B.tick=function(dt){var R=N.R,A=R&&R.arena;if(!A)return;A.t+=dt;var e=A.e;if(!e||e.dead||R.boss!==e){A.end+=dt;if(A.end>1.1)R.arena=null;return}
- var lim=function(o,m){var dx=(o.x-A.x)/(A.r-m),dy=(o.y-A.y)/(A.ry-m*.7),q=Math.hypot(dx,dy);if(q>1){o.x=A.x+dx/q*(A.r-m);o.y=A.y+dy/q*(A.ry-m*.7);return 1}return 0};
+ var lim=function(o,m){if(e.bid==="enmascarado"&&N.JEFE_RING&&N.JEFE_RING())return 0;/* su límite son las cuerdas */if(N.FORMA&&A.esc)return N.FORMA.lim(A,o,m);var dx=(o.x-A.x)/(A.r-m),dy=(o.y-A.y)/(A.ry-m*.7),q=Math.hypot(dx,dy);if(q>1){o.x=A.x+dx/q*(A.r-m);o.y=A.y+dy/q*(A.ry-m*.7);return 1}return 0};
  if(A.t>.5){if(lim(R.P,8)){A.bump-=dt;if(A.bump<=0){A.bump=.35;if(N.G)N.G.spark(R.P.x,R.P.y-10,A.c,5);if(typeof SFX!=="undefined")SFX.play("hover",{gap:.2})}if(N.MAP&&N.MAP.unstick)N.MAP.unstick(R.P)}
   if(!e.under&&lim(e,18)&&N.MAP&&N.MAP.unstick)N.MAP.unstick(e)}};
 function ell(g,x,y,rx,ry,a0,a1){g.beginPath();g.ellipse(x,y,Math.max(.5,rx),Math.max(.5,ry),0,a0==null?0:a0,a1==null?TAU:a1)}

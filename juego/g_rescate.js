@@ -12,7 +12,7 @@ function cl(v,a,b){return v<a?a:v>b?b:v}
 function R2(g,x,y,w,h,c){if(c)g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))}
 function T(g,s,x,y,c){ST.txt(g,s,Math.round(x)+1,Math.round(y)+1,"#07050e");ST.txt(g,s,Math.round(x),Math.round(y),c)}
 function lim(s){return String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCase().replace(/[^A-Z0-9 ]/g,"").slice(0,8)||"AMIGO"}
-function k2(){return N.LW&&innerWidth/N.LW<1.9?2:1}
+function k2(){return N.LW&&N.TXK()}
 function rm(){return N.S&&N.S.opts&&N.S.opts.rm}
 function caidos(){var L=[];for(var k in NET.fr){var o=NET.fr[k];if(o.dn&&!o.out)L.push([k,o])}return L}
 function segs(k){return dw[k]==null?null:Math.max(0,Math.round(dw[k]))}

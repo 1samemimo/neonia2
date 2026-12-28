@@ -129,7 +129,7 @@ L.pinatota3={
   if(fl(t*5)%6===0){var Y=(fl(t*5)*83)%E.H;g.globalAlpha=.4;px(g,0,Y,E.W,5,"#ff4fd8");px(g,0,Y+7,E.W,2,"#2cf5ff");g.globalAlpha=1}},
  f:function(g,t,E,x,y,r,ry){for(var i=0;i<14;i++){var a=i/14*TAU+t*.22,d=r+66+sn(t*.9+i)*16,X=x+cs(a)*d,Y=y+sn(a)*d*.78;if(Y>y+ry*.4)pico(g,X,Y,i,t)}delante(g,E);confeti(g,t,E,40)}};
 function pico(g,X,Y,i,t){var f=fl(t*4+i*2)%8,im=lienzo("pico"+i%7+f,46,46,function(g2){var a=f/8*TAU,c=P7[i%7],d=P7[(i+3)%7];for(var z=0;z<2;z++)for(var k=0;k<26;k++){var w=(1-k/26)*10+1+(z?0:1.6),q=k-13;elip(g2,23+cs(a)*q*1.3,23+sn(a)*q*1.3,w,w*.9,z?(fl(k/4)%2?c:d):K)}elip(g2,23-cs(a)*17,23-sn(a)*17,7,6,"#5a2c34")});g.drawImage(im,rd(X)-23,rd(Y)-23)}
-/* pinceles compartidos con los demás */V.casa=casa;V.FACH=FACH;V.confeti=confeti;V.cono=cono;V.barr=barr;V.foco=foco;V.lampara=lampara;V.flama=flama;V.tubo=tubo;
+/* puntos parejos sobre el contorno, siempre en orden */V.vuelta=function(x,y,rx,ry,n){var S=N.FORMA&&N.FORMA.sh(),P=[],i;for(i=0;i<n;i++){var a=i/n*TAU-TAU/4,f=1;if(S){a=N.FORMA.arco(S.t,ry/rx)(i/n);f=N.FORMA.at(S.t,a);P.push([x+cs(a)*(S.r*f+rx-S.r),y+sn(a)*(S.ry*f+ry-S.ry)])}else P.push([x+cs(a)*rx,y+sn(a)*ry])}return P};/* pinceles compartidos con los demás */V.casa=casa;V.FACH=FACH;V.confeti=confeti;V.cono=cono;V.barr=barr;V.foco=foco;V.lampara=lampara;V.flama=flama;V.tubo=tubo;
 /* base redonda: sombra, canto con grosor, filo y vacío listo para pintar el piso */
 V.base=function(g,x,y,r,ry,h,o){var k;elip(g,x,y+h+6,r+20,ry+15,o.som||"rgba(6,2,18,.6)");for(k=h;k>0;k--)elip(g,x,y+k,r+14,ry+11,k>h-2?K:k%5===0?o.c2:o.c1);elip(g,x,y,r+14,ry+11,K);elip(g,x,y,r+12.6,ry+9.6,o.filo);elip(g,x,y,r+7,ry+5,K);elip(g,x,y,r+5.6,ry+4,o.piso)};
 V.dentro=function(g,x,y,r,ry,fn){recorta(g,x,y,r+5,ry+3.6,fn)};V.P7=P7;

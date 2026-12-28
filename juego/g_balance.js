@@ -105,7 +105,7 @@ function reparte(R,h){var P=R.P,E=R.E,i,e,dx,dy,d,b,s,k,lv=nivel(),pm=R.pm||{},T
   /* la salida se respeta: quien iba a taparla se hace a un lado */
   if(h.sal>=0&&d<135&&tot>7&&lv<2.7){df=dif(b,(h.sal+.5)/NS*TAU);if(Math.abs(df)<(anch?.62:.36))f=df>=0?.85:-.85}
   e._bf=f;e._bk=f?1:0}}
-function tapado(m,P,k){if(!m)return false;var a=(k+.5)/NS*TAU,c=Math.cos(a),s=Math.sin(a);if(m.box(P.x+c*34,P.y+s*34,5,3,P.fly)||m.box(P.x+c*70,P.y+s*70,5,3,P.fly))return true;var A=N.R.arena;if(A&&!A.end){var x=(P.x+c*60-A.x)/A.r,y=(P.y+s*60-A.y)/A.ry;if(x*x+y*y>1)return true}return false}
+function tapado(m,P,k){if(!m)return false;var a=(k+.5)/NS*TAU,c=Math.cos(a),s=Math.sin(a);if(m.box(P.x+c*34,P.y+s*34,5,3,P.fly)||m.box(P.x+c*70,P.y+s*70,5,3,P.fly))return true;var A=N.R.arena;if(A&&!A.end){var x=(P.x+c*60-A.x)/A.r,y=(P.y+s*60-A.y)/A.ry;if(x*x+y*y>(N.FORMA&&A.esc?Math.pow(N.FORMA.k(A,P.x+c*60,P.y+s*60),2):1))return true}return false}
 var oST=AI.steer;AI.steer=function(e,dt,ux,uy,d){var r=oST.apply(this,arguments);if(!e._bk||!BA.on||d<34||e.sq||e.snp&&e.snp.aim>0||e.lpv&&e.lpv.st||e.st==="tele")return r;
  if(r){ux=r[0];uy=r[1];if(!ux&&!uy)return r}var f=e._bf*(d<60?(d-34)/26:1),w=1-Math.abs(f)*.5,x=ux*w+uy*f,y=uy*w-ux*f,l=Math.sqrt(x*x+y*y)||1;FIL[0]=x/l;FIL[1]=y/l;return FIL};
 

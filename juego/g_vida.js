@@ -61,7 +61,7 @@ var ob=M.build;M.build=function(si){var m=ob.apply(this,arguments);if(m&&!m.vida
 var ME=new WeakMap();
 function mece(img,k){if(!k)return img;var L=ME.get(img);if(!L)ME.set(img,L={});if(L[k])return L[k];var w=img.width,h=img.height,c=document.createElement("canvas");c.width=w+8;c.height=h;var g=c.getContext("2d"),y0=0,o0=null;for(var y=0;y<=h;y++){var u=1-y/h,o=y<h?Math.round(k*Math.pow(u,1.4)):null;if(o!==o0){if(o0!==null)g.drawImage(img,0,y0,w,y-y0,4+o0,y0,w,y-y0);y0=y;o0=o}}return L[k]=c}
 /* lo llama g_play al dibujar cada objeto del mapa */
-VI.obj=function(g,o,t){if(!o.mece||N.S&&N.S.opts&&N.S.opts.rm)return 0;var P=N.R.P,cx=o.x+o.img.width/2,ra=Math.sin(t*.37+o.x*.004)*.5+.5,k=Math.sin(t*(1.5+ra)+o.x*.031+o.y*.017)*(1.1+ra*1.5),d=Math.hypot(P.x-cx,P.y-o.base);if(d<22&&P.moving)k+=(cx>P.x?1:-1)*2.4*(1-d/22);k=Math.max(-3,Math.min(3,Math.round(k)));var im=mece(o.img,k);g.drawImage(im,o.x-(k?4:0),o.y);return 1};
+VI.obj=function(g,o,t){if(!o.mece||N.S&&N.S.opts&&N.S.opts.rm)return 0;var P=N.R.P,cx=o.x+o.img.width/2,ra=Math.sin(t*.37+o.x*.004)*.5+.5,k=Math.sin(t*(1.5+ra)+o.x*.031+o.y*.017)*(1.1+ra*1.5),d=Math.hypot(P.x-cx,P.y-o.base);if(d<22&&P.moving)k+=(cx>P.x?1:-1)*2.4*(1-d/22);k=Math.max(-3,Math.min(3,Math.round(k)));var im=mece(N.CLARO?N.CLARO.im(o.img,o):o.img,k);g.drawImage(im,o.x-(k?4:0),o.y);return 1};
 
 /* ================= CADA CUADRO ================= */
 function cerca(R,x,y,r){var P=R.P;if(Math.abs(P.x-x)<r&&Math.hypot(P.x-x,(P.y-y)*1.3)<r)return P;if(!R.__vg||R.__vg.t!==R.t){R.__vg={t:R.t,E:R.E.length>60?R.E.filter(function(e,i){return i%3===0}):R.E}}var E=R.__vg.E;for(var i=0;i<E.length;i++){var e=E[i];if(!e.dead&&Math.abs(e.x-x)<r&&Math.hypot(e.x-x,(e.y-y)*1.3)<r)return e}return null}

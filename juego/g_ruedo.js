@@ -19,7 +19,7 @@ N.VENTANA=function(e,src,x,y,w,h,flip){var R=N.R;if(!R||!R.P)return src;try{
  VG.globalAlpha=1;VG.globalCompositeOperation="source-over";return VC}catch(z){warn(z);return src}};
 /* ---------- cada lugar tiene algo que se usa ---------- */
 function dice(A,k,a,b){if(A["_d"+k])return;A["_d"+k]=1;if(N.toast)N.toast(a,b)}
-RU.usa=function(R,A,dt){var P=R.P,id=A.esc;if(!id||P.down||R.over||R.won)return;var dx=(P.x-A.x)/A.r,dy=(P.y-A.y)/A.ry,q=Math.sqrt(dx*dx+dy*dy);
+RU.usa=function(R,A,dt){var P=R.P,id=A.esc;if(!id||P.down||R.over||R.won)return;var dx=(P.x-A.x)/A.r,dy=(P.y-A.y)/A.ry,q=Math.sqrt(dx*dx+dy*dy)/(N.FORMA?N.FORMA.k(A,P.x,P.y):1);
  /* La carrera: el carril de arena te hace correr más */
  if(id==="badbuncio2"){if(A.t>3)dice(A,"c","Carril rápido","Corre por la arena de la orilla y vas más rápido");if(q>.8&&P.moving){P.x+=(P.mx||0)*46*dt;P.y+=(P.my||0)*46*dt;if(Math.random()<dt*16)R.FX.push({x:P.x-(P.mx||0)*8,y:P.y-1,vx:-(P.mx||0)*30,vy:-14,t:.35,T:.35,c:"#e8b478",g:60,sz:2})}}
  /* La siesta: cuatro almohadas te avientan al otro lado */

@@ -11,7 +11,7 @@ function cielo(g,W,y0,y1,C){var n=C.length,h=(y1-y0)/n;for(var i=0;i<n;i++){px(g
 function capa(E){var c=document.createElement("canvas");c.width=E.W;c.height=E.H;E.fc=c;var g=c.getContext("2d");g.imageSmoothingEnabled=false;return g}
 function delante(g,E){if(E.fc){var y=rd(E.y-30);g.drawImage(E.fc,0,y,E.W,E.H-y,0,y,E.W,E.H-y)}}
 /* puntos del borde ordenados de atrás hacia adelante */
-function borde(x,y,rx,ry,n,fn){var P=[];for(var i=0;i<n;i++){var a=i/n*TAU-TAU/4;P.push([x+cs(a)*rx,y+sn(a)*ry,i,a])}P.sort(function(a,b){return a[1]-b[1]});P.forEach(function(p){fn(p[0],p[1],p[2],p[3],p[1]>y)})}
+function borde(x,y,rx,ry,n,fn){var P=[];var S=N.FORMA&&N.FORMA.sh();if(S&&rx>S.r*.5){var u=N.FORMA.arco(S.t,ry/rx);for(var z=0;z<n;z++){var b=u(z/n),f=N.FORMA.at(S.t,b);P.push([x+cs(b)*(S.r*f+rx-S.r),y+sn(b)*(S.ry*f+ry-S.ry),z,b])}}else for(var i=0;i<n;i++){var a=i/n*TAU-TAU/4;P.push([x+cs(a)*rx,y+sn(a)*ry,i,a])}P.sort(function(a,b){return a[1]-b[1]});P.forEach(function(p){fn(p[0],p[1],p[2],p[3],p[1]>y)})}
 /* follaje por racimos: sombra, medio y luz */
 function mata(g,rn,x,y,rx,ry,P,n){var i,a,k;for(k=0;k<P.length;k++)for(i=0;i<n;i++){a=rn()*TAU;var d=Math.sqrt(rn())*(1-k*.17),s=(1.1-k*.2)*(rn()*.35+.32)*mn(rx,ry);elip(g,x+cs(a)*rx*d-k*rx*.1,y+sn(a)*ry*d-k*ry*.17,mx(1.5,s*1.15),mx(1.2,s*.8),P[k])}}
 /* luz en escalones sobre el piso */
@@ -22,7 +22,7 @@ function vol(x,y,rx,ry,b){return PX.sph(x-rx*.3,y-ry*.35,rx*1.35,ry*1.35,b==null
 
 /* mirones: los vecinos del juego, a la escala del héroe, por fuera del borde. Brincan cuando el jefe avisa */
 var VEC=["vecina","don","chamaco","senora","joven","mama","tecnico","2","guarda","3"];
-function mirones(E,x,y,rx,ry,n,rn,no){E.mi=[];for(var i=0;i<n;i++){var a=(i+.5)/n*TAU+(rn()-.5)*.16;if(no&&no(a))continue;E.mi.push([x+cs(a)*(rx+rn()*14),y+sn(a)*(ry+rn()*10)+8,VEC[fl(rn()*VEC.length)],rn()*6,cs(a)>0?1:0])}E.mi.sort(function(a,b){return a[1]-b[1]})}
+function mirones(E,x,y,rx,ry,n,rn,no){E.mi=[];for(var i=0;i<n;i++){var a=(i+.5)/n*TAU+(rn()-.5)*.16;if(no&&no(a))continue;var kf=N.FORMA&&N.FORMA.sh()?N.FORMA.at(N.FORMA.sh().t,a):1;E.mi.push([x+cs(a)*(rx*kf+rn()*14),y+sn(a)*(ry*kf+rn()*10)+8,VEC[fl(rn()*VEC.length)],rn()*6,cs(a)>0?1:0])}E.mi.sort(function(a,b){return a[1]-b[1]})}
 function pintaMi(g,E,t,pal,lado,y,te){var GN=N.GENTE;if(!E.mi||!GN)return;for(var i=0;i<E.mi.length;i++){var q=E.mi[i],im;if((q[1]>y)!==(lado>0))continue;var b=fl(t*(te?7:2.4)+q[3]),o=b%(te?2:6)===0?-4:0;try{im=GN.cuadro(q[2],b%2,q[4])}catch(z){continue}if(!im)continue;px(g,q[0]-9,q[1]-1,19,3,"rgba(10,4,24,.4)");g.drawImage(im,rd(q[0]-im.width/2),rd(q[1]-im.height+1+o))}}
 /* bola suave con contorno: crema, nubes */
 function bola(g,x,y,rx,ry,P){elip(g,x,y,rx+1.4,ry+1.4,P[0]);elip(g,x,y,rx,ry,P[1]);elip(g,x-rx*.1,y-ry*.16,rx*.86,ry*.8,P[2]);elip(g,x-rx*.24,y-ry*.36,rx*.52,ry*.42,P[3])}

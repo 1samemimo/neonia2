@@ -16,7 +16,7 @@ function R2(g,x,y,w,h,c){g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),Ma
 function T(g,s,x,y,c){if(typeof ST!=="undefined"){ST.txt(g,s,Math.round(x)+1,Math.round(y)+1,"#07050e");ST.txt(g,s,Math.round(x),Math.round(y),c)}}
 function J(){return N.JAMIGOS}
 /* letreritos del mundo: al doble en pantallas chicas */
-function doble(g,x,y,f){var k=N.LW&&innerWidth/N.LW<1.9?2:1;g.save();g.translate(Math.round(x),Math.round(y));g.scale(k,k);try{f(g)}finally{g.restore()}}
+function doble(g,x,y,f){var k=N.LW&&N.TXK();g.save();g.translate(Math.round(x),Math.round(y));g.scale(k,k);try{f(g)}finally{g.restore()}}
 function vel(P){var p=P.pas||{};return 70*(1+.08*(p.spd||0))*(P.id==="brinco"?1.2:1)}
 /* la puerta que te toca: a solas la siguiente; en equipo, la libre más cercana */
 function sig3(P){if(!enRed())return Z.L[Z.n];var b=null,bd=1e9;Z.L.forEach(function(q){if(q.on)return;var d=Math.hypot(q.x-P.x,q.y-P.y);if(d<bd){bd=d;b=q}});return b}
