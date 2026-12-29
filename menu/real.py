@@ -10,6 +10,8 @@ async def main():
         async def foto(): F.append(Image.open(io.BytesIO(await pg.screenshot())))
         await pg.goto(sys.argv[1]);await pg.wait_for_timeout(3500);await foto();await pg.tap('#bt');seg=int(sys.argv[3]) if len(sys.argv)>3 else 60
         await pg.wait_for_timeout(1800);await foto()
+        x=await pg.query_selector('.cx')
+        if x: await x.tap();await pg.wait_for_timeout(1600);await foto();print('pelicula saltada')
         r=await pg.evaluate("()=>{var b=document.querySelector('.iniJ');if(!b)return null;var q=b.getBoundingClientRect();return[q.left+q.width/2,q.top+q.height/2]}");print('jugar',r)
         if r: await pg.touchscreen.tap(*r)
         for k in range(seg//4):
