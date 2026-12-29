@@ -9,7 +9,7 @@ N.NUEVO=function(){var S=N.S,s=S.st||{};if(navigator.webdriver&&!window.__INI&&!
 
 /* ---------- portada para quien llega: JUGAR directo, o traer su perfil ---------- */
 var oT=U.SCR.title;U.SCR.title=function(u){var r=oT.apply(this,arguments);try{if(!N.NUEVO())return r;var d=u.querySelector(".title");if(!d)return r;var pr=d.querySelector(".press");if(pr)pr.remove();
-  var m=h("div","iniB"),a=btn("Ya tengo perfil","",function(e){SFX.play("elegir");N.go("perfil")}),b=btn("Ver el menú","",function(){SFX.play("elegir");N.go("menu")});[a,b].forEach(function(q){q.addEventListener("click",function(e){e.stopPropagation()},true)});
+  var m=h("div","iniB"),a=btn("Ya tengo perfil","",function(e){SFX.play("elegir");N.go("perfil")}),b=btn("Ver el menú","",function(){SFX.play("elegir");N.go("menu")});
   a.onclick=function(e){e.stopPropagation();SFX.play("elegir");N.go("perfil")};b.onclick=function(e){e.stopPropagation();SFX.play("elegir");N.go("menu")};var J=btn("JUGAR","big prim iniJ");J.onclick=function(e){e.stopPropagation();SFX.play("confirmar");N.INICIA()};d.appendChild(J);m.appendChild(a);m.appendChild(b);d.appendChild(m);
   d.onclick=function(){SFX.play("elegir");N.INICIA()}}catch(e){console.warn("inicio",e)}return r};
 N.INICIA=function(){if(EN_CURSO)return;EN_CURSO=1;setTimeout(function(){EN_CURSO=0},1500);var S=N.S;seen().tut=1;if(N.NOV)S.newsSeen=N.NOV;S.story=S.story&&typeof S.story==="object"?S.story:{pre:{},frag:{}};S.story.pre=S.story.pre||{};S.story.pre.barrio=1;N.GUIAR=1;N.save();U.startCount({stage:0,hero:S.sel||"nova",risk:4,players:1,pacts:[]})};
@@ -27,7 +27,7 @@ var fila=[],pt=0;N.PISTA=function(id,tx){var s=seen();if(s["p_"+id])return false
 function pistas(dt){if(pt>0){pt-=dt;if(pt<=0)calla();return}if(!fila.length||box)return;di(fila.shift());pt=4.6}
 
 /* ---------- la guía ---------- */
-var oS=N.startRun;N.startRun=function(o){oS.apply(this,arguments);var R=N.R;calla();fila=[];pt=0;G=null;if(!R)return;var g=N.GUIAR;N.GUIAR=0;if(!g||o.coop||o.daily)return;R.sinBugs=1;R.stTut=0;R.P.spc=0;G={R:R,p:0,t:0,gm:[]}};
+var oS=N.startRun;N.startRun=function(o){oS.apply(this,arguments);var R=N.R;calla();fila=[];pt=0;G=null;if(!R)return;/* también quien pasó primero por el menú */var g=N.GUIAR||o.stage===0&&N.NUEVO();if(g)seen().tut=1;N.GUIAR=0;if(!g||o.coop||o.daily)return;R.sinBugs=1;R.stTut=0;R.P.spc=0;G={R:R,p:0,t:0,gm:[]}};
 function camino(){/* hacia el lado con más calle libre */var R=G.R,P=R.P,m=R.map,mejor=0,ma=0;for(var k=0;k<16;k++){var a=k/16*Math.PI*2,n=0;for(var d=16;d<=150;d+=8){if(m&&!m.free(P.x+Math.cos(a)*d,P.y+Math.sin(a)*d))break;n=d}if(Math.abs(Math.sin(a))<.35)n*=1.15;if(n>mejor){mejor=n;ma=a}}G.a=ma;mejor=Math.min(140,mejor);
  for(var i=0;i<7;i++){var q=34+i*(mejor-34)/6,n0=R.G.length;N.G.drop("gem",P.x+Math.cos(ma)*q,P.y+Math.sin(ma)*q,1);if(R.G.length>n0)G.gm.push(R.G[R.G.length-1])}G.x0=P.x;G.y0=P.y}
 function bugs(n,d,abre){var R=G.R,P=R.P,L=[],t=R.S.base[0];for(var i=0;i<n;i++){var a=abre?i/n*Math.PI*2+.2:G.a+(i-(n-1)/2)*.38,e=N.G.spawn(t,P.x+Math.cos(a)*d,P.y+Math.sin(a)*d*(abre?.9:1),{force:1});if(e){e.spd*=abre?.8:.6;e.mod=null;e.ver=1;e.dmg=Math.min(e.dmg,4);L.push(e)}}return L}
