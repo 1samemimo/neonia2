@@ -1,5 +1,5 @@
 {
- "v": "1.5",
+ "v": "1.6",
  "fecha": "29 dic 2026",
  "armas": {
   "error": {
@@ -496,13 +496,16 @@
  },
  "bichos": {
   "jaguarcito": {
-   "dmg": 0.8
+   "dmg": 0.75
   },
   "calaverita": {
-   "dmg": 0.9
+   "dmg": 0.8
   },
   "chispa": {
    "dmg": 0.88
+  },
+  "pulpo": {
+   "dmg": 0.85
   }
  },
  "jefes": {
@@ -510,7 +513,7 @@
    "hp": 0.88
   },
   "serpiente": {
-   "hp": 0.9
+   "hp": 0.78
   }
  },
  "zonas": {
@@ -553,8 +556,8 @@
    "hp": 0.96
   },
   "piramide": {
-   "hp": 0.7,
-   "ritmo": 0.78
+   "hp": 0.62,
+   "ritmo": 0.98
   },
   "laboratorio": {
    "hp": 0.93,
@@ -572,53 +575,28 @@
  "notas": [
   [
    "ajuste",
-   "La subida es más pareja",
-   "Jugamos las 15 zonas con el robot de pruebas. Las cinco primeras aprietan más; Xochimilco, Pirámide, Planta y Núcleo ya no son un muro."
+   "La Pirámide Digital",
+   "Era el lugar más duro de todos. Ahora salen más bugs, pero más frágiles: juntas más experiencia y llegas fuerte con la Serpiente."
   ],
   [
    "baja",
-   "Foco y Globo",
-   "Al tronar sueltan menos balas, y casi ninguna si la pantalla ya está llena."
+   "La Serpiente de Datos",
+   "Tiene menos vida."
+  ],
+  [
+   "baja",
+   "Calaverita, Jaguarcito y Pulpo Wifi",
+   "Pegan menos en todas las zonas donde salen."
+  ],
+  [
+   "baja",
+   "Las cabezas de piedra",
+   "Sus dardos duelen menos."
   ],
   [
    "ajuste",
-   "El mismo golpe no se ensaña",
-   "Si un reto de jefe o una trampa te pega varias veces seguidas, la tercera duele menos y las demás solo raspan. Así da tiempo de entenderla."
-  ],
-  [
-   "baja",
-   "El vals de la Catrina",
-   "Perder el paso duele, pero ya no decide la pelea."
-  ],
-  [
-   "baja",
-   "Jaguarcito, Calaverita y Chispa",
-   "Eran los que más partidas acababan en los últimos lugares. Pegan un poco menos."
-  ],
-  [
-   "baja",
-   "El sol de la Serpiente",
-   "Quema menos y te da chance de llegar a la sombra."
-  ],
-  [
-   "ajuste",
-   "Armas de la casa",
-   "Medimos las 28 una por una, contra la horda y contra un jefe. Ya ninguna se queda corta ni se pasa de lista."
-  ],
-  [
-   "sube",
-   "Cortafuegos",
-   "Pega más fuerte desde nivel 4 y ya vale la pena evolucionarla."
-  ],
-  [
-   "sube",
-   "Bola de estambre",
-   "Enreda igual, pero cada pasada duele más."
-  ],
-  [
-   "sube",
-   "Vitrina",
-   "Mejora en niveles altos."
+   "Bugs magnéticos",
+   "Ya no se traban con las gemas que les caen encima."
   ]
  ]
 }

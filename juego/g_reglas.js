@@ -302,7 +302,7 @@ K.trampas={n:"Trampas viejas",d:"Pisa la losa y las cabezas disparan. Quítate d
    else if(p.st===1){if(p.t>.55){p.n=0;pon(E,p,2)}}
    else if(p.st===2){if(p.t>p.n*.11&&p.n<8){p.n++;R.E.forEach(function(e){if(!vivo(e)||ab(e.y-p.y)>19||ab(e.x-p.x)>TL-10)return;pega(R,e,(e.boss?5:15)*d,(p.n%2?1:-1)*60,0,"#7affd8")});snd("disparo",{gap:.06,pitch:.7,vol:.5})}if(p.t>1.35)pon(E,p,3)}
    else if(p.t>9)pon(E,p,0)}},
- yo:function(R,E,P){E.L.forEach(function(p){if(p.st===2&&p.t>.12&&p.t<1.1&&ab(P.y-p.y)<13&&ab(P.x-p.x)<TL-16&&!(P.inv>0)&&!(P.roll>0)&&!(P._dz>R.t)){P._dz=R.t+3;N.G.hurt(7,"los dardos")}})},
+ yo:function(R,E,P){E.L.forEach(function(p){if(p.st===2&&p.t>.12&&p.t<1.1&&ab(P.y-p.y)<13&&ab(P.x-p.x)<TL-16&&!(P.inv>0)&&!(P.roll>0)&&!(P._dz>R.t)){P._dz=R.t+3;N.G.hurt(5,"los dardos")}})},
  fx:function(R,E,p,s){if(!p)return;if(s===1){snd("aviso",{gap:.3});N.G.burst(p.x,p.y,"#ffe08a",10);N.G.shake(1.5)}else if(s===0)snd("mover",{gap:.4,pitch:.7})},
  piso:function(g,E,t){E.L.forEach(function(p){var on=p.st===1||p.st===2;if(on){g.globalAlpha=p.st===1?.16+.14*(F(t*14)%2):.12;R2(g,p.x-TL+16,p.y-15,TL*2-32,30,p.st===1?"#ff5a3a":"#7affd8");g.globalAlpha=1}for(var i=-5;i<=5;i++)if(ab(i)>0){R2(g,p.x+i*24-3,p.y-17,6,2,on?"#ff8a5a":"#6a5a4a");R2(g,p.x+i*24-3,p.y+15,6,2,on?"#ff8a5a":"#6a5a4a")}cen(g,A.losa(p.st!==0),p.x,p.y);if(p.st===0)HI.aro(g,p.x,p.y+1,30,1,"#2ac8a0",t)})},
  cosas:function(E,t,q){E.L.forEach(function(p){var on=p.st===1||p.st===2,z=p.st===1?rd(sn(t*60)):0;q(A.cabeza(on),p.x-TL-8+z,p.y+16,p.y+12);q(A.cabeza(on),p.x+TL+8+z,p.y+16,p.y+12)})},
