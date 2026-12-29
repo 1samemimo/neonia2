@@ -37,12 +37,21 @@ BI.cual=function(e,t){var D=DAT[e.t],o=OF[e.t],z=e._bz,R=N.R,P=R&&R.P,q,k;if(!z|
  var dt=t-z.t;z.t=t;if(!(dt>0))dt=0;if(dt>.08)dt=.08;var dx=e.x-z.x,dy=e.y-z.y,d=Math.sqrt(dx*dx+dy*dy);z.x=e.x;z.y=e.y;if(d>14)d=0;
  if(!(e.stun>0))z.f+=D.cy?mx(d/D.cy,dt*.45):dt*(D.ti||1.6);
  var go=e.dash>0||e.roll>0||e.st==="go"||e.lpv&&e.lpv.st===2||e.jst===2,te=!go&&(e.st==="tele"||e.lpv&&e.lpv.st===1||e.snp&&e.snp.aim>0);
- if(te&&(o.tele||o.ata)){if(z.tl<0)z.tl=t;q=o.tele||o.ata;k=(t-z.tl)*q[2];if(o.tele)return q[0]+(k<q[1]?F(k):q[1]-2+F(k)%2);return q[0]+F(k)%2}z.tl=-1;
+ if(te&&(o.tele||o.ata)){if(z.tl<0)z.tl=t;q=o.tele||o.ata;k=(t-z.tl)*q[2];if(o.tele)return q[0]+(k<q[1]?F(k):q[1]-2+F(k)%2);return q[0]+F(k)%2}
+ /* tiradores, magos y curanderos: al acabar el aviso sueltan su golpe una sola vez */
+ if(z.tl>=0&&!go&&o.go&&o.tele)z.su=t;z.tl=-1;if(!go&&o.go&&z.su!=null){k=F((t-z.su)*o.go[2]);if(k<o.go[1])return o.go[0]+k;z.su=null}
+ /* curandero: cada que manda su cura */
+ if(o.go&&!o.tele&&e.tt!=null){if(z.tt!=null&&e.tt>z.tt+1)z.su=t;z.tt=e.tt}
+ /* los que giran en su lugar van con su propia vuelta */
+ if(D.gira&&!(e.fl>0)){q=o.run;k=(e.spin||e.sa||t*2)/6.2832;return q[0]+F((k-F(k))*q[1])%q[1]}
+
  if(go&&(o.go||o.ata)){if(z.go<0)z.go=t;q=o.go||o.ata;k=F((t-z.go)*q[2]);return q[0]+(o.go?k%q[1]:mn(q[1]-1,2+k%2))}z.go=-1;
  if(e.fl>0){if(!z.fl&&t-z.ht>.34)z.ht=t;z.fl=1}else z.fl=0;
  if(o.hit&&t-z.ht<.17)return o.hit[0]+(t-z.ht<.085?0:o.hit[1]-1);
  /* mordida: cuando ya te tiene a un paso */
  if(o.ata&&!o.tele){if(z.at>0){k=F((t-z.at)*o.ata[2]);if(k<o.ata[1])return o.ata[0]+k;z.at=-9;z.ac=t+.55+Math.random()*.5}else if(P&&!P.down&&t>z.ac&&e.dmg>0){dx=P.x-e.x;dy=(P.y-e.y)*1.3;k=(e.r||8)+17;if(dx*dx+dy*dy<k*k){z.at=t;return o.ata[0]}}}
+ /* el que se hace el muerto: quieto y parpadeando hasta que te acercas */
+ if(o.idle&&d<.06&&!(e.stun>0)){q=o.idle;return q[0]+F(t*q[2]+(z.ph||(z.ph=Math.random()*9)))%q[1]}
  q=o.run;return q[0]+F((z.f%1)*q[1])%q[1]};
 BI.vuela=function(id){return!!(DAT[id]&&(DAT[id].vu))};BI.OF=OF;BI.D=DAT;
 AE.hj=BI})(N);

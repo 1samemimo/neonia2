@@ -12,7 +12,7 @@ async def main():
     async with async_playwright() as pw:
         b,p=await tb.abre(pw,FS);todos=await p.evaluate("Object.keys(TALLER).filter(k=>TALLER[k]&&TALLER[k].fases)")
         for i in IDS or todos:
-            I=await p.evaluate("i=>{var q=TALLER[i].fases[0];return{w:q.w,h:q.h,ox:q.ox,oy:q.oy,nf:q.nf,cps:q.cps||{},cy:q.cy||0,ti:q.ti||0,fijo:q.fijo||0,vu:q.vuela||0,br:q.brinca||0}}",i);fr=[]
+            I=await p.evaluate("i=>{var q=TALLER[i].fases[0];return{w:q.w,h:q.h,ox:q.ox,oy:q.oy,nf:q.nf,cps:q.cps||{},cy:q.cy||0,ti:q.ti||0,fijo:q.fijo||0,vu:q.vuela||0,br:q.brinca||0,gira:q.gira||0}}",i);fr=[]
             for st,n in I['nf'].items():
                 for f in range(n):
                     u,an=await p.evaluate(JS,[i,st,f]);im=Image.open(io.BytesIO(base64.b64decode(u.split(',')[1]))).convert('RGBA');bb=im.getbbox() or (0,0,1,1);fr.append((st,im.crop(bb),bb,an))
@@ -26,7 +26,7 @@ async def main():
             ox,oy=I['ox'],I['oy'];W2=max(max(ox-bb[0],bb[2]-ox) for _,_,bb,_ in fr)+1;T=max(oy-bb[1] for _,_,bb,_ in fr)+1;B=max(1,max(bb[3]-oy for _,_,bb,_ in fr)+1)
             run=[bb for st,_,bb,_ in fr if st=='run'] or [bb for _,_,bb,_ in fr]
             D={'m':[W2,T,B],'bw':round(sum(q[2]-q[0] for q in run)/len(run)),'bh':round(max(oy-q[1] for q in run)),'e':{}}
-            for k in('cy','ti','fijo','vu','br'):
+            for k in('cy','ti','fijo','vu','br','gira'):
                 if I[k]:D[k]=I[k]
             k=0
             for st,n in I['nf'].items():
