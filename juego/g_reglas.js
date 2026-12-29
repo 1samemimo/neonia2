@@ -255,24 +255,25 @@ K.mariachi={n:"Súbete a la chalupa",d:"Cerca del mariachi atacas más rápido y
    if(P._ae>.28){P._ab=1;P._abt=0;P._de=0;P._ae=0;txt(R,P.x,P.y-50,"A BORDO!","#ffcf5a");snd("salto")}return}
   P._abt+=dt;if(!X.v||P.down||P._abt>1&&d>150){baja(R,P);return}
   if(P._abt>PAS){/* se acabó la tanda */txt(R,P.x,P.y-50,"FIN DE LA TANDA","#ffcf5a");baja(R,P,7);return}
-  P.x+=(X.x-(X.fl?-26:26)-P.x)*mn(1,dt*16);P.y+=(X.y+2-P.y)*mn(1,dt*16);P.pull=null;
+  P.x+=(X.x-(X.fl?-26:26)-P.x)*mn(1,dt*16);P.y+=(X.y-10-P.y)*mn(1,dt*16);P.pull=null;
   var on=P.moving&&mv>.2;if((P._st=(P._st||0)-dt)<=0){P._st=.1;accion(R,E,{k:"t",a:on?rd(P.mx*100)/100:0,b:on?rd(P.my*100)/100:0})}
   /* tierra enfrente: si insistes, saltas */var tx=0,ty=0,ok=0;if(on)for(var r=34;r<=78&&!ok;r+=11){tx=P.x+P.mx/mv*r;ty=P.y+P.my/mv*r;if(R.map.free(tx,ty)&&R.map.free(tx+P.mx/mv*8,ty+P.my/mv*8))ok=1}
-  P._de=ok?P._de+dt:0;if(P._de>.32){P._ab=0;P._abT=R.t+1.4;P.x=tx;P.y=ty;N.MAP.unstick(P);P.inv=mx(P.inv,.5);snd("salto",{pitch:1.2});N.G.burst(P.x,P.y,"#8ff0ff",10)}},
+  P._de=ok?P._de+dt:0;if(P._de>.32){P._ab=0;P._abT=R.t+1.4;P.x=tx;P.y=ty;N.MAP.unstick(P);P.inv=mx(P.inv,.5);snd("salto",{pitch:1.2});N.G.burst(P.x,P.y,"#8ff0ff",10)}
+  if(P._ab){/* va parado en la cubierta: no camina en su sitio */P.moving=false;if(/^(run|arr|fre|vue)$/.test(P.an)){P.an="idle";P.anT=0}}},
  mul:function(P,o){if(P._mu)o.cd*=.72},
  eco:function(E,dt){var X=E.x;X.x+=(X.vx||0)*dt;X.y+=(X.vy||0)*dt},
  fx:function(R,E,p,s){if(!p&&s===1)snd("fanfarria",{gap:2,vol:.6})},
  piso:function(g,E,t){var X=E.x;if(!X.v)return;for(var i=0;i<60;i++){var a=i/60*TAU+t*.25;if(i%5<3)R2(g,X.x+cs(a)*165,X.y+sn(a)*127,3,2,i%2?"#ffcf5a":"#ff8ac0")}if(hy(X.vx||0,X.vy||0)>10)for(i=0;i<8;i++){var k=(t*1.6+i/8)%1,q=X.fl?1:-1;g.globalAlpha=1-k;R2(g,X.x+q*(50+k*46),X.y+12+(i%2?1:-1)*(3+k*12),6,2,"#bff4ff")}g.globalAlpha=1},
- cosas:function(E,t,q){var X=E.x;if(!X.v)return;q(chalupa(F(t*2)%2,X.fl),X.x,X.y+18+rd(sn(t*2)*1.4),X.y-4)},
- arriba:function(g,E,t){var X=E.x,R=N.R,P=R.P;if(!X.v)return;var i;if(P._ab){var im=chalupa(0,X.fl);g.drawImage(im,0,50,124,36,rd(X.x)-62,rd(X.y+18+rd(sn(t*2)*1.4))-36,124,36)}for(i=0;i<6;i++){var k=(t*.5+i/6)%1,x=X.x-40+az(i,F(t*.5+i/6))*80+sn(t*3+i)*7;g.globalAlpha=(1-k)*.95;cen(g,A.nota(i),x,X.y-50-k*56)}g.globalAlpha=1;if(P._mu&&!P._ab)HI.aro(g,P.x,P.y+2,17,X.o/24,"#ffcf5a",t);if(P._ab)HI.aro(g,X.x,X.y+16,62,1-P._abt/PAS,P._abt>PAS-2.5?"#ff5a6a":"#8ff0ff",t);else if(P._ae>0)HI.aro(g,P.x,P.y+2,15,P._ae/.28,"#8ff0ff",t);R.E.forEach(function(e,j){if(e._ba>R.t&&j%3===0)cen(g,A.nota(j),e.x+sn(t*6+j)*4,e.y-(e.h||16)-12-(t*8+j)%6)})},
+ cosas:function(E,t,q){var X=E.x;if(!X.v)return;q(chalupa(F(t*2)%2,X.fl,X.ab),X.x,X.y+18+rd(sn(t*2)*1.4),X.y-4)},
+ arriba:function(g,E,t){var X=E.x,R=N.R,P=R.P;if(!X.v)return;var i;if(P._ab||pos(R).some(function(q){return ab(q[0]-X.x)<44&&ab(q[1]-X.y)<16&&R.map.cell(q[0],q[1])===2})){var im=chalupa(0,X.fl);g.drawImage(im,0,50,124,36,rd(X.x)-62,rd(X.y+18+rd(sn(t*2)*1.4))-36,124,36)}for(i=0;i<6;i++){var k=(t*.5+i/6)%1,x=X.x-40+az(i,F(t*.5+i/6))*80+sn(t*3+i)*7;g.globalAlpha=(1-k)*.95;cen(g,A.nota(i),x,X.y-50-k*56)}g.globalAlpha=1;if(P._mu&&!P._ab)HI.aro(g,P.x,P.y+2,17,X.o/24,"#ffcf5a",t);if(P._ab)HI.aro(g,X.x,X.y+16,62,1-P._abt/PAS,P._abt>PAS-2.5?"#ff5a6a":"#8ff0ff",t);else if(P._ae>0)HI.aro(g,P.x,P.y+2,15,P._ae/.28,"#8ff0ff",t);R.E.forEach(function(e,j){if(e._ba>R.t&&j%3===0)cen(g,A.nota(j),e.x+sn(t*6+j)*4,e.y-(e.h||16)-12-(t*8+j)%6)})},
  luz:function(E,Q){var X=E.x;if(X.v)Q.push([X.x,X.y-20,150,"#ffc86a",.34])},
  meta:function(E){var X=E.x;return X.v&&!N.R.P._ab?[{x:X.x,y:X.y,h:76}]:[]}};
 var PAS=9;
 function baja(R,P,esp){if(!P||!P._ab)return;P._ab=0;P._abT=R.t+(esp||1.5);N.MAP.unstick(P);P.inv=mx(P.inv,.6)}
-function chalupa(f,fl){var id="ch"+f+(fl?1:0);if(RG[id])return RG[id];var c=document.createElement("canvas");c.width=124;c.height=86;var g=c.getContext("2d");if(fl){g.translate(124,0);g.scale(-1,1)}
+function chalupa(f,fl,q){/* q: hay alguien a bordo, el primer músico le deja su lugar */var id="ch"+f+(fl?1:0)+(q?1:0);if(RG[id])return RG[id];var c=document.createElement("canvas");c.width=124;c.height=86;var g=c.getContext("2d");if(fl){g.translate(124,0);g.scale(-1,1)}
  var s=new PX.S(124,86,{m:"#c84a3a",b:"#ffcf5a",a:"#22b4a6",k:"#2a1a3a",r:"#ff4f8a",v:"#3dbb5a",w:"#fff4e0"});s.tx={m:"madera"};s.poly([4,54,120,54,106,74,18,74],"m",function(x,y){return y<58?3:x>92?1:2});s.poly([4,54,120,54,118,58,6,58],"b",function(x){return x<60?3.4:2});for(var i=0;i<7;i++)s.poly([16+i*14,60,22+i*14,66,16+i*14,71,10+i*14,66],i%2?"b":"a",i<4?3:2);
  s.cap(12,54,12,20,1.8,"b",3);s.cap(112,54,112,20,1.8,"b",1.6);s.cap(12,20,40,9,2.2,"v",3);s.cap(40,9,84,9,2.2,"v",2.4);s.cap(84,9,112,20,2.2,"v",1.6);for(i=0;i<13;i++){var u=i/12,x=12+u*100,y=20-sn(u*PI)*12.4;s.ell(x,y,4.2,4,["r","b","w"][i%3],PX.sph(x-1.4,y-1.6,5,5,.2));s.ell(x,y,1.3,1.3,"b",3)}var im=s.render({});
- for(i=0;i<3;i++)g.drawImage(A.musico(i,(f+i)%2),18+i*29,17);g.drawImage(im,0,0);return RG[id]=c}
+ for(i=q?1:0;i<3;i++)g.drawImage(A.musico(i,(f+i)%2),18+i*29,17);g.drawImage(im,0,0);return RG[id]=c}
 
 /* ================= 11 · ESTADIO: EL BALONAZO ================= */
 K.balon={n:"El balonazo",d:"Pégale corriendo: aplasta bugs. Si lo metes, la porra ayuda",
