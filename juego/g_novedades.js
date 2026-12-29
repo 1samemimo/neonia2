@@ -1,8 +1,8 @@
 /* NEONIA · Novedades: la primera vez que abres una versión nueva, una tarjeta te cuenta qué cambió (para los cuates que regresan). */
 (function(N){"use strict";
-var VER="29 dic 2026, 5 pm",U=N.UI,h=U.h,btn=U.btn;N.NOV=VER;
+var VER="29 dic 2026, 5:15 pm",U=N.UI,h=U.h,btn=U.btn;N.NOV=VER;
 var LIST=[
-["🚪","La puerta de entrada, arreglada","A quien entraba por primera vez no le respondían «Ya tengo perfil» ni «Ver el menú». Ya funcionan, la portada se acomoda bien con el teléfono acostado y la guía para aprender jugando también sale si llegas por el menú."],
+["🚪","La puerta de entrada, arreglada","A quien entraba por primera vez no le respondían «Ya tengo perfil» ni «Ver el menú». Ya funcionan, al terminar la película sale el botón JUGAR, la portada se acomoda bien con el teléfono acostado y la guía para aprender jugando también sale si llegas por el menú."],
 ["⚖️","Parche 1.6: la Pirámide pega, pero avisa","La Pirámide estaba demasiado dura: llegabas flaco con la Serpiente. Ahora salen más bugs pero más frágiles, juntas más experiencia y la Serpiente tiene menos vida. Calaverita, Jaguarcito y Pulpo Wifi pegan menos, y los dardos de las cabezas de piedra duelen menos."],
 ["★","Tu especial se lee mejor","Mientras se recarga ves solo los segundos que faltan. La estrella regresa cuando ya puedes usarlo."],
 ["🌽","La Tortilladora 3000, al rojo vivo","Turno de la mañana con delantal de cuadros; luego se abre en capas y se te viene encima sobre orugas con cuatro prensas; al final revienta la carcasa y queda el comal ardiendo con un cuerpo de masa que escurre. Todo con modales: ¡calientitas, llévelas!"],

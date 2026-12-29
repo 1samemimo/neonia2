@@ -33,7 +33,7 @@ function camino(){/* hacia el lado con más calle libre */var R=G.R,P=R.P,m=R.ma
 function bugs(n,d,abre){var R=G.R,P=R.P,L=[],t=R.S.base[0];for(var i=0;i<n;i++){var a=abre?i/n*Math.PI*2+.2:G.a+(i-(n-1)/2)*.38,e=N.G.spawn(t,P.x+Math.cos(a)*d,P.y+Math.sin(a)*d*(abre?.9:1),{force:1});if(e){e.spd*=abre?.8:.6;e.mod=null;e.ver=1;e.dmg=Math.min(e.dmg,4);L.push(e)}}return L}
 function vivos(L){return L.filter(function(e){return!e.dead}).length}
 function paso(n){G.p=n;G.t=0}
-function guia(dt){var R=G.R,P=R.P;if(N.R!==R||R.over){G=null;calla();return}G.t+=dt;
+function guia(dt){var R=G.R,P=R.P;if(N.R!==R||R.over){G=null;calla();return}G.t+=dt;/* la regla de la zona espera a que acabe la guía */if(G.p<5||box)R._rgT=Math.max(R._rgT||26,R.t+3);
  switch(G.p){
  case 0:camino();di(TOCA()?"Arrastra el dedo y sigue las gemas":"Muévete y sigue las gemas","mueve");paso(1);break;
  case 1:var mov=Math.hypot(P.x-G.x0,P.y-G.y0),q=G.gm.filter(function(g){return R.G.indexOf(g)>=0}).length;if(q<=2||mov>120||G.t>26){di("Tu arma dispara sola. Tú esquiva.");G.a=Math.atan2(P.my||0,P.mx||P.face||1);G.L=bugs(3,105);paso(2)}break;
