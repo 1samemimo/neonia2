@@ -522,39 +522,44 @@
  },
  "notas": [
   [
-   "nuevo",
-   "28 armas propias",
-   "Cada héroe estrena dos armas que solo él puede usar, cada una con su evolución. La primera ya la traes; la segunda se abre al ganar una zona con ese héroe."
+   "ajuste",
+   "Armas de la casa",
+   "Medimos las 28 una por una, contra la horda y contra un jefe. Ya ninguna se queda corta ni se pasa de lista."
   ],
   [
-   "nuevo",
-   "De la casa",
-   "Las armas de un mismo héroe se marcan entre ellas: lo que toca una, la otra lo remata más fuerte."
+   "sube",
+   "Cortafuegos",
+   "Pega más fuerte desde nivel 4 y ya vale la pena evolucionarla."
   ],
   [
-   "nuevo",
-   "Échale crema",
-   "Cuando ya llevas todo al máximo siguen saliendo mejoras. Ya no hay niveles que no sirvan."
+   "sube",
+   "Bola de estambre",
+   "Enreda igual, pero cada pasada duele más."
   ],
   [
-   "nuevo",
-   "Compañeros",
-   "Los 15 se volvieron a dibujar de cero, en grande para tu vitrina y en chico para la partida. Hacen lo mismo que antes, pero ahora se nota qué son."
+   "sube",
+   "Vitrina",
+   "Mejora en niveles altos."
+  ],
+  [
+   "sube",
+   "Ida y vuelta",
+   "Más daño a partir de nivel 8."
+  ],
+  [
+   "baja",
+   "El perro azul",
+   "Hacía el doble que cualquier otra. Sigue siendo buena, ya no juega sola."
+  ],
+  [
+   "baja",
+   "Tragamonedas",
+   "Los premios se emparejaron con el resto."
   ],
   [
    "ajuste",
-   "Vida de los jefes",
-   "Ahora toma en cuenta las armas propias, para que la pelea dure lo que debe con cualquier combinación."
-  ],
-  [
-   "sube",
-   "Celulares",
-   "Se corrigió algo que hacía trabajar de más al teléfono en las hordas. Más cuadros por segundo con la misma calidad."
-  ],
-  [
-   "sube",
-   "Cámara",
-   "Ya no se acerca cuando baja la calidad: siempre ves la misma calle."
+   "Estela nitro",
+   "Quema mejor a la horda. A los jefes ya no se les encima toda la lumbre al mismo tiempo."
   ]
  ]
 }
