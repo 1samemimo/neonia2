@@ -350,6 +350,8 @@ function pieces(id,big){var k=id+(big?"L":""),q=PC[k];if(q)return q;var b=base(i
  ["torso"].concat(Object.keys(C.cut)).forEach(function(n){var c=mk(W,W),g=c.getContext("2d"),im=g.createImageData(W,W);for(var i=0;i<W*W;i++)if(own[i]===n){for(var z=0;z<3;z++)im.data[i*4+z]=d[i*4+z];im.data[i*4+3]=255}if(C.fix)C.fix(n,im.data,W,s);g.putImageData(im,0,0);out[n]=c});
  /* trajes: lo que se pinta encima (o debajo, con "<") de cada pieza queda horneado en la pieza y se mueve con ella */
  if(C.pinta)for(n in C.pinta){var z0=sheet(big);C.pinta[n](z0);var zi=z0.render({ol:"#08060e"}),nb=n.replace("<",""),ot=mk(W,W),og=ot.getContext("2d");if(n!==nb){og.drawImage(zi,0,0);if(out[nb])og.drawImage(out[nb],0,0)}else{if(out[nb])og.drawImage(out[nb],0,0);og.drawImage(zi,0,0)}out[nb]=ot}
+ /* costura del cuello: dónde se tocan cabeza y pecho, y de qué color sigue el pecho. Al respirar el pecho baja antes que la cabeza y ahí se veía un renglón vacío */
+ var tq=out.torso.getContext("2d").getImageData(0,0,W,W).data,jn=[];for(Y=0;Y<W-1;Y++)for(X=0;X<W;X++){i=Y*W+X;if(own[i]==="head"&&(own[i+W]==="torso"||own[i+W]==="af")){var z1=(i+W)*4,q1=tq[z1+3]>40?tq:d;jn.push([X,Y,"rgb("+q1[z1]+","+q1[z1+1]+","+q1[z1+2]+")"])}}out.jn=jn;
  return PC[k]=out}
 /* pega una pieza con corrimientos enteros por renglón (inclinación) y por columna (vuelo de tela) */
 function paste(g,c,dx,dy,sh,wave){var W=c.width,i;if(wave){var t=mk(W,W),q=t.getContext("2d");for(i=0;i<W;i++){var w=wave(i);q.drawImage(c,i,0,1,W,i,Math.round(w),1,W)}c=t}
@@ -383,8 +385,9 @@ function headOf(c,C){var p=c.p;if(!C.eye||!(p.ey==="b"||p.ey==="x"||C.eye.scan&&
   if(C.eye.scan){if(gg>r+30&&gg>90){var q=Math.abs(u-(b[0]+(p.i-3)*2.2+(v-b[1])*.5));if(p.i>2&&q<.9){d[i]=236;d[i+1]=255;d[i+2]=214}}}
   else if(bl>r+30||(!C.eye.cy&&Math.min(r,gg,bl)>205)){d[i]=C.eye.lid[0];d[i+1]=C.eye.lid[1];d[i+2]=C.eye.lid[2]}}
  g.putImageData(im,0,0);return c.pc[key]=o}
+function cose(c,bo,ho){var a=Math.round((bo||0)*c.k),b=Math.round((ho||0)*c.k);if(a>b&&c.pc.jn)c.pc.jn.forEach(function(q){c.g.fillStyle=q[2];c.g.fillRect(q[0],q[1]+1+b,1,a-b)})}
 function compS(C){return function(c){var p=c.p,J=c.J,hd=p.hd||[0,0];
- if(p.k==="idle"){(C.bk||[]).forEach(function(n){c.pas(n,0,p.ao,C.wv&&C.wv(c,n))});c.g.drawImage(c.pc.legs,0,0);if(c.pc.af)c.pas("af",0,p.bo);c.pas("torso",0,p.bo,C.wv&&C.wv(c,"torso"));if(c.pc.an)c.pas("an",0,p.ao);c.pas("head",0,p.ho,null,headOf(c,C));if(c.pc.staff)c.pas("staff",0,p.ao);if(C.sobre)c.lay(function(s){C.sobre(s,c,J.ns[0],J.ns[1]+(p.ao||0),1)});return}
+ if(p.k==="idle"){(C.bk||[]).forEach(function(n){c.pas(n,0,p.ao,C.wv&&C.wv(c,n))});c.g.drawImage(c.pc.legs,0,0);if(c.pc.af)c.pas("af",0,p.bo);c.pas("torso",0,p.bo,C.wv&&C.wv(c,"torso"));if(c.pc.an)c.pas("an",0,p.ao);cose(c,p.bo,p.ho);c.pas("head",0,p.ho,null,headOf(c,C));if(c.pc.staff)c.pas("staff",0,p.ao);if(C.sobre)c.lay(function(s){C.sobre(s,c,J.ns[0],J.ns[1]+(p.ao||0),1)});return}
  if(C.bk&&!p.tool)C.bk.forEach(function(n){c.pas(n,(p.lag||[0,0])[0],(p.lag||[0,0])[1],C.wv&&C.wv(c,n))});
  c.lay(function(s){if(C.under)C.under(s,c);if(p.af&&C.arm)arm2(s,J.fs,J.fa,C,-.36,"af");leg(s,J.fh,J.fl,p.f,C,-.42,"lf");leg(s,J.nh,J.nl,p.n,C,-.1,"ln");if(C.mid)C.mid(s,c)});
  c.pas("torso",0,0,C.wv&&C.wv(c,"torso"));c.pas("head",hd[0],Math.max(0,hd[1]+(p.ho||0)),null,headOf(c,C));if(c.pc.staff)c.pas("staff",(p.st||[0,0])[0],(p.st||[0,0])[1]);
