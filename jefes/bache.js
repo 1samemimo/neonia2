@@ -770,5 +770,5 @@ D3.ko=function(f,n,E,w){if(f<2){E=D3.hit(f,4,E);E.fr=f*.12;return E}if(f<7){var 
 function fin(L){return L.junta([OJO,OJ2,OJ3,BOC,LUZ,AGU,NEO],2).sal()}
 var CPS={idle:9,run:13,tele:14,ata:14,atb:14,esp:12,tired:7,hit:12,burla:10,entra:11,ko:7,hunde:14,sale:14},VUE={tele:[.5,1],esp:[.334,.75]};
 var NF={idle:12,run:12,tele:8,ata:12,atb:12,esp:12,tired:10,hit:4,burla:12,entra:14,ko:12,hunde:8,sale:10};
-TALLER.bache={fases:[{w:264,h:232,ox:132,oy:224,cara:[165,95],nf:NF,cps:CPS,vuelta:VUE,u:20,dibuja:function(st,f,n){return fin(fase1(st,f,n))}},{w:264,h:232,ox:132,oy:224,cara:[186,100],nf:NF,cps:CPS,vuelta:VUE,u:20,dibuja:function(st,f,n){return fin(fase2(st,f,n))}},{w:264,h:232,ox:132,oy:224,cara:[152,66],nf:NF,cps:CPS,vuelta:VUE,u:20,dibuja:function(st,f,n){return fin(fase3(st,f,n))}}]};
+TALLER.bache={fases:[{w:264,h:232,ox:132,oy:224,cara:[172,115],nf:NF,cps:CPS,vuelta:VUE,u:20,dibuja:function(st,f,n){return fin(fase1(st,f,n))}},{w:264,h:232,ox:132,oy:224,cara:[187,128],nf:NF,cps:CPS,vuelta:VUE,u:20,dibuja:function(st,f,n){return fin(fase2(st,f,n))}},{w:264,h:232,ox:132,oy:224,cara:[153,77],nf:NF,cps:CPS,vuelta:VUE,u:20,dibuja:function(st,f,n){return fin(fase3(st,f,n))}}]};
 })();

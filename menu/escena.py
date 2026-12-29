@@ -19,7 +19,7 @@ async def main():
     await pg.evaluate("()=>{window.__CINEJ=1;N.S.seen.tut=1;if(N.NEWS)N.S.newsSeen=N.NEWS.ver;N.S.st.runs=14;document.querySelectorAll('.newsov').forEach(e=>e.remove())}")
     F=[]
     for no in NO.split(','):
-        await pg.evaluate("(n)=>{window.__fin=0;N.CINEJ.abre(n,function(){window.__fin=1})}",no)
+        await pg.evaluate("(n)=>{var i=n.replace(\"jefe_\",\"\");if(N.HOJAS&&N.HOJAS.D(i,1))N.HOJAS.fase(i,1)}",no);await pg.wait_for_timeout(2500);await pg.evaluate("(n)=>{window.__fin=0;N.CINEJ.abre(n,function(){window.__fin=1})}",no)
         for i in range(120):
             await pg.wait_for_timeout(100)
             if await pg.evaluate("()=>N.CINE.activa&&N.CINE.activa()"):break

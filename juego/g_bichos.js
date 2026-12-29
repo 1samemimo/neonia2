@@ -7,7 +7,7 @@ var DAT=N.BICHO,AE=N.AE;if(!DAT||!AE)return;
 var BI=N.BICHOS={on:1,err:null,ok:0,n:0},IM=null,F=Math.floor,rd=Math.round,mn=Math.min,mx=Math.max,OF={};
 function warn(x){if(!BI.err){BI.err=String(x&&x.stack||x);console.warn("bichos",x)}}
 /* numeración corrida de cuadros: run 0.., ata.., tele.., go.., hit.. */
-Object.keys(DAT).forEach(function(id){var D=DAT[id],o={},k=0;D.L=[];for(var st in D.e){o[st]=[k,D.e[st][1].length,D.e[st][0]];D.e[st][1].forEach(function(q){D.L.push(q)});k+=D.e[st][1].length}OF[id]=o});
+Object.keys(DAT).forEach(function(id){var D=DAT[id],o={},k=0;D.L=[];for(var st in D.e){o[st]=[k,D.e[st][1].length,D.e[st][0]];D.e[st][1].forEach(function(q){D.L.push(q)});k+=D.e[st][1].length}/* quien no corre (nidos, tinacos) usa su reposo como carrera */if(!o.run)o.run=o.idle||o[Object.keys(o)[0]];OF[id]=o});
 function carga(i){var im=new Image();im.decoding="async";im.onload=function(){var f=function(){IM=im;BI.ok=1};if(im.decode)im.decode().then(f,f);else f()};im.onerror=function(){if(i<3)setTimeout(function(){carga(i+1)},2500*(i+1))};im.src=(N.HOJA_BASE||"arte/")+"bichos.webp?"+(N.BICHO_V||"")}
 carga(0);
 BI.tiene=function(id){return BI.on&&BI.ok&&!!DAT[id]};

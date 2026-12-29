@@ -18,7 +18,7 @@ function pz(k,w,h,pal,tx,fn,op){return guarda("p:"+k,w,h,function(g){var s=new P
 /* cuadro nativo del jefe */
 var NFR={idle:8,run:6,tele:4,hit:3,tired:4,trans:4},NFA={idle:8,mira:8,run:8,tele:4,ata:4,atb:4,esp:4,dib:8,can:4,sar:4,tired:4,ko:4,roca:4,car:6,nop:4,nap:6},AM={badbuncio:1,mia:1,saul:1};
 function nf(id,st){return id==="saul"&&st==="esp"?8:(AM[id]?NFA:NFR)[st]||1}
-function jc(id,st,f,ph){var k="j:"+id+st+f+"/"+(ph||1),c=KJ[k];if(c)return c;cobra();var t0=CJ.log?CR.now():0;c=N._mk(id,st,f,ph||1);paga(k,t0);return KJ[k]=c}
+var MU=null,VA=null;function jc(id,st,f,ph){if(MU===id)return VA||(VA=L.cv(96,96));var k="j:"+id+st+f+"/"+(ph||1),c=KJ[k];if(c)return c;cobra();var t0=CJ.log?CR.now():0;c=N._mk(id,st,f,ph||1);paga(k,t0);return KJ[k]=c}
 function jt(id,st,t,cps,ph){var n=nf(id,st);return jc(id,st,((F(t*(cps||7))%n)+n)%n,ph)}
 /* una sola vez (no da vueltas) */
 function j1(id,st,t,cps,ph){return jc(id,st,mn(nf(id,st)-1,mx(0,F(t*(cps||9)))),ph)}
@@ -73,8 +73,21 @@ function tono(k,src,col){return cp("to:"+k+col,src.width,src.height,function(g){
 var AEX={},DEF={};
 /* esc(nombre, {id, n: letrero, sub, c}, [ {d:dibujo, s:segundos, c:[camas], t:[[seg, sonido, vol, lado, tono]], fx:[[seg, efecto, tono]], v: frase grabada, tx: texto sin voz, r: cuándo habla, n: cuándo sale el nombre, m: música} ]) */
 function esc(nom,o,P){DEF[nom]=o;var q=[o.q||o.n,o.c];G[nom]=P.map(function(p,i){var k="jc_"+nom+i,ult=-1,ya=0;AEX[k]={c:p.c||[],t:p.t||[],m:p.m||"apagon"};
-  function d(g,t,vz){var T=L.tam();W=T[0];HH=T[1];GY=T[2];ancho=W>HH;cx=F(W/2);if(vz){if(t<ult){ult=-1;ya=0}(p.fx||[]).forEach(function(f){if(f[0]>ult&&f[0]<=t)try{SFX.play(f[1],{pitch:f[2]||1,gap:0})}catch(e){}});ult=t;if(p.n!=null&&!ya&&t>=p.n){ya=1;letrero(o)}}g.imageSmoothingEnabled=false;foK=0;return p.d(g,t,vz)||[]}
-  var v=p.v?N.VOZ&&N.VOZ.id&&N.VOZ.id(o.id,p.v):null,x={r:p.r==null?.5:p.r,quien:p.q||q};if(v)x.v=v;return[d,p.s,null,o.id,p.v||p.tx||"",k,x]})}
+  function d(g,t,vz){var T=L.tam();W=T[0];HH=T[1];GY=T[2];ancho=W>HH;cx=F(W/2);if(vz){if(t<ult){ult=-1;ya=0}(p.fx||[]).forEach(function(f){if(f[0]>ult&&f[0]<=t)try{SFX.play(f[1],{pitch:f[2]||1,gap:0})}catch(e){}});ult=t;if(p.n!=null&&!ya&&t>=p.n){ya=1;letrero(o)}}g.imageSmoothingEnabled=false;foK=0;if(i===P.length-1&&CH2.va===o.id){var A2;MU=o.id;try{A2=p.d(g,t,vz)}finally{MU=null}CH2.pinta(g,t,o,p);return A2||[]}return p.d(g,t,vz)||[]}
+  var v=p.v?N.VOZ&&N.VOZ.id&&N.VOZ.id(o.id,p.v):null,x={r:p.r==null?.5:p.r,quien:p.q||q};if(v)x.v=v;if(i===P.length-1&&!AM[o.id])x.fino=function(){var y=CH2.lista(o.id);CH2.va=y?o.id:null;return y?1.62:0};return[d,p.s,null,o.id,p.v||p.tx||"",k,x]})}
+/* ---------- remate con el modelo nuevo: el fondo es el de la escena; el jefe entra primero en silueta con filo de su color y, con el golpe, prende completo ---------- */
+var CH2=CJ.H={va:null,lista:function(id){var h=N.HOJAS;return!!(h&&h.D&&h.D(id,1)&&h.tiene&&h.tiene(id,1,["idle","entra","burla"]))}};
+function lz2(id,st,f){var h=N.HOJAS,D=h.D(id,1),E=D.e[st];f=mn(E.n-1,mx(0,f));var k="hz:"+id+st+f,c=KJ[k];if(c)return c;c=h.exacto(id,1,st,f);return c?KJ[k]=c:null}
+/* primer cuadro de la entrada que cabe entero: si viene cayendo de arriba, la silueta saldría cortada */
+var DD={};function desde(id,n){if(DD[id]!=null)return DD[id];var f=0,c,q,i,ok;for(;f<n-1;f++){c=lz2(id,"entra",f);if(!c)return 0;ok=1;try{q=c.getContext("2d").getImageData(0,0,c.width,1).data;for(i=3;i<q.length;i+=4)if(q[i]>8){ok=0;break}}catch(z){}if(ok)break}return DD[id]=f}
+CH2.pinta=function(g,t,o,p){var h=N.HOJAS,D=h.D(o.id,1),n=p.n==null?1.8:p.n,e=D.e,en=e.entra,bu=e.burla,id2=e.idle,x=rd(W/2),y=GY+rd(HH*.035),c,u=t-n,i,te=en.n/en.c;
+ /* piso: sombra larga y luz del jefe */var al=cl((t-(n-1.1))/.5,0,1);if(al<=0)return;g.globalAlpha=.5*al;disco(g,x,y+1,rd(mn(W*.42,118)),"#05020e",7);g.globalAlpha=1;
+ if(u<0){/* silueta que se acomoda: últimos cuadros de su entrada */var d0=desde(o.id,en.n);c=lz2(o.id,"entra",F(mz(d0,mx(d0+1,en.n*.62),cl((t-(n-1.1))/1.1,0,1))));if(!c)return;var a=tin(c,"hs"+o.id+c._ak,"#0d0720"),b=tin(c,"hf"+o.id+c._ak,o.c);g.globalAlpha=al;planta(g,b,x-2,y-1);planta(g,b,x+1,y-1);planta(g,a,x,y);g.globalAlpha=1;return}
+ var q=u<te*.38?["entra",F(en.n*.62+u*en.c)]:u<te*.38+bu.n/bu.c?["burla",F((u-te*.38)*bu.c)]:["idle",F((u-te*.38)*id2.c)%id2.n];c=lz2(o.id,q[0],q[1]);if(!c)return;
+ /* rayos detrás al prender */if(u<.5){var r=cl(u/.5,0,1);g.globalAlpha=(1-r)*.75;g.fillStyle=o.c;for(i=0;i<18;i++){var an=i/18*TAU+.09,r0=70+r*90,r1=r0+mx(W,HH);g.beginPath();g.moveTo(x+C1(an)*r0,y-100+S1(an)*r0*.8);g.lineTo(x+C1(an-.03)*r1,y-100+S1(an-.03)*r1);g.lineTo(x+C1(an+.03)*r1,y-100+S1(an+.03)*r1);g.closePath();g.fill()}g.globalAlpha=1}
+ var gp=u<.09?-3:u<.16?2:0;planta(g,u<.05?tin(c,"hb"+o.id+c._ak,"#fff6e8"):c,x,y+gp);
+ /* polvo del golpe */if(u<.7)for(i=0;i<16;i++){var d=i%2?1:-1,z=u/.7,px=x+d*(40+z*(50+H(i,3)*60)),py=y-2-H(i,5)*18*z+z*z*10,s2=mx(1,rd((1-z)*4));R(g,px,py,s2,s2,i%3?"#b9a8d8":"#e8dcf8")}};
+function planta(g,c,x,y){/* los pies de la hoja van en su renglón, no en la orilla del lienzo */g.drawImage(c,rd(x-c.width/2),rd(y-c.height-(c._dy||0)+(c._dy?0:0)+(c.height-(CH2.pi||224))))}
 function letrero(o){var c=document.querySelector(".cine .cn");if(!c)return;c.querySelector("b").textContent=o.n;c.querySelector("small").textContent=o.sub||"";c.style.setProperty("--c",o.c);c.hidden=false;c.className="cn cineJn";void c.offsetWidth;c.className="cn cineJn go"}
 /* ======================= EL REY BACHE · Barrio ======================= */
 function sema(){return guarda("sema",70,196,function(g){g.drawImage(L.semaforo(),0,0)})}
@@ -302,7 +315,7 @@ function tr3(g,t){/* frena con las uñas y te mira */
  if(t<fr+.12)for(i=0;i<4;i++){var q=H(F(t*30),i);chis(g,(t*2.2+q*.2)%.5,X+20+i*18,by-3,9,150,i%2?"#ffd23c":"#ff8a1f",F(t*30)+i,.5)}
  polvo(g,t-fr*.8,X+40,by,9,90,"#8a86a8",7);golpe(g,X+20,by-70,t-fr,"#ffe8a0",16);
  for(i=0;i<9;i++){q=pul(t*1.1+H(i,12),1);if(t<2)g.drawImage(boleto(F(t*10+i)%4),rd(q*(W+60)-30),rd(by-90+H(i,13)*80-24*S1(q*PI)))}
- g.restore();/* tablero colgado del techo */var tw=ancho?128:150,tx=ancho?W-tw-10:rd(cx-tw/2),ty=ancho?24:46;R(g,tx+16,0,1,ty,"#1a1434");R(g,tx+tw-17,0,1,ty,"#1a1434");R(g,tx,ty,tw,20,K);R(g,tx+1,ty+1,tw-2,18,"#1d1a3e");g.save();g.beginPath();g.rect(tx+3,ty,tw-6,20);g.clip();var tl=letra("NO SE DETIENE  ",t>fr?"#ff5a3d":"#ffb84a");for(i=0;i<3;i++)g.drawImage(tl,rd(tx+tw-F(t*62)%tl.width-tl.width+i*tl.width),ty+5);g.restore();hal(g,tx+tw/2,ty+10,44,"#ff8a3d",.22);
+ g.restore();/* tablero colgado del techo */var tw=ancho?128:150,tx=ancho?W-tw-10:rd(cx-tw/2),ty=CH2.va==="tren"?rd(HH*.185):ancho?24:46;R(g,tx+16,0,1,ty,"#1a1434");R(g,tx+tw-17,0,1,ty,"#1a1434");R(g,tx,ty,tw,20,K);R(g,tx+1,ty+1,tw-2,18,"#1d1a3e");g.save();g.beginPath();g.rect(tx+3,ty,tw-6,20);g.clip();var tl=letra("NO SE DETIENE  ",t>fr?"#ff5a3d":"#ffb84a");for(i=0;i<3;i++)g.drawImage(tl,rd(tx+tw-F(t*62)%tl.width-tl.width+i*tl.width),ty+5);g.restore();hal(g,tx+tw/2,ty+10,44,"#ff8a3d",.22);
  return[[X+18,by-78,110,"#ffe0a0",1.05],[X-50,by-40,70,"#2cf0d0",.55],[W*.85,by-100,80,"#ff7a5a",.55],[tx+tw/2,ty+10,70,"#ff8a3d",.6]]}
 esc("jefe_tren",{id:"tren",n:"EL GUSANO TREN",sub:"El último de la línea",c:"#ff8a1f"},[
  {d:tr1,s:3.1,m:"apagon",c:[["tunel",.9],["viento",.7]],t:[[.1,"gota",.5,.4],[.9,"relevo",.6,-.3],[1.3,"rechina",.3,-.4],[1.6,"tren",.4,-.4],[2.05,"dingdong",.5,.2]]},
@@ -884,7 +897,7 @@ function sonidos(nom){try{var A=SFX._amb&&SFX._amb.AE;if(!A)return;var L2=[];for
 try{["_escMus","_escPre"].forEach(function(f){var o=SFX[f];if(o)SFX[f]=function(n){return o.call(this,AEX[n]?AEX[n].m:n)}})}catch(e){}
 /* ======================= ABRIR ======================= */
 CJ.on=0;
-CJ.abre=function(nom,fin){if(!G[nom]||C.activa()){fin&&fin();return}sonidos(nom);try{/* las hojas de los amigos en grande, por si se repite desde el Códice */var am=/^(jefe|adios)_(badbuncio|mia|saul)$/.exec(nom),hj=N.HOJAS;if(am&&hj&&hj.fase){hj.fase(am[2],am[1]==="jefe"?1:(N.R&&N.amigoFase&&N.amigoFase(am[2]))||3);var f0=fin;fin=function(){if(!N.R&&hj.limpia)hj.limpia();f0&&f0()}}}catch(x){}CJ.on=1;if(PP)PP.fin=1;C.abre(nom,function(){CJ.on=0;KJ={};fin&&fin()})};
+CJ.abre=function(nom,fin){if(!G[nom]||C.activa()){fin&&fin();return}sonidos(nom);try{/* las hojas de los amigos en grande, por si se repite desde el Códice */var am=/^(jefe|adios)_(badbuncio|mia|saul)$/.exec(nom),hj=N.HOJAS;var az=/^jefe_(\w+)$/.exec(nom);if(!am&&az&&hj&&hj.D&&hj.D(az[1],1)&&hj.fase)hj.fase(az[1],1);if(am&&hj&&hj.fase){hj.fase(am[2],am[1]==="jefe"?1:(N.R&&N.amigoFase&&N.amigoFase(am[2]))||3);var f0=fin;fin=function(){if(!N.R&&hj.limpia)hj.limpia();f0&&f0()}}}catch(x){}CJ.on=1;if(PP)PP.fin=1;C.abre(nom,function(){CJ.on=0;KJ={};fin&&fin()})};
 /* mientras se ve la escena no hace falta pintar la partida que está detrás */
 var oRe=N.render;if(oRe)N.render=function(){if(CJ.on)return;return oRe.apply(this,arguments)};
 /* ======================= CUÁNDO SALEN ======================= */
@@ -893,7 +906,7 @@ function sirve(){return!navigator.webdriver||!!window.__CINEJ}
 function sola(R){return!!R&&!R.coop&&!R.shared&&!R.mirror&&!(R.pl>1)}
 function toca(R,id){return sirve()&&sola(R)&&N.scr==="game"&&!!G["jefe_"+id]&&!vistos()[id]&&!C.activa()&&!R.over&&!R.won}
 /* se prepara desde que faltan 150 segundos, pero solo mientras eliges carta o está en pausa; si no alcanzó, termina en los últimos 25 */
-var oU=N.update;N.update=function(){var r=oU.apply(this,arguments);try{var R=N.R;if(R&&R.S&&!R._cj&&!R.bossCalled&&R.t>=(R.S.bossAt||600)-150){R._cj=1;if(toca(R,R.S.boss))CJ.prepara("jefe_"+R.S.boss,(R.S.bossAt||600)-R.t<18?60:200,null,function(){if(N.R!==R||R.over){PP.fin=1;return 9}return R.choosing||R.paused||R.lleg||(R.S.bossAt||600)-R.t<25?0:350})}/* la despedida del amigo se prepara cuando ya le queda poca vida */if(R&&!R._ca&&R.boss&&R.boss.hp<R.boss.max*.35&&G["adios_"+R.boss.bid]){R._ca=1;if(sirve()&&sola(R)&&!vistos()["a_"+R.boss.bid])CJ.prepara("adios_"+R.boss.bid,520)}}catch(e){if(!CJ.err)CJ.err=String(e)}return r};
+var oU=N.update;N.update=function(){var r=oU.apply(this,arguments);try{var R=N.R;if(R&&R.S&&!R._cj&&!R.bossCalled&&R.t>=(R.S.bossAt||600)-150){R._cj=1;if(toca(R,R.S.boss)){var hz=N.HOJAS;if(hz&&hz.D&&hz.D(R.S.boss,1)&&hz.fase)hz.fase(R.S.boss,1)}if(toca(R,R.S.boss))CJ.prepara("jefe_"+R.S.boss,(R.S.bossAt||600)-R.t<18?60:200,null,function(){if(N.R!==R||R.over){PP.fin=1;return 9}return R.choosing||R.paused||R.lleg||(R.S.bossAt||600)-R.t<25?0:350})}/* la despedida del amigo se prepara cuando ya le queda poca vida */if(R&&!R._ca&&R.boss&&R.boss.hp<R.boss.max*.35&&G["adios_"+R.boss.bid]){R._ca=1;if(sirve()&&sola(R)&&!vistos()["a_"+R.boss.bid])CJ.prepara("adios_"+R.boss.bid,520)}}catch(e){if(!CJ.err)CJ.err=String(e)}return r};
 var BO=N.BOSS,pend=null;
 /* el golpe de sonido del jefe se guarda para cuando termine su escena */
 if(BO&&BO.spawn){var oSp=BO.spawn;BO.spawn=function(id,mini){if(mini||!toca(N.R,id))return oSp.apply(this,arguments);var sp=SFX.play;pend=id;SFX.play=function(n){if(n==="jefe")return;return sp.apply(this,arguments)};try{return oSp.apply(this,arguments)}finally{SFX.play=sp;pend=null}}}
