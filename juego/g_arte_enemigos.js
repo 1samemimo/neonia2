@@ -635,7 +635,7 @@ var oEF=N.enF,FR={},NF=0,ST6=["","","","","",""];
 var ESPJ={letrero:1},GK=2.5;
 /* gigante: se dibuja nativo a su tamaño final (antes se estiraba dos veces y salían píxeles gordos) */
 function gigante(id,f,st){var D=E[id],s=new PX.S(Math.ceil(D.w*GK)+2,Math.ceil(D.h*GK)+2,D.pal);s.sc=GK;if(EN.txDe)s.tx=EN.txDe(id,D);s.gk="g"+id;D.draw(s,f,st);var c=s.render({rim:"#ff6fb0"}),o=document.createElement("canvas");o.width=c.width+4;o.height=c.height+2;var g=o.getContext("2d"),b=PX.flash(c,"#ff9a4d");[[1,1],[3,1],[2,0],[2,2],[1,2],[3,2],[1,0],[3,0]].forEach(function(q){g.drawImage(b,q[0],q[1])});g.drawImage(c,2,1);return o}
-function crea(id,ix,mod,ver){var HA=ix>=100;if(HA)ix-=100;var st=(ESP=ix>=20?1:0,ix%=20,ix<6?"":ix<9?"tele":"go"),f=ix<6?ix:ix<9?ix-6:ix-9,D=E[id],c;IN=1;FQ=HA?.5:0;var P=D.min&&D.pad&&D.pad[1]&&!mod&&!(ver>3)?D.pad:0,M=P&&MN[id],w0=D.w,h0=D.h;try{
+function crea(id,ix,mod,ver){/* 28 dic: los que ya tienen hoja (g_bichos.js) no se dibujan aquí */var HJ=AE.hj;if(HJ&&ix>=200)return HJ.crea(id,ix-200,mod,ver);if(HJ&&HJ.tiene(id)&&!(ver>3))return HJ.crea(id,HJ.de(id,ix%20),mod,ver);var HA=ix>=100;if(HA)ix-=100;var st=(ESP=ix>=20?1:0,ix%=20,ix<6?"":ix<9?"tele":"go"),f=ix<6?ix:ix<9?ix-6:ix-9,D=E[id],c;IN=1;FQ=HA?.5:0;var P=D.min&&D.pad&&D.pad[1]&&!mod&&!(ver>3)?D.pad:0,M=P&&MN[id],w0=D.w,h0=D.h;try{
   if(P){D.w+=P[0]*2;D.h+=P[1];if(M){M.w=D.w;M.h=D.h}D.padOn=1}
   if(D.min||!D.ae)c=oEF(id,f,st,mod,ver);
   else if(ver===4&&EN.frameX)c=tono(EN.frameX(id,f,st,1.5),TN[3]);
@@ -644,7 +644,7 @@ function crea(id,ix,mod,ver){var HA=ix>=100;if(HA)ix-=100;var st=(ESP=ix>=20?1:0
  c._ak="ae"+(++NF);AE.gen++;return c}
 function caja(id,mod,ver){var k=id+"|"+(mod||"")+"|"+(ver||0);return FR[k]||(FR[k]=[])}
 function brota(c,k){var o=document.createElement("canvas");o.width=c.width;o.height=c.height;o.getContext("2d").drawImage(c,0,Math.round((c.height-2)*(1-k)));o._ak="ae"+(++NF);return o}
-AE.fr=function(id,ix,mod,ver){var B=caja(id,mod,ver);return B[ix]||(B[ix]=crea(id,ix,mod,ver))};
+AE.fr=function(id,ix,mod,ver){var B=caja(id,mod,ver);if(AE.hj&&ix<200&&AE.hj.tiene(id)&&!(ver>3))ix=200+AE.hj.de(id,ix%20);return B[ix]||(B[ix]=crea(id,ix,mod,ver))};
 AE.tono=tono;AE.TN=TN;AE.libera=function(){FR={}};AE.fq=function(){return FQ};
 /* quien pida un cuadro suelto (menú, Códice) recibe 4 de los 6 bien repartidos */
 N.enF=function(id,f,st,mod,ver){var D=E[id];if(!D||!D.ae||D.hero||(st&&st!=="tele"&&st!=="go"))return oEF.apply(this,arguments);f=Math.abs(f|0);return AE.fr(id,st==="tele"?7+f%2:st==="go"?9+f%6:[0,1,3,4][f%4],mod,ver)};
@@ -656,7 +656,7 @@ function cual(e,t){var r=RT[e.t]||1.5,q=SQ[e.t],n,go=e.dash>0||e.roll>0||e.st===
 AE.t={p:0,d:0,n:0};
 function prep(t){var R=N.R,L=R&&R.E;if(!L)return;var t0=performance.now(),ts=t;for(var i=0;i<L.length;i++){var e=L[i];if(e.dead||e.boss||e.mini||e.elite||e.ver>4||N.ESB&&N.ESB.es(e))continue;var D=E[e.t];if(!D||!D.ae||D.hero||(e.st&&e.st!=="tele"&&e.st!=="go"))continue;
   if(e._aC==null||e._aI!==e.t||e._aM!==e.mod||e._aV!==e.ver||e._aF!==FR){e._aC=caja(e.t,e.mod,e.ver);e._aI=e.t;e._aM=e.mod;e._aV=e.ver;e._aF=FR}
-  if(!(e._ab<=t))e._ab=t;var B=e._aC,ag=t-e._ab,ix=ag<.24&&!FL[e.t]?15+Math.floor(ag/.08):cual(e,ts)+(ESPJ[e.t]&&R.P.x<e.x?20:0),c=B[ix];if(!c&&ix>14&&ix<18){c=B[ix]=brota(B[1]||(B[1]=crea(e.t,1,e.mod,e.ver)),[.35,.65,.9][ix-15])}if(!c){if(performance.now()-t0<2){c=B[ix]=crea(e.t,ix,e.mod,e.ver)}else{AE.skip++;c=e._aS&&e._aS._ak?e._aS:B[0]||B[1]||B[2]||B[3]||B[4]||B[5]||(B[ix]=crea(e.t,ix,e.mod,e.ver))}}
+  if(!(e._ab<=t))e._ab=t;var B=e._aC,ag=t-e._ab,hj=AE.hj&&AE.hj.tiene(e.t)?AE.hj:0,ix=ag<.24&&!FL[e.t]?(hj?195:15)+Math.floor(ag/.08):hj?200+hj.cual(e,ts):cual(e,ts)+(ESPJ[e.t]&&R.P.x<e.x?20:0),c=B[ix];if(!c&&(ix>14&&ix<18||ix>194&&ix<198)){var ib=hj?200:1,cb=B[ib]||(B[ib]=crea(e.t,ib,e.mod,e.ver));c=B[ix]=brota(cb,[.35,.65,.9][ix%20-15]);if(hj)for(var kq in cb)if(kq!=="_ak"&&kq.charAt(0)==="_")c[kq]=cb[kq]}if(!c){if(performance.now()-t0<2){c=B[ix]=crea(e.t,ix,e.mod,e.ver)}else{AE.skip++;c=e._aS&&e._aS._ak&&(!hj||e._aS._bi)?e._aS:hj?(B[ix]=crea(e.t,ix,e.mod,e.ver)):B[0]||B[1]||B[2]||B[3]||B[4]||B[5]||(B[ix]=crea(e.t,ix,e.mod,e.ver))}}
   e._aS=c;if(AE.post)c=AE.post(e,c);e._ef=Math.floor(e.f)%4;e._es=e.st;e._em=e.mod;e._ev=e.ver;e._esrc=c}}
 var oRn=N.render,GG=[];N.render=function(t){if(AE.on)try{var tp=performance.now();prep(t);AE.t.p+=performance.now()-tp;AE.t.n++}catch(x){if(!AE.err){AE.err=1;console.warn("arte_enemigos",x)}}
  var L=N.R&&N.R.E,i;GG.length=0;if(L&&AE.on)for(i=0;i<L.length;i++){var e=L[i];if(e.mod==="gigante"&&e.sc!==1&&e._aC&&!e.elite&&!e.boss&&!e.mini&&!e.dead&&!E[e.t].min){GG.push(e,e.sc);e.sc=1}}

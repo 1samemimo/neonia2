@@ -31,7 +31,7 @@ var oEF=N.enF,PN=7;N.enF=function(id,f,st,mod,ver){if(ver===77)return pin(Math.m
 /* gorrito de fiesta: lo trae uno de cada tres bugs comunes */
 var GO={bitito:1,gelatin:1,zumbi:1,veloz:1,rata:1,luchadorcito:1},WG=new WeakMap();
 function gorro(c){var h=WG.get(c);if(h)return h;var w=c.width,H=c.height,g=cv(w,H+7),x=g.getContext("2d",{willReadFrequently:true}),x0=w,x1=0,y0=-1;x.drawImage(c,0,7);try{var d=x.getImageData(0,0,w,H+7).data;for(var y=0;y<H+7&&y0<0;y++)for(var i=0;i<w;i++)if(d[(y*w+i)*4+3]>120){y0=y;break}for(y=y0;y<Math.min(H+7,y0+5);y++)for(i=0;i<w;i++)if(d[(y*w+i)*4+3]>120){x0=Math.min(x0,i);x1=Math.max(x1,i)}}catch(e){WG.set(c,c);return c}
- var m=Math.max(5,Math.min(w-6,Math.round((x0+x1)/2))),t=Math.max(1,y0-4);R(x,m-4,t+5,9,3,"#07050e");R(x,m-3,t+1,7,5,"#07050e");R(x,m-1,t-1,6,4,"#07050e");R(x,m-3,t+3,6,3,"#e0304a");R(x,m-2,t+2,5,2,"#ff5a6a");R(x,m,t,3,3,"#e0304a");R(x,m-3,t+5,7,2,"#f4f0ff");R(x,m+2,t-1,3,3,"#07050e");R(x,m+3,t,2,2,"#fffbe8");for(var k in c)if(k.charAt(0)==="_")try{g[k]=c[k]}catch(e){}WG.set(c,g);WG.set(g,g);return g}
+ var m=Math.max(5,Math.min(w-6,Math.round((x0+x1)/2))),t=Math.max(1,y0-4);if(c._cab){m=Math.max(5,Math.min(w-6,c._cab[0]));t=Math.max(1,c._cab[1]+7-7)}R(x,m-4,t+5,9,3,"#07050e");R(x,m-3,t+1,7,5,"#07050e");R(x,m-1,t-1,6,4,"#07050e");R(x,m-3,t+3,6,3,"#e0304a");R(x,m-2,t+2,5,2,"#ff5a6a");R(x,m,t,3,3,"#e0304a");R(x,m-3,t+5,7,2,"#f4f0ff");R(x,m+2,t-1,3,3,"#07050e");R(x,m+3,t,2,2,"#fffbe8");for(var k in c)if(k.charAt(0)==="_")try{g[k]=c[k]}catch(e){}WG.set(c,g);WG.set(g,g);return g}
 if(N.AE)N.AE.post=function(e,c){if(!GO[e.t]||e.mod)return c;if(e._gr==null)e._gr=Math.random()<.34?1:0;return e._gr?gorro(c):c};PO._gorro=gorro;
 
 /* adornos del mapa */
