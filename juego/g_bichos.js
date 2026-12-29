@@ -43,7 +43,7 @@ BI.cual=function(e,t){var D=DAT[e.t],o=OF[e.t],z=e._bz,R=N.R,P=R&&R.P,q,k;if(!z|
  /* curandero: cada que manda su cura */
  if(o.go&&!o.tele&&e.tt!=null){if(z.tt!=null&&e.tt>z.tt+1)z.su=t;z.tt=e.tt}
  /* los que giran en su lugar van con su propia vuelta */
- if(D.gira&&!(e.fl>0)){q=o.run;k=(e.spin||e.sa||t*2)/6.2832;return q[0]+F((k-F(k))*q[1])%q[1]}
+ if(D.gira&&!(e.fl>0)){q=o.run;k=(e.spin||e.sa||t*2)/6.2832*1.9;/* el dibujo da casi dos vueltas por cada una real: así gira parejo y no a tirones */return q[0]+F((k-F(k))*q[1])%q[1]}
 
  if(go&&(o.go||o.ata)){if(z.go<0)z.go=t;q=o.go||o.ata;k=F((t-z.go)*q[2]);return q[0]+(o.go?k%q[1]:mn(q[1]-1,2+k%2))}z.go=-1;
  if(e.fl>0){if(!z.fl&&t-z.ht>.34)z.ht=t;z.fl=1}else z.fl=0;
