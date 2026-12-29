@@ -3,6 +3,7 @@
 var VER="29 dic 2026",U=N.UI,h=U.h,btn=U.btn;N.NOV=VER;
 var LIST=[["🔘","Menú nuevo, de principio a fin","Otra portada, otra letra y un solo juego de botones. Abajo tienes siempre lo mismo a la mano: Tienda, Héroes, Jugar, Cartelera y Taller."],
 ["👑","El Virus Rey, a lo grande","Lo redibujamos completo: primero manda desde su trono de ventanas, luego se copia y le salen tres cabezas, y al final se queda sin formato y ya nada más es dientes. Te espera en La Nube."],
+["🚇","El Gusano Tren sale del túnel","Maquinista con gorra y bigote de escoba en la primera, hora pico con todos los pasajeros adentro en la segunda, y sin frenos y en llamas al final. Te espera en el Metro."],
 ["🎡","La Rueda Loca se zafó","El cobrador de la feria trae su propia rueda en la espalda. En la segunda vuelta se mete a correr adentro, y en la última se le zafa el tornillo y vuela con los pedazos. Te espera en la Feria."],
 ["👾","Los bugs del Barrio cobran vida","Once bugs con dibujo nuevo: corren de verdad, te muerden cuando te alcanzan y se retuercen con los golpes. Fíjate en el Cono: el malo no es el cono, es lo que vive abajo. Y si ves un letrero de TACOS muy quietecito, no te acerques. Siguen los demás, zona por zona."],
 ["🏃","Arrancar, frenar y voltear","Todos los héroes se impulsan al salir corriendo, derrapan al parar y levantan polvo al darse la vuelta. Ya no brincan de quietos a corriendo."],

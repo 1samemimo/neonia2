@@ -31,7 +31,7 @@ async def m():
         await d.evaluate("N.SALA.entrar()");await d.wait_for_timeout(7000);await d.evaluate("N.R.P.max=N.R.P.hp=9999;0");await d.wait_for_timeout(2500)
         A,B,C=await st(a),await st(g),await st(d);print('5 entró C',c(C),'comunes con B',comun(C,B));print('          B',c(B))
         # recarga de la página de C y vuelve
-        await d.wait_for_timeout(4000);await d.reload();await d.wait_for_timeout(1000);await d.click('#bt');await d.wait_for_timeout(5400);await d.evaluate(AU);await d.evaluate("document.getElementById('ov').innerHTML='';N.NET.name='Caro';N.NET.join('JUEGO',false,ok=>{N.debug.show('amigos')})");await d.wait_for_timeout(2500);await d.evaluate("N.SALA.entrar()");await d.wait_for_timeout(7000);print('6 C recargó y volvió',c(await st(d)))
+        await d.wait_for_timeout(4000);await d.reload();await d.wait_for_timeout(1000);await d.click('#bt');await d.wait_for_timeout(5400);await d.evaluate(AU);await d.evaluate("document.getElementById('ov').innerHTML='';N.NET.name='Caro';N.NET.join('JUEGO',false,ok=>{N.debug.show('amigos');window.__ya=1})");await d.wait_for_function('window.__ya===1',timeout=20000);await d.wait_for_timeout(2500);await d.evaluate("N.SALA.entrar()");await d.wait_for_timeout(7000);print('6 C recargó y volvió',c(await st(d)))
         # revivir
         await a.evaluate("N.R.P.inv=0;N.R.P.x=N.R.map.W/2;N.R.P.y=N.R.map.H/2;N.MAP.unstick(N.R.P);N.R.P.hp=0;N.NET.down()");await a.wait_for_timeout(700);P=await a.evaluate("[N.R.P.x,N.R.P.y,N.R.P.down]")
         await g.evaluate("N.R.P.x=%f+34;N.R.P.y=%f+6;0"%(P[0],P[1]));await g.wait_for_timeout(1300);await a.screenshot(path='/home/claude/work/pub/rev_a.png');await g.screenshot(path='/home/claude/work/pub/rev_b.png')

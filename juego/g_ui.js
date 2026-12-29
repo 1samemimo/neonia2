@@ -18,8 +18,8 @@ function chipsTag(){return h("div","chipsTag","<b>"+N.S.chips.toLocaleString("es
 /* avisos: salen de uno en uno (dos en compu) y esperan a que acabe un cofre o una ceremonia. En la pantalla de resultados se juntan en una lista: nada tapa lo que importa */
 var TQ=[],TV=[],TT=0;
 function tNodo(q){var e=h("div","tst","<b>"+q[0]+"</b><span>"+q[1]+"</span>");if(U_.emojify)U_.emojify(e);return e}var U_={};N.TOAST_U=U_;
-function tSigue(){clearTimeout(TT);TT=0;if(!TQ.length)return;if(document.querySelector("#ov .chestov,.gcine,.ctv,.gcX,.newsov")){TT=setTimeout(tSigue,350);return}
- var rs=document.querySelector("#ov .res:not(.infask)");if(rs&&U_.junta){while(TQ.length)U_.junta(rs,TQ.shift());return}
+function tSigue(){clearTimeout(TT);TT=0;if(!TQ.length)return;if(document.querySelector("#ov .chestov,.gcine,.ctv,.gcX,.newsov")||N.scr==="game"&&innerWidth<900&&document.querySelector("#ov .ban:not(.out)")){TT=setTimeout(tSigue,350);return}
+ var rs=document.querySelector("#ov .res:not(.infask)");if(rs&&(/lotx/.test(rs.className)||rs.querySelector(".lotx")||!rs.querySelector(".rrow")))rs=null;if(rs&&U_.junta){while(TQ.length)U_.junta(rs,TQ.shift());return}
  if(TV.length>=(innerWidth>900&&innerHeight>560?2:1))return;var e=tNodo(TQ.shift()),dur=TQ.length>1?2000:TQ.length?2500:3200;TOAST.appendChild(e);TV.push(e);setTimeout(function(){e.classList.add("out")},dur);setTimeout(function(){e.remove();TV.splice(TV.indexOf(e),1);tSigue()},dur+450);if(TQ.length)tSigue()}
 N.toast=function(t,d){t=String(t);d=String(d==null?"":d);if(TQ.some(function(q){return q[0]===t&&q[1]===d}))return;if(TQ.length>11)TQ.shift();TQ.push([t,d]);tSigue()};
 N.note=function(t,d){var e=h("div","ban sm","<b>"+t+"</b><span>"+(d||"")+"</span>");OV.appendChild(e);setTimeout(function(){e.classList.add("out")},2200);setTimeout(function(){e.remove()},2700)};

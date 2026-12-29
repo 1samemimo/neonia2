@@ -16,7 +16,7 @@ async def main():
         return await r.abort()
     await pg.route('**/*',ruta)
     await pg.goto(U);await pg.wait_for_timeout(1200);await pg.click('#bt');await pg.wait_for_timeout(900)
-    await pg.evaluate("(z)=>{N.S.seen.tut=1;if(N.NEWS)N.S.newsSeen=N.NEWS.ver;N.S.st.runs=14;N.busy=0;N.S.story={pre:{},frag:{}};N.STORY.CH.forEach(function(c){N.S.story.pre[c.id]=1;N.S.story.frag[c.id]=1});document.querySelectorAll('.newsov').forEach(e=>e.remove());N.levelUp=function(ch){N.applyChoice(ch[0])};N.UI.startCount({stage:z,hero:'nova',risk:4,players:1,pacts:[]});setInterval(function(){var R=N.R;if(R&&R.P){R.P.hp=R.P.max=9999;R.P.w.forEach(function(w){w.t=9e9});if(R.lot){R.lot.n=99;R.lot.pend=0}}},120)}",Z)
+    await pg.evaluate("(z)=>{N.S.seen.tut=1;if(N.NEWS)N.S.newsSeen=N.NEWS.ver;N.S.st.runs=14;N.busy=0;N.S.story={pre:{},frag:{}};N.STORY.CH.forEach(function(c){N.S.story.pre[c.id]=1;N.S.story.frag[c.id]=1});document.querySelectorAll('.newsov').forEach(e=>e.remove());N.levelUp=function(ch){N.applyChoice(ch[0])};N.UI.startCount({stage:z,hero:'nova',risk:4,players:1,pacts:[]});setInterval(function(){var R=N.R;if(R&&R.P){R.P.hp=R.P.max=9999;R.P.w.forEach(function(w){w.t=9e9});var c=document.querySelector('.lotx button:not([disabled]),.chestov .nav');if(c)c.click()}},120)}",Z)
     await pg.wait_for_timeout(8500)
     await pg.evaluate("()=>{var R=N.R;R.miniCalled=1;R.evAt=[];R.form={c:1,s:1,e0:1,e1:1,e2:1};R.t=(R.S.bossAt||600)-1.2}")
     F=[]
