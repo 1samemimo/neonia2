@@ -61,4 +61,7 @@ var AN=N.ANIM;if(AN&&AN.draw){var oAD=AN.draw;AN.draw=function(g){if(CAE.length)
 /* ---------- plan B: si faltando poco las hojas no llegaron, se preparan los dibujos de antes ---------- */
 var oU2=N.update;N.update=function(){var r=oU2.apply(this,arguments),R=N.R,id=R&&R.S&&R.S.boss;if(R&&!R._pb&&!R.boss&&DAT[id]&&!HJ.amigo(id)&&(R.t>(R.S.bossAt||600)-22||R.ll)){R._pb=1;if(Z.falta(id)&&N.jefeCocer)N.jefeCocer(id)}return r};
 Z.falta=function(id){return!DAT[id]||HJ.falla>3||!HJ.tiene(id,1,["idle"])};
+/* ---------- pasos que pesan: los gigantes hacen temblar el piso al caminar ---------- */
+var PASO={ajolote:[.64,1.5,"#bff4ff",.42],tortilladora:[.52,1.2,"#ffcf8a",.6]},oUP=N.update;
+N.update=function(dt){var r=oUP.apply(this,arguments),R=N.R,b=R&&R.boss,q=b&&PASO[b.bid];if(q&&!R.paused&&!b.dead&&!(b.hide>0)&&!(b.dash>0)&&!(b.tired>0)&&!(b.trans>0)&&!(b.bid==="ajolote"&&b.ph===2)){var dx=b.x-(b._px||b.x),dy=b.y-(b._py||b.y),v=Math.hypot(dx,dy)/(dt||.016);b._px=b.x;b._py=b.y;if(v>9&&v<400){b._pt=(b._pt||0)+dt;if(b._pt>=q[0]){b._pt=0;b._pp=-(b._pp||1);var G=N.G,X=b.x+b._pp*26;if(N.S.opts.shake!==0)G.shake(q[1]);G.ring(X,b.y+2,30,q[2],.34);G.burst(X,b.y,q[2],5);try{SFX.play("golpe",{gap:.2,pitch:q[3],vol:.6})}catch(x){}}}}return r};
 })(N);

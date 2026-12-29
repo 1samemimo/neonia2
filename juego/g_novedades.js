@@ -2,6 +2,8 @@
 (function(N){"use strict";
 var VER="29 dic 2026, tarde",U=N.UI,h=U.h,btn=U.btn;N.NOV=VER;
 var LIST=[
+["🌽","La Tortilladora 3000, al rojo vivo","Turno de la mañana con delantal de cuadros; luego se abre en capas y se te viene encima sobre orugas con cuatro prensas; al final revienta la carcasa y queda el comal ardiendo con un cuerpo de masa que escurre. Todo con modales: ¡calientitas, llévelas!"],
+["🎞","El Ajolote, de película","Su entrada ahora es un homenaje a las películas viejas de monstruos gigantes: blanco y negro, reflectores en la niebla, trajineras de maqueta y un doblaje que no le queda. En la tercera fase la ciudad lo alumbra, y sus pasos hacen temblar el piso."],
 ["🛟","Ya no se congela","Encontramos por qué a veces la partida se quedaba pasmada: una gema que caía justo encima de un bug magnético. Quedó arreglado. Y si algún día otra cosa falla, el juego se limpia solo y sigue; si de plano no puede, guarda tu avance y te deja volver al menú."],
 ["🎬","Los del Cine y los del Volcán, redibujados","Dieciocho más: el palomito que aguanta la respiración para no tronar, la butaca que abre un ojo para espiarte, el extra con sus seis trajes y su muerte larguísima, el cenizo con recogedor de sombrero, el sismito con los nervios de punta y el goyito con sarape."],
 ["🔋","Más ligero para el teléfono","El juego suelta los dibujos que ya no usa. Las partidas largas y varias seguidas pesan menos."],

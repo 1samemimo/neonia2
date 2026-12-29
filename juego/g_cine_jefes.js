@@ -545,6 +545,32 @@ function aj2(g,t){/* se abren dos ojos debajo del agua: no era isla */
  som(g,cx,iy+2,62,5,.45);g.drawImage(isla(),rd(cx-58),rd(iy-30));for(i=0;i<3;i++){var q=pul(t*.8+i/3,1);aro(g,cx,iy+2,60+q*W*.5,6+q*34,"rgba(190,220,255,"+(.7*(1-q))+")",1)}
  for(i=0;i<18;i++){q=pul(t*(.7+H(i,2)*.6)+H(i,3),1);var X=cx+(H(i,4)-.5)*150,Y=HH-q*(HH-iy-8),r=1+F(H(i,5)*3);aro(g,X+S1(t*4+i)*2,Y,r+1,r+1,"#a8e8ff",1);R(g,X-1,Y-1,1,1,"#ffffff")}
  var tx=W*(ancho?.12:.1)-t*3,ty=a+(ancho?10:16)+S1(t*6)*2*le;g.drawImage(trajN(0),rd(tx-64),rd(ty-60));return[[cx,iy+34,100,"#5af0ff",ab1*1.1+.15],[cx,iy-10,60,"#ffb0d0",.6],[tx+10,ty-24,60,"#ffd080",.8],[W*.8,a,80,"#c07af0",.5]]}
+/* homenaje a las películas viejas de monstruos gigantes: blanco y negro, rayones, reflectores en la niebla y un doblaje que no le queda (29 dic, idea de Samuel) */
+function gentecita(g,x,y,f,v,di){var c=["#e8e0f0","#b8b0c8","#d8d0e0","#a8a0b8"][v%4],k=f&1;x=rd(x);y=rd(y);R(g,x-1,y-8,5,9,K);R(g,x,y-7,3,4,c);R(g,x,y-10,3,3,"#c8a890");if(v%3===0){R(g,x-2,y-11,7,1,"#e8d8a0");R(g,x,y-13,3,2,"#e8d8a0")}else R(g,x,y-11,3,1,"#2a2440");R(g,x+(k?-1:0),y-3,1,3,"#3a3458");R(g,x+(k?3:2),y-3,1,3,"#3a3458");if(v%2){R(g,x+(di>0?3:-1),y-10-(k?1:0),1,4,c)}else{R(g,x+(di>0?-2:4),y-6,2,1,c)}}
+function trajM(k){return guarda("trajM"+k,64,36,function(g){g.imageSmoothingEnabled=false;var c=trajN(k),i=c.getContext("2d").getImageData(0,0,128,72),o=g.createImageData(64,36);for(var y=0;y<36;y++)for(var x=0;x<64;x++){var q=((y*2+1)*128+x*2+(x&1))*4,z=(y*64+x)*4;for(var j=0;j<4;j++)o.data[z+j]=i.data[q+j]}g.putImageData(o,0,0)})}
+function rayoL(g,x,y,an,l,ab2,al){for(var k=-7;k<=7;k++){var a=an+k*ab2/7;lin(g,x,y,x+C1(a)*l,y+S1(a)*l,"rgba(255,252,230,"+(al*(1-ab(k)/9)).toFixed(3)+")",3)}}
+function aj25(g,t){var a=rd(HH*.68),i,q,pas=[.45,1.15,1.85],T=[0,0],up=0;pas.forEach(function(p){if(t>p&&t<p+.22)T=tem(t,3);up+=ez((t-p)/.4)/3});g.save();g.translate(T[0],T[1]);
+ R(g,-4,-4,W+8,HH+8,"#1a1840");L.cielo(g,W,a+4,["#161238","#2a2454","#4a4074","#7a6a94","#a898b0"],1.1);var mx0=rd(W*(ancho?.5:.52)),my=rd(HH*.2);hal(g,mx0,my,54,"#ffe8d0",.6);L.luna(g,mx0,my,20);
+ for(i=0;i<W;i+=1)R(g,i,a-20-5*S1(i*.025+1)-3*S1(i*.09),1,30,"#3a3260");
+ /* la sombra: sube un tramo en cada paso, atrás de los árboles */
+ var B=jc("ajolote","idle",F(t*5)),S=tin(B,"aj25"+F(t*5)%8,"#0e0c26"),bx=cx-rd(B.width/2)+4,by=a-10+rd((1-up)*92);g.save();g.beginPath();g.rect(-6,-6,W+12,a+2);g.clip();
+ rayoL(g,W*.1,a+6,-PI/2+.62+S1(t*1.5)*.34*(1-ez((t-1.5)/.5)),HH*1.1,.09,.13);rayoL(g,W*.9,a+6,-PI/2-.62-S1(t*1.2+1)*.36*(1-ez((t-1.5)/.5)),HH*1.1,.09,.13);
+ g.drawImage(S,bx,by-B.height);/* contraluz de los reflectores en la orilla */g.globalAlpha=.5*up;g.drawImage(tin(B,"aj25l"+F(t*5)%8,"#8a88b8"),bx-1,by-B.height-1);g.globalAlpha=1;g.drawImage(S,bx+1,by-B.height+1);
+ if(t>1.95){q=t<2.02||t>2.08?1:0;if(q)[[-17,0],[21,0]].forEach(function(z){hal(g,cx+4+z[0],by-86,16,"#ffffff",.9);R(g,cx+1+z[0],by-88,7,4,"#ffffff")})}
+ rayoL(g,W*.32,a+6,-PI/2+S1(t*1.9+2)*.5*(1-ez((t-1.5)/.5))+.12,HH*1.1,.07,.1);g.restore();
+ /* niebla */for(i=0;i<9;i++)hal(g,((H(i,1)*W+t*(8+i*3))%(W+80))-40,a-14+H(i,2)*18,26+F(H(i,3)*16),"#c8c0d8",.34);
+ for(i=0;i<(ancho?24:14);i++){var x=(i+.5)*W/(ancho?24:14)+(H(i,2)-.5)*10;ahuejote(g,x,a+2,20+H(i,3)*13,i,"#1c1836","#3a3458")}R(g,-4,a,W+8,HH,"#24204a");agua(g,a,t*2,"rgba(220,216,240,.4)","rgba(180,170,210,.4)",44);
+ /* maqueta: trajineras chiquitas y la gente que corre por el muelle */
+ [[.16,16,0],[.5,24,1],[.86,14,0]].forEach(function(z,j){g.drawImage(trajM(z[2]),rd(W*z[0]-32+S1(t*2+j)*1.4),rd(a+z[1]-24+S1(t*(T[0]?20:2.2)+j)*(T[0]?2:1)))});
+ var m=a+rd((HH-a)*.6);R(g,-4,m,W+8,HH-m+6,"#4a4060");for(i=0;i<W;i+=9)R(g,i,m,1,HH-m,"#38304e");R(g,-4,m,W+8,2,"#7a6e90");R(g,-4,m-1,W+8,1,K);
+ for(i=0;i<(ancho?20:13);i++){var di=i%4===3?-1:1,v=34+H(i,4)*30,X=((H(i,5)*(W+40)+di*t*v)%(W+40)+W+40)%(W+40)-20,qt=i%5===2;if(qt)X=W*(.2+.6*H(i,5));gentecita(g,X,m+12+(i%3)*9-(qt?0:ab(S1(t*13+i))*2),qt?0:F(t*13+i),qt?1+i*2:i,qt?1:di)}
+ g.restore();
+ /* rollo viejo: sin color, rayones, pelusa, parpadeo y orillas redondas */
+ g.globalCompositeOperation="saturation";R(g,0,0,W,HH,"#808080");g.globalCompositeOperation="multiply";R(g,0,0,W,HH,"#f0e2c4");g.globalCompositeOperation="source-over";var f=F(t*14);if(H(f,1)<.5)velo(g,"#000000",.05+H(f,2)*.09);else velo(g,"#fff8e0",.03+H(f,2)*.05);
+ for(i=0;i<3;i++)if(H(f>>1,i+3)<.6)R(g,H(f>>2,i+6)*W+S1(f+i)*1.5,0,1,HH,i%2?"rgba(255,250,230,.34)":"rgba(10,6,20,.4)");for(i=0;i<9;i++)R(g,H(f,i+10)*W,H(f,i+20)*HH,1+(i%3===0?2:0),1,i%2?"#f4ead0":"#120c1c");if(H(f,31)<.14)lin(g,H(f,32)*W,H(f,33)*HH,H(f,32)*W+7,H(f,33)*HH+5,"#120c1c",1);
+ for(i=0;i<9;i++){var z=rd(9-Math.sqrt(81-(9-i)*(9-i)));R(g,0,i,z,1,"#05040a");R(g,W-z,i,z,1,"#05040a");R(g,0,HH-1-i,z,1,"#05040a");R(g,W-z,HH-1-i,z,1,"#05040a")}
+ if(t>2.35){disco(g,W-20,18,7,"#120c1c");disco(g,W-20,18,5,"#f4ead0")}
+ return[[cx,HH*.4,W,"#fff4dc",.9],[cx,HH,W,"#fff4dc",.7]]}
 function chorro(g,x,b,h,w,t,s){for(var i=0;i<w;i+=2){var u=(i+1)/w*2-1,k=(1-u*u)*(.7+.45*H(i,F(t*14)+s)),y=b-h*k;R(g,x-w/2+i,y,2,b-y,ab(u)>.6?"#3a7ae0":ab(u)>.28?"#6ab0ff":"#a8dcff");R(g,x-w/2+i,y,2,3,"#ffffff");if(H(i,s)<.3)R(g,x-w/2+i,y-4-H(i,F(t*12))*12,1,2,"#dff4ff")}}
 function aj3(g,t){/* revienta el agua y ruge */
  var a=rd(HH*.52),pr=.18,k=sal((t-pr)/.45),by=HH-(ancho?10:26),i,im=t<1.1?jt("ajolote","tele",t,8):t<1.75?jt("ajolote","trans",t-1.1,8):jt("ajolote","idle",t,8),T=tem(t,t>pr&&t<pr+.4?3:t>1.1&&t<1.7?2.5:0),q;g.save();g.translate(T[0],T[1]);g.drawImage(cp("canalR",W,HH,function(z){R(z,0,0,W,HH,"#171a4e");z.drawImage(canal(),0,0);L.charco(z,a+6,.4,.5)}),0,0);agua(g,a+6,t*3,"rgba(150,190,255,.4)","rgba(255,170,200,.5)",40);hal(g,cx,by-70,ancho?92:96,"#ff6ab0",.36);
@@ -558,6 +584,7 @@ function aj3(g,t){/* revienta el agua y ruge */
 esc("jefe_ajolote",{id:"ajolote",n:"EL AJOLOTE KAIJU",sub:"El que se regenera",c:"#ff8fc0"},[
  {d:aj1,s:3,m:"recuerdo",c:[["agua",.9],["grillos",.5]],t:[[.2,"ranas",.4,-.6],[.9,"cruje",.4,-.4],[1.7,"piedra",.6,0],[1.95,"aletea",.8,.3]]},
  {d:aj2,s:2.1,m:"ojo",c:[["agua",.7],["tunel",.9]],t:[[.1,"burbujas",.9,0],[.8,"burbujas",.9,.2],[1.3,"piedra",.6,0]],tx:"Blub… blub…",r:.7},
+ {d:aj25,s:2.75,m:"ojo",c:[["agua",.6],["gritos",.5]],t:[[.45,"trueno",.7,-.2],[1.15,"trueno",.8,.2],[1.85,"trueno",.95,0]],fx:[[.45,"explosion",.42],[1.15,"explosion",.4],[1.85,"explosion",.36],[2,"aviso",.5]],q:["VOZ DOBLADA","#f0e2c4"],tx:"¡Corran! ¡Es enorme… y no pagó su boleto!",r:.55},
  {d:aj3,s:3.9,m:"ojo",c:[["agua",1]],t:[[.1,"chapo",1,0],[.3,"trueno",.8,0]],fx:[[.15,"explosion",.7],[1.05,"jefe",.8],[1.1,"explosion",.45],[1.2,"miau",.28]],tx:"¡BLUB!",r:1.1,n:1.35}]);
 /* ======================= EL ÁRBITRO GLITCH · Estadio ======================= */
 function estadio(){return cp("estad",W,HH,function(g){var b=rd(HH*(ancho?.56:.54)),i,j;L.cielo(g,W,b,["#0a0a2c","#1a1a58","#34307c"],1);L.estrellas(g,1,26,.6,b*.4);g.drawImage(grada(0),0,b-(ancho?84:100));R(g,0,b-12,W,14,"#1a1440");for(i=0;i<W/52+1;i++){R(g,i*52+2,b-11,48,11,["#d8344e","#3a58c8","#e8a02a","#2a8a6a"][i%4]);txt(g,["TACOS 24H","RADIO FARO","EL BARRIO","PLANTA N"][i%4],i*52+8,b-8,"#ffffff")}

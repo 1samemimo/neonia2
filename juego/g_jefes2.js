@@ -294,7 +294,7 @@ reg("jSillas",function(e,o,lv){return A.abanico(e,{n:3+lv,vol:2,s:"silla",c:"#9a
 reg("jRuditos",function(e,o,lv){summon(e,"rudito",1+lv,4,54);say(e,"¡Relevo! ¡Entra, compadre!");return{t:1.5}});
 /* --- Tortilladora 3000 --- */
 reg("jBanda",function(e,o,lv){var Q=ar(),P=R_().P,n=lv>=3?3:2,dir=e.x>P.x?1:-1,old=J.H.filter(function(h){return h.k==="belt"}).length;if(old>=3)return A.jPrensa(e,o,lv);for(var i=0;i<n;i++){var y=P.y-12+(i-(n-1)/2)*40;hz({k:"belt",x:Q.x-Q.r,y:y-11,wd:Q.r*2,ht:22,dx:dir*(48+lv*8),w:.9,d:6.5,e:e})}
- say(e,"¡Bandas a todo lo que dan!");first("banda","¡Bandas transportadoras!","Te llevan hacia la máquina: camina contra la corriente");snd("aviso");return{t:1.8}});
+ say(e,"¡Bandas a todo lo que dan!");first("banda","¡Bandas a todo!","Te llevan hacia la máquina: camina contra la corriente");snd("aviso");return{t:1.8}});
 reg("jPrensa",function(e,o,lv){var q0=pred(.5),C=[];for(var i=-1;i<=1;i++)for(var j=-1;j<=1;j++)C.push([i*32,j*24]);C.sort(function(){return Math.random()-.5});var n=Math.min(8,3+lv*2);for(var c=0;c<n;c++){var q=inAr(q0[0]+C[c][0],q0[1]+C[c][1],16);hz({k:"press",x:q[0],y:q[1],r:14,w:.85+c*.17,dmg:e.dmg*.85,e:e})}say(e,"¡A la prensa!");snd("aviso");return{t:1.7+n*.17,heavy:1}});
 reg("jComal",function(e,o,lv){var P=R_().P,n=2+lv;for(var i=0;i<n;i++){var q=inAr(P.x+(i?rnd(-80,80):0),P.y+(i?rnd(-50,50):0),20);hz({k:"pit",x:q[0],y:q[1],r:22,w:.9,d:6,dmg:e.dmg*.32,look:"comal",src:"el comal",cd:0,e:e})}say(e,"¡Al comal!");snd("aviso");return{t:1.8}});
 reg("jKilos",function(e,o,lv){summon(e,"kilito",2+lv,6,46);return{t:1.4}});
