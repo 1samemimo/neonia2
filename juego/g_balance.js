@@ -1,6 +1,7 @@
 /* NEONIA · Balance y cerebro de la horda (se carga al final, después de g_talentos.js)
    1. Balance: los números NO viven aquí. Viven en parche.json y llegan en N.PARCHE (se pone después de g_core.js y antes de
-      este archivo). Sin parche, o si viene mal formado, todo vale 1 y el juego corre igual. Cada valor se acota entre 0.5 y 2.
+      este archivo). Sin parche, o si viene mal formado, todo vale 1 y el juego corre igual. Cada valor se acota entre 0.5 y 2
+      (las armas entre 0.12 y 6: cada una pega de una forma tan distinta que su número base no se parece al de las demás).
       Aquí solo está la mecánica: vida de jefes según tu build, ritmo de la dificultad y primeros tres minutos.
    2. Horda con papeles: unos te cierran el paso, otros flanquean, otros te arrean hacia los que disparan. Se reparten
       alrededor de ti en lugar de encimarse y siempre queda un hueco por dónde salir.
@@ -19,10 +20,10 @@ function nivel(){var R=N.R;return R&&R.ad?R.ad.lv:1}
 /* ================= 1 · BALANCE ================= */
 /* lector del parche. Cada valor es un número, o una lista de 4 para las armas: nivel 1, 4, 8 y evolucionada */
 var PA=BA.parche={v:"",fecha:"",armas:{},heroes:{},bichos:{},jefes:{},zonas:{},notas:[]},CAMPOS={armas:["dmg","cd","area"],heroes:["dmg","hp","vel","cd","area"],bichos:["hp","dmg","vel"],jefes:["hp","dmg"],zonas:["hp","ritmo"]};
-function num(v){v=typeof v==="number"&&isFinite(v)?v:1;return cl(v,.5,2)}
+function num(v,g){v=typeof v==="number"&&isFinite(v)?v:1;return g==="armas"?cl(v,.12,6):cl(v,.5,2)}
 function lee_(P){if(!P||typeof P!=="object"||Array.isArray(P))return;if(typeof P.v==="string"||typeof P.v==="number")PA.v=String(P.v).slice(0,12);if(typeof P.fecha==="string")PA.fecha=P.fecha.slice(0,40);
  Object.keys(CAMPOS).forEach(function(g){var S=P[g];if(!S||typeof S!=="object"||Array.isArray(S))return;Object.keys(S).forEach(function(id){var q=S[id],o={},n=0;if(!q||typeof q!=="object")return;CAMPOS[g].forEach(function(k){var v=q[k];if(v==null)return;
-   if(Array.isArray(v)){if(g!=="armas"||k==="cd"||v.length!==4)return;o[k]=v.map(num);n++}else if(typeof v==="number"&&isFinite(v)){o[k]=num(v);n++}});if(n)PA[g][id]=o})});
+   if(Array.isArray(v)){if(g!=="armas"||k==="cd"||v.length!==4)return;o[k]=v.map(function(q){return num(q,g)});n++}else if(typeof v==="number"&&isFinite(v)){o[k]=num(v,g);n++}});if(n)PA[g][id]=o})});
  if(Array.isArray(P.notas))P.notas.forEach(function(q){if(Array.isArray(q)&&q.length>=3&&PA.notas.length<80)PA.notas.push([String(q[0]).slice(0,12),String(q[1]).slice(0,60),String(q[2]).slice(0,220)])})}
 try{lee_(N.PARCHE)}catch(x){warn(x)}
 /* lo que no cambia en la partida se aplica una vez: recarga de armas, bugs y zonas */

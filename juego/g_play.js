@@ -233,7 +233,7 @@ N.update=function(dt){if(R&&R.coop)N.NET.tick(dt);if(R&&R.emT>0)R.emT-=dt;if(!R|
   if(R.pwall&&R.Z.some(function(Z){return Z.wall&&Math.hypot(eb.x-Z.x,eb.y+6-Z.y)<Z.r+2})){spark(eb.x,eb.y,"#ff4fd8",3);R.EB.splice(q,1);continue}if(!eb.miss&&Math.hypot(eb.x-P.x,eb.y-(P.y-12))<eb.r+6){if(P.id==="glitchy"&&Math.random()<.15){eb.miss=1;spark(eb.x,eb.y,"#3dff7a",4);continue}hurt(eb.dmg,"bala");R.EB.splice(q,1)}}
  /* zonas y avisos */
  for(var z=R.Z.length-1;z>=0;z--){var Z=R.Z[z];Z.t+=dt;if(Z.tele){if(Z.t>=Z.d){R.Z.splice(z,1);Z.fn&&Z.fn(Z)}continue}
-  if(Z.t>=Z.d){R.Z.splice(z,1);continue}Z.tick-=dt;if(Z.tick<=0){Z.tick=.3;R.cw=Z.wid||"especial";R.E.forEach(function(e){if(!e.dead&&!e.under&&Math.hypot(e.x-Z.x,e.y-Z.y)<Z.r+e.r){hitE(e,Z.dmg,0,0,Z.c);if(Z.k==="paint"){e.slow=.6;e.painted=.6}}})}}
+  if(Z.t>=Z.d){R.Z.splice(z,1);continue}Z.tick-=dt;if(Z.tick<=0){Z.tick=.3;R.cw=Z.wid||"especial";R.E.forEach(function(e){if(!e.dead&&!e.under&&Math.hypot(e.x-Z.x,e.y-Z.y)<Z.r+e.r){var zq=1;/* a los grandes les caen muchas lumbres encima al mismo tiempo: de la cuarta en adelante pegan a un quinto */if((e.boss||e.mini||e.dummy)&&Z.k==="fire"){var fg=e._fg;if(!fg||fg.t<=R.t)fg=e._fg={t:R.t+.29,n:0};if(++fg.n>3)zq=.2}hitE(e,Z.dmg*zq,0,0,Z.c);if(Z.k==="paint"){e.slow=.6;e.painted=.6}}})}}
  /* enemigos */
  enemies(dt);
  /* recoger */

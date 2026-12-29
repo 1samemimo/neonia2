@@ -6,12 +6,14 @@ R=/home/claude/neonia2; W=/home/claude/neonia2_taller
 if [ ! -d $W ]; then
   if git -C $R ls-remote --exit-code origin taller >/dev/null 2>&1; then git -C $R fetch -q origin taller:taller 2>/dev/null || true; git -C $R worktree add -q $W taller; else git -C $R worktree add -q --orphan -b taller $W; fi
 fi
-rm -rf $W/juego $W/jefes $W/balance $W/pruebas; mkdir -p $W/juego/fonts $W/juego/arte $W/jefes $W/balance $W/pruebas
+rm -rf $W/juego $W/jefes $W/balance $W/pruebas; mkdir -p $W/juego/fonts $W/juego/arte $W/jefes $W/bichos $W/menu $W/balance $W/pruebas
 copia(){ local de=$1 a=$2; shift 2; for e in "$@"; do find "$de" -maxdepth 1 -type f -name "*.$e" -exec cp {} "$a/" \;; done; }
 copia /home/claude/neonia $W/juego js py sh css json b64 webmanifest
 cp /home/claude/neonia/fonts/*.woff2 $W/juego/fonts/ 2>/dev/null || true
 cp /home/claude/neonia/arte/*.json /home/claude/neonia/arte/esb.webp $W/juego/arte/
 copia /home/claude/work/jefes2 $W/jefes js py
+copia /home/claude/work/bichos2 $W/bichos js py
+copia /home/claude/work/menu $W/menu py
 copia /home/claude/work/balance $W/balance js py sh
 copia /home/claude/tests $W/pruebas py sh
 [ -f /home/claude/work/LISTA.md ] && cp /home/claude/work/LISTA.md $W/LISTA.md
