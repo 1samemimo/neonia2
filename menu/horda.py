@@ -18,8 +18,8 @@ async def main():
     await pg.goto(U);await pg.wait_for_timeout(1200);await pg.click('#bt');await pg.wait_for_timeout(900)
     await pg.evaluate("(z)=>{N.S.seen.tut=1;if(N.NEWS)N.S.newsSeen=N.NEWS.ver;N.S.st.runs=14;N.busy=0;N.S.story={pre:{},frag:{}};N.STORY.CH.forEach(function(c){N.S.story.pre[c.id]=1;N.S.story.frag[c.id]=1});document.querySelectorAll('.newsov').forEach(e=>e.remove());N.UI.startCount({stage:z,hero:'nova',risk:4,players:1,pacts:[]})}",Z)
     await pg.wait_for_timeout(8500)
-    await pg.evaluate("(m)=>{var R=N.R;R.P.max=R.P.hp=99999;R.t=m*60;R.miniCalled=R.bossCalled=1;R.evAt=[];if(R.lot){R.lot.n=99;R.lot.pend=0}R.form={c:1,s:1,e0:1,e1:1,e2:1};R.P.w.forEach(w=>w.t=9e9);for(var i=0;i<6;i++){N.G.pool().forEach(function(t){N.G.spawn(t)})}}",M)
-    await pg.wait_for_timeout(2600)
+    await pg.evaluate("(m)=>{var R=N.R;R.P.max=R.P.hp=99999;R.t=m*60;R.miniCalled=R.bossCalled=1;R.evAt=[];if(R.lot){R.lot.n=99;R.lot.pend=0}R.form={c:1,s:1,e0:1,e1:1,e2:1};R.P.w.forEach(w=>w.t=9e9);for(var i=0;i<6;i++){N.G.pool().forEach(function(t){N.G.spawn(t)})};window.__pon=function(){R.E.forEach(function(e,i){var a=i*2.399,d=70+i*5.2;e.x=R.P.x+Math.cos(a)*d;e.y=R.P.y+Math.sin(a)*d*.9})};__pon()}",M)
+    await pg.wait_for_timeout(700)
     print(await pg.evaluate("()=>[N.LW,N.LH,N.R.E.length,N.R.E.map(e=>e.t).join(' ').slice(0,300)]"),er[:3])
     im=Image.open(io.BytesIO(await pg.screenshot())).convert('RGB');im.save(OUT);await b.close()
 from PIL import Image

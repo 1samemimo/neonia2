@@ -1,8 +1,10 @@
 /* NEONIA · Novedades: la primera vez que abres una versión nueva, una tarjeta te cuenta qué cambió (para los cuates que regresan). */
 (function(N){"use strict";
-var VER="28 dic 2026, noche",U=N.UI,h=U.h,btn=U.btn;N.NOV=VER;
+var VER="29 dic 2026",U=N.UI,h=U.h,btn=U.btn;N.NOV=VER;
 var LIST=[["🔘","Menú nuevo, de principio a fin","Otra portada, otra letra y un solo juego de botones. Abajo tienes siempre lo mismo a la mano: Tienda, Héroes, Jugar, Cartelera y Taller."],
-["📜","La Cartelera","Todas las formas de jugar, juntas en una barda llena de carteles: reto diario, historias, contratos, jefes y lo que esté de temporada."],
+["👑","El Virus Rey, a lo grande","Lo redibujamos completo: primero manda desde su trono de ventanas, luego se copia y le salen tres cabezas, y al final se queda sin formato y ya nada más es dientes. Te espera en La Nube."],
+["👾","Los bugs del Barrio cobran vida","Bitito, Veloz y Gelatín estrenan dibujo. Corren de verdad, te tiran la mordida cuando te alcanzan y se retuercen cuando les pegas. Siguen los demás, zona por zona."],
+ ["📜","La Cartelera","Todas las formas de jugar, juntas en una barda llena de carteles: reto diario, historias, contratos, jefes y lo que esté de temporada."],
 ["🗡","28 armas que solo son de alguien","Cada héroe estrena dos armas propias con su evolución: los recados de Nova, la bobina de Volt, el perro azul de Grafi, la escoba de Doña Lupe… La primera ya la traes; la segunda se gana."],
 ["🐾","Los quince compañeros, vueltos a dibujar","Pelo, plumas, escamas, ropa y cara propia. El tlacuache trae su paliacate y su moneda, el alebrije estrena dibujos en cada parte del cuerpo y el camellito llega cargado. Míralos en la Vitrina."],
 ["🏁","Ganar y perder, más claro","Al terminar ves primero lo que ganaste, luego a dónde sigues y al final los detalles. Los avisos salen de uno en uno y ya no tapan el cofre."],

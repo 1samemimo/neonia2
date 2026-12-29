@@ -2,7 +2,7 @@
 import json,os,subprocess,time,urllib.request,base64
 class Saf:
     def __init__(s,w=390,h=780,port=4455):
-        env=dict(os.environ,DISPLAY=':77',WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS='1',LIBGL_ALWAYS_SOFTWARE='1',WEBKIT_DISABLE_DMABUF_RENDERER='1',GDK_BACKEND='x11',NO_PROXY='*',no_proxy='*',XDG_RUNTIME_DIR='/tmp')
+        env=dict(os.environ,DISPLAY=':77',WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS='1',LIBGL_ALWAYS_SOFTWARE='1',WEBKIT_DISABLE_DMABUF_RENDERER='1',MESA_SHADER_CACHE_DISABLE='true',GDK_BACKEND='x11',NO_PROXY='*',no_proxy='*',XDG_RUNTIME_DIR='/tmp')
         for k in('HTTP_PROXY','HTTPS_PROXY','http_proxy','https_proxy'):env.pop(k,None)
         s.x=subprocess.Popen(['Xvfb',':77','-screen','0','1400x1000x24'],stderr=subprocess.DEVNULL);time.sleep(1)
         s.d=subprocess.Popen(['WebKitWebDriver',f'--port={port}'],env=env,stderr=subprocess.DEVNULL);time.sleep(1)
