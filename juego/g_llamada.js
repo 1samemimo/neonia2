@@ -125,14 +125,14 @@ acarrea:{ini:function(R,E){var c=sit(R,1,3,8)[0]||{x:R.P.x,y:R.P.y};E.ex={x:c.x,
   E.pts.forEach(function(p,i){if(p.on||x.c>=0)return;var q=alguno(R,p.x,p.y,24);if(q){x.c=i;x.w=q[2];p.a=1;snd("cofre")}})},
  meta:function(E){return E.ex.c>=0?[E.ex]:E.pts.filter(function(p){return!p.on})}},
 fusible:{ini:function(R,E){E.pts=sit(R,E.q.n,6,16,{sep:120});E.pts.forEach(function(p,i){p.a=i*.8})},verde:function(E,p){return(E.t+p.a)%2.8<1.35},
- tick:function(R,E){E.pts.forEach(function(p){var q=alguno(R,p.x,p.y+4,26);if(q&&!p.z&&!p.on){if(K.fusible.verde(E,p)){punto(R,E,p);snd("apagador",{gap:.5})}else{mal(p);p.p=1;if(q[2]==="yo"&&N.G.hurt)N.G.hurt(9,{n:"un fusible"});R.FX.push({bolt:1,x1:p.x,y1:p.y-24,x2:q[0],y2:q[1]-14,t:0,d:.2,c:"#ffe27a"})}}p.z=!!q})},
+ tick:function(R,E){E.pts.forEach(function(p){var q=alguno(R,p.x,p.y+4,26);if(q&&!p.z&&!p.on){if(K.fusible.verde(E,p)){punto(R,E,p);snd("apagador",{gap:.5})}else{mal(p);p.p=1;if(q[2]==="yo"&&N.G.hurt)N.G.hurt(9,"un fusible");R.FX.push({bolt:1,x1:p.x,y1:p.y-24,x2:q[0],y2:q[1]-14,t:0,d:.2,c:"#ffe27a"})}}p.z=!!q})},
  meta:function(E){return E.pts.filter(function(p){return!p.on})}},
 marca:{ini:function(R,E){E.ex={t:0,d:1,f:0};E.pts=[]},tick:function(R,E,dt){var x=E.ex;x.t-=dt;if(x.f===0&&x.t<=0){var p=sit(R,1,5+E.n,8+E.n*2)[0];if(!p)return;E.pts=[p];x.f=1;x.t=x.d=4.6;snd("aviso",{gap:.3})}else if(x.f===1&&x.t<=0){var q=E.pts[0];snd("golpe",{pitch:1.5});N.G.shake(2);if(alguno(R,q.x,q.y,32)){punto(R,E,q);N.R.TX&&N.G.burst(q.x,q.y-20,"#ffffff",12)}else{mal(q);N.toast("¡Corte!","Otra vez, desde el principio");for(var i=0;i<4;i++)bicho(R,q)}x.f=2;x.t=.7}else if(x.f===2&&x.t<=0){x.f=0;x.t=.2}},
  meta:function(E){return E.ex.f===1?E.pts:[]}},
 refugio:{ini:function(R,E){E.ex={t:9,d:9,w:0};E.pts=sit(R,3,4,12,{sep:120})},tick:function(R,E,dt){var x=E.ex;x.t-=dt;if(x.t<=0){x.w++;x.t=x.d=M.max(6.4,8.6-x.w*.5);E.n++;var L=pos(R);cae(R,E);E.pts.forEach(function(p){if(p.on)return;for(var i=0;i<L.length;i++)if(hy(L[i][0]-p.x,(L[i][1]-p.y)*1.25)<46){p.on=1;chispas(p,"#c8683a",16);break}});var q=E.pts.filter(function(p){return!p.on});if(E.n<E.q.n){var f=3-q.length;E.pts=q.concat(sit(R,f,5,13,{sep:90}).slice(0,f))}}},
  meta:function(E){return E.pts.filter(function(p){return!p.on})}}};LL.K=K;
 /* la ceniza cae para todos; cada quien revisa si estaba bajo techo */
-function cae(R,E){var P=R.P,ok=E.pts.some(function(p){return!p.on&&hy(P.x-p.x,(P.y-p.y)*1.25)<46});E.ce=performance.now()/1000;N.G.shake(7);snd("explosion");if(!ok&&!P.down&&N.G.hurt){P.inv=0;N.G.hurt(M.max(14,P.max*.2),{n:"la lluvia de ceniza"})}R.E.forEach(function(e){if(!e.boss&&!e.mini&&!e.elite&&M.abs(e.x-P.x)<240&&M.abs(e.y-P.y)<260&&M.random()<.5)N.G.hitE(e,90,0,0,"#ff8a2a")})}
+function cae(R,E){var P=R.P,ok=E.pts.some(function(p){return!p.on&&hy(P.x-p.x,(P.y-p.y)*1.25)<46});E.ce=performance.now()/1000;N.G.shake(7);snd("explosion");if(!ok&&!P.down&&N.G.hurt){P.inv=0;N.G.hurt(M.max(14,P.max*.2),"la lluvia de ceniza")}R.E.forEach(function(e){if(!e.boss&&!e.mini&&!e.elite&&M.abs(e.x-P.x)<240&&M.abs(e.y-P.y)<260&&M.random()<.5)N.G.hitE(e,90,0,0,"#ff8a2a")})}
 
 /* ================= PARTIDA ================= */
 function hasta(R){return R.S.bossAt||600}

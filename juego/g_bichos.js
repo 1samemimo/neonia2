@@ -53,5 +53,8 @@ BI.cual=function(e,t){var D=DAT[e.t],o=OF[e.t],z=e._bz,R=N.R,P=R&&R.P,q,k;if(!z|
  /* el que se hace el muerto: quieto y parpadeando hasta que te acercas */
  if(o.idle&&d<.06&&!(e.stun>0)){q=o.idle;return q[0]+F(t*q[2]+(z.ph||(z.ph=Math.random()*9)))%q[1]}
  q=o.run;return q[0]+F((z.f%1)*q[1])%q[1]};
+/* calentamiento: en el primer minuto deja listos, de uno en uno, los cuadros de la gente de la zona; así nadie sale a medias la primera vez */
+var CW={R:null,L:[],n:0};function cola(R){var S=R.S,L=[],v={};["base","ex"].forEach(function(k){if(Array.isArray(S[k]))S[k].forEach(function(id){if(typeof id==="string"&&DAT[id]&&!v[id]){v[id]=1;for(var i=0;i<DAT[id].L.length;i++)L.push([id,200+i])}})});CW.R=R;CW.L=L;CW.n=0}
+var oCU=N.update;N.update=function(){var r=oCU.apply(this,arguments),R=N.R;if(R&&N.scr==="game"&&IM&&OF){if(CW.R!==R)cola(R);if(CW.L.length&&(++CW.n&1)){var q=CW.L.shift();try{AE.fr(q[0],q[1],"",0)}catch(e){CW.L.length=0}}}return r};
 BI.vuela=function(id){return!!(DAT[id]&&(DAT[id].vu))};BI.OF=OF;BI.D=DAT;
 AE.hj=BI})(N);

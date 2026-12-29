@@ -43,7 +43,7 @@ function kill(e){if(e.dead)return;e.dead=1;if(R.shared&&N.SH)N.SH.onKill(e);if(e
  if(e.beh==="split"&&!e.small){spawn("mini",e.x-6,e.y);spawn("mini",e.x+6,e.y)}
  if(e.mod==="gemelo"){var a=spawn(e.t,e.x-6,e.y),b=spawn(e.t,e.x+6,e.y);[a,b].forEach(function(q){if(q){q.hp=q.max=e.max*.35;q.small=1;q.sc=.75}})}
  if(e.mod==="explosivo")tele({k:"circle",x:e.x,y:e.y,r:30,d:.55,fn:function(z){boom(z.x,z.y,30,14,true)}});
- if(e.beh==="balloon")radial(e.x,e.y,8,70,5,"#ff4fd8")}
+ /* globos y focos: menos balas, y casi ninguna si la pantalla ya está llena de ellas */if(e.beh==="balloon"){var nb=R.EB.length>90?0:R.EB.length>45?3:e.t==="foco"?5:6;if(nb)radial(e.x,e.y,nb,62,5,"#ff4fd8",Math.random()*6)}}
 /* ---------- daño al héroe ---------- */
 function hurt(d,src){var P=R.P;if(R.shared&&src&&src._tgG&&Math.abs(src.x-P.x)+Math.abs(src.y-P.y)>(src.r||10)+44)return;if(P.inv>0||R.won||R.over||(N.DEV&&N.DEV.god)||(N.ANIM&&N.ANIM.safe()))return;if((P.id==="brinco"&&Math.random()<.15)||(R.tk&&R.tk.dodge&&Math.random()<R.tk.dodge)){P.inv=.4;R.TX.push({x:P.x,y:P.y-30,v:"ESQUIVE!",t:.8,c:"#3dff7a"});return}if(P.nitro>0&&src&&src.t){return}if(P.shield){P.shield=0;P.shT=20;P.inv=.6;SFX.play("aviso");burst(P.x,P.y-16,"#5fe1d0",12);return}
  d=Math.max(1,d*dk("dmg")*(1+(R.shared?.05:.03)*(R.pl-1))*(N.DIF?N.DIF.dmg():1+.05*R.t/60)-(P.pas.arm||0)-(R.tk&&R.tk.arm||0));P.hp-=d;P.inv=.7;N.AI.hurt(src);N.SEC.hurt(d);if(N.dbgDmg){var dkey=src&&src.t?(src.elite?"élite":src.boss?"jefe":src.t):(typeof src==="string"?src:"otro");N.dbgDmg[dkey]=(N.dbgDmg[dkey]||0)+Math.round(d)}R.dmgEarly+=R.t<180?d:0;if(R.boss)R.bossNoDmg=false;SFX.play("dano");shake(3);R.flash=.12;N.X.vib(d>20?70:35);N.X.adaptHurt(R,d);

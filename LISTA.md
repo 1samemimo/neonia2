@@ -1,25 +1,22 @@
-# NEONIA · en qué va (28 dic 2026, 22:00)
+# NEONIA · en qué va (29 dic 2026, 14:50)
 
-La página que se juega está en la rama `main` (versión 47). Esta rama (`taller`) guarda el código en curso para poder seguir desde cualquier lado.
+La página que se juega está en la rama `main` (versión 51). Esta rama (`taller`) guarda el código en curso para poder seguir desde cualquier lado.
 
 - `juego/` módulos del juego. Se arma con `python3 build_web.py`; el orden de los módulos está en `build2.py`. Guía general: `CLAUDE.md`.
 - `jefes/` taller de dibujo de los jefes grandes. `hornea.py <jefe>` escribe las hojas en `arte/`; el jefe entra al juego cuando su nombre está en `arte/listos.json`.
-- `bichos/` taller de los enemigos nuevos. `motor_b.js` y `comun_b.js` son los pinceles; `barrio.js` trae los primeros; `tb.py` saca la hoja para revisarlos.
+- `bichos/` taller de los enemigos. `motor_b.js` y `comun_b.js` son los pinceles; `barrio.js`, `calle.js`, `metro.js` y `fiesta.js` traen los 55. `hornea_b.py` y luego `junta_b.py` arman `arte/bichos.webp`.
 - `balance/` simulador de partidas y banco de armas (`bal2.py`, `indice.py`).
 - `menu/` robots que revisan el menú, los héroes y las capturas.
-- `pruebas/` partidas de prueba automáticas.
+- `pruebas/` partidas de prueba automáticas (`ronda.sh` corre todo).
 
 ## Ya quedó
-Menú nuevo, Cartelera, 28 armas de la casa, compañeros redibujados, parche 1.4 y seis jefes en el modelo grande: Bache, Piñatota, Antenón, Badbuncio, Mia y Saúl.
+Menú nuevo, Cartelera, 28 armas de la casa, compañeros redibujados, parche 1.4, **los 55 enemigos redibujados** y nueve jefes en el modelo grande: Bache, Piñatota, Antenón, Gusano Tren, Virus Rey, Rueda Loca, Badbuncio, Mia y Saúl. Las escenas de entrada rematan con el modelo nuevo.
 
 ## Orden de trabajo
-1. Jefes que faltan en el modelo grande. En dibujo: Gusano Tren, Virus Rey y Rueda Loca. Siguen: Catrina, Enmascarado, Tortilladora, Ajolote, Árbitro, Serpiente, Dra. Cuarentena, Apagón y NEONIA.EXE.
-2. Enemigos con el mismo modelo, zona por zona. Listos en el taller: Bitito, Veloz y Gelatín. Falta conectarlos al juego.
+1. Reglas del lugar: cada zona con su propia mecánica (`g_reglas.js`; el arte ya está en `g_reglas_arte.js`).
+2. Jefes que faltan en el modelo grande. En dibujo: Catrina. Siguen: Enmascarado, Tortilladora, Ajolote, Árbitro, Serpiente, Dra. Cuarentena, Apagón y NEONIA.EXE.
 3. Minijefes, élites y jefes de temporada.
-4. Motor de animación: pasar de un movimiento a otro sin brinco, arranque, freno y vuelta, barridos y cámara de cinemáticas. Después, revisar todas las cinemáticas con los modelos nuevos.
-5. Balance de las zonas 10 y 13.
-6. Fluidez en celular y cacería de errores.
-7. Ficha y calificación de cada nivel; mejorar los más flojos.
-8. Historia, niveles nuevos y final de verdad.
-9. Equipo que se gana venciendo jefes.
-10. Voces, cuando haya créditos. Tráiler y página de presentación.
+4. Balance por zona (Panteón está demasiado duro; las tres primeras, fáciles).
+5. Optimización y cacería de errores.
+6. Cuaderno de niveles con ficha de 18 puntos.
+7. Historia y niveles nuevos (`BIBLIA.md`).

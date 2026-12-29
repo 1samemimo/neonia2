@@ -1,6 +1,6 @@
 {
- "v": "1.4",
- "fecha": "28 dic 2026",
+ "v": "1.5",
+ "fecha": "29 dic 2026",
  "armas": {
   "error": {
    "dmg": [
@@ -494,33 +494,112 @@
    "dmg": 0.88
   }
  },
- "bichos": {},
+ "bichos": {
+  "jaguarcito": {
+   "dmg": 0.8
+  },
+  "calaverita": {
+   "dmg": 0.9
+  },
+  "chispa": {
+   "dmg": 0.88
+  }
+ },
  "jefes": {
   "antivirus": {
    "hp": 0.88
+  },
+  "serpiente": {
+   "hp": 0.9
   }
  },
  "zonas": {
   "nube": {
-   "hp": 1.07
+   "hp": 1.14,
+   "ritmo": 1.04
   },
   "feria": {
    "hp": 1.12
   },
   "panteon": {
-   "hp": 0.93
+   "hp": 1.0
   },
   "xochimilco": {
-   "hp": 0.93
+   "hp": 0.86,
+   "ritmo": 0.96
   },
   "saul": {
    "hp": 0.88
   },
   "cine": {
    "hp": 0.93
+  },
+  "barrio": {
+   "hp": 1.06
+  },
+  "tianguis": {
+   "hp": 1.1,
+   "ritmo": 1.04
+  },
+  "azoteas": {
+   "hp": 1.12,
+   "ritmo": 1.05
+  },
+  "metro": {
+   "hp": 1.04,
+   "ritmo": 1.02
+  },
+  "estadio": {
+   "hp": 0.96
+  },
+  "piramide": {
+   "hp": 0.74,
+   "ritmo": 0.8
+  },
+  "laboratorio": {
+   "hp": 0.93,
+   "ritmo": 0.97
+  },
+  "planta": {
+   "hp": 0.86,
+   "ritmo": 0.93
+  },
+  "nucleo": {
+   "hp": 0.88,
+   "ritmo": 0.95
   }
  },
  "notas": [
+  [
+   "ajuste",
+   "La subida es más pareja",
+   "Jugamos las 15 zonas con el robot de pruebas. Las cinco primeras aprietan más; Xochimilco, Pirámide, Planta y Núcleo ya no son un muro."
+  ],
+  [
+   "baja",
+   "Foco y Globo",
+   "Al tronar sueltan menos balas, y casi ninguna si la pantalla ya está llena."
+  ],
+  [
+   "ajuste",
+   "El mismo golpe no se ensaña",
+   "Si un reto de jefe o una trampa te pega varias veces seguidas, la tercera duele menos y las demás solo raspan. Así da tiempo de entenderla."
+  ],
+  [
+   "baja",
+   "El vals de la Catrina",
+   "Perder el paso duele, pero ya no decide la pelea."
+  ],
+  [
+   "baja",
+   "Jaguarcito, Calaverita y Chispa",
+   "Eran los que más partidas acababan en los últimos lugares. Pegan un poco menos."
+  ],
+  [
+   "baja",
+   "El sol de la Serpiente",
+   "Quema menos y te da chance de llegar a la sombra."
+  ],
   [
    "ajuste",
    "Armas de la casa",
@@ -540,26 +619,6 @@
    "sube",
    "Vitrina",
    "Mejora en niveles altos."
-  ],
-  [
-   "sube",
-   "Ida y vuelta",
-   "Más daño a partir de nivel 8."
-  ],
-  [
-   "baja",
-   "El perro azul",
-   "Hacía el doble que cualquier otra. Sigue siendo buena, ya no juega sola."
-  ],
-  [
-   "baja",
-   "Tragamonedas",
-   "Los premios se emparejaron con el resto."
-  ],
-  [
-   "ajuste",
-   "Estela nitro",
-   "Quema mejor a la horda. A los jefes ya no se les encima toda la lumbre al mismo tiempo."
   ]
  ]
 }
