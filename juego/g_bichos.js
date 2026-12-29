@@ -20,14 +20,14 @@ function giro(r,g,b,gr){var M=mx(r,g,b),m=mn(r,g,b),d=M-m,h=0,s,v=M;if(d<14)retu
 /* al doble sin cuadros gordos: cada esquina se decide con sus vecinas (Scale2x), así un gigante se ve dibujado a su tamaño */
 function doble(c){var w=c.width,h=c.height,s=new Uint32Array(c.getContext("2d").getImageData(0,0,w,h).data.buffer),o=document.createElement("canvas");o.width=w*2;o.height=h*2;var g=o.getContext("2d"),I=g.createImageData(w*2,h*2),d=new Uint32Array(I.data.buffer),x,y;
  for(y=0;y<h;y++)for(x=0;x<w;x++){var i=y*w+x,p=s[i],a=y?s[i-w]:0,b=x<w-1?s[i+1]:0,l=x?s[i-1]:0,e=y<h-1?s[i+w]:0,q=(y*2)*w*2+x*2;d[q]=l===a&&l!==e&&a!==b?a:p;d[q+1]=a===b&&a!==l&&b!==e?b:p;d[q+w*2]=e===l&&e!==b&&l!==a?l:p;d[q+w*2+1]=b===e&&b!==a&&e!==l?e:p}g.putImageData(I,0,0);return o}
-function orilla(c,col,n){var o=document.createElement("canvas"),z=n+1;o.width=c.width+z*2;o.height=c.height+z*2;var g=o.getContext("2d"),t=PX.flash(c,col),x,y;for(x=-n;x<=n;x++)for(y=-n;y<=n;y++)if(x||y)g.drawImage(t,z+x,z+y);g.drawImage(c,z,z);o._z=z;return o}
+function orilla(c,col,n){var o=document.createElement("canvas"),z=n+1;o.width=c.width+z*2;o.height=c.height+z*2;var g=o.getContext("2d"),t=PX.flash(c,col),x,y;for(x=-n;x<=n;x++)for(y=-n;y<=n;y++)if(x||y)g.drawImage(t,z+x,z+y);g.drawImage(c,z,z);t.width=0;o._z=z;return o}
 var NF=0;
 /* cuadro terminado: base → versión → rareza. Con caché en AE.fr */
-BI.crea=function(id,k,mod,ver){var D=DAT[id],q=D.L[k],c=corta(id,k),z=0;if(ver===2)vira(c,55);else if(ver===3)vira(c,110);var o=c;c=AE.tono(o,ver>=3?AE.TN[2]:ver===2?AE.TN[1]:AE.TN[0]);pon(c,D,q);
- if(mod){var M=EN.MODS[mod],col=M?M[1]:"#ffffff";if(mod==="gigante"){var c2=doble(c);c2._bw=D.bw*2;c2._bh=D.bh*2;c2._fijo=c._fijo;c2._dy=D.m[2]*2-3;c=c2}o=orilla(c,col,mod==="blindado"?2:1);z=o._z;o._dy=(c._dy||0)+z;o._bw=c._bw;o._bh=c._bh;o._fijo=c._fijo;var g=o.getContext("2d");
+BI.crea=function(id,k,mod,ver){var D=DAT[id],q=D.L[k],c=corta(id,k),z=0;if(ver===2)vira(c,55);else if(ver===3)vira(c,110);var o=c;c=AE.tono(o,ver>=3?AE.TN[2]:ver===2?AE.TN[1]:AE.TN[0]);pon(c,D,q);o.width=0;/* lienzos de paso: se sueltan al momento, el teléfono no espera a que se junten */
+ if(mod){var M=EN.MODS[mod],col=M?M[1]:"#ffffff";if(mod==="gigante"){var c2=doble(c);var c1=c;c2._bw=D.bw*2;c2._bh=D.bh*2;c2._fijo=c._fijo;c2._dy=D.m[2]*2-3;c1.width=0;c=c2}o=orilla(c,col,mod==="blindado"?2:1);z=o._z;o._dy=(c._dy||0)+z;o._bw=c._bw;o._bh=c._bh;o._fijo=c._fijo;var g=o.getContext("2d");
   if(mod==="dorado"){g.globalAlpha=.36;g.drawImage(PX.flash(c,"#ffd23c"),z,z);g.globalAlpha=1}
   if(mod==="veloz"){g.fillStyle=col;var y0=o.height-D.m[2]-z;for(var i=0;i<3;i++)g.fillRect(rd(o.width/2-D.bw/2-7-i%2*3),rd(y0-D.bh*(.25+i*.22)),5+i%2*3,1)}
-  c=o}
+  c.width=0;c=o}
  c._bi=1;c._ak="bi"+(++NF);BI.n++;return c};
 /* índice para quien pide «cuadro 0 a 14» a la antigua (menús, avisos) */
 BI.de=function(id,ix){var o=OF[id],s,f;if(ix>=100)ix-=100;if(ix<6){s="run";f=ix*o.run[1]/6}else if(ix<9){s=o.tele?"tele":o.ata?"ata":"run";f=ix-6}else{s=o.go?"go":o.ata?"ata":"run";f=ix-9}var q=o[s];return q[0]+F(f)%q[1]};

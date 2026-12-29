@@ -60,7 +60,7 @@ function boom(x,y,r,dmg,hurtsPlayer){burst(x,y,"#ff9a4d",18);ring(x,y,r,"#ff9a4d
 function radial(x,y,n,spd,dmg,col,off){for(var i=0;i<n;i++){var a=i/n*TAU+(off||0);R.EB.push({x:x,y:y,vx:Math.cos(a)*spd,vy:Math.sin(a)*spd,r:3,dmg:dmg,t:4,c:col||"#ff4fd8"})}}
 function shoot(e,spd,dmg,col){var dx=R.P.x-e.x,dy=R.P.y-8-e.y+e.h*.4,l=Math.hypot(dx,dy)||1;R.EB.push({x:e.x,y:e.y-e.h*.4,vx:dx/l*spd,vy:dy/l*spd,r:3,dmg:dmg,t:4,c:col||"#d6ff3d"})}
 /* ---------- recoger ---------- */
-function drop(k,x,y,v){var mp=R.map;if(mp&&!mp.free(x,y)){var q=mp.near(x,y);x=q[0]+(Math.random()-.5)*6;y=q[1]+(Math.random()-.5)*6}if(k==="gem"&&R.G.length>420){var g0=R.G[0];if(g0.k==="gem"){g0.v+=v;return}}R.G.push({k:k,x:x,y:y,v:v||1,t:0,fly:0})}
+function drop(k,x,y,v){if(!(x===x&&y===y)||x==null||y==null){x=R.P.x;y=R.P.y+18}var mp=R.map;if(mp&&!mp.free(x,y)){var q=mp.near(x,y);x=q[0]+(Math.random()-.5)*6;y=q[1]+(Math.random()-.5)*6}if(k==="gem"&&R.G.length>420){var g0=R.G[0];if(g0.k==="gem"){g0.v+=v;return}}R.G.push({k:k,x:x,y:y,v:v||1,t:0,fly:0})}
 function collect(gm){var P=R.P;if(gm.k==="gem"){var xg=gm.v*(1+.05*(R.clasif?0:N.S.up.xp||0))*(P.id==="pixa"?1.1:1)*(R.xpB&&R.t<120?1.5:1)*(R.xpAI||1)*(R.lot&&R.lot.xp||1);P.xp+=xg;R.xpTot=(R.xpTot||0)+xg;var gc=R.gemT>R.t-.45?(R.gemC=(R.gemC||0)+1):(R.gemC=0);R.gemT=R.t;SFX.play("gema",{gap:.03,var:.02,pitch:1+Math.min(gc,30)*.028})}
  else if(N.SEC.collect(gm)){}
  else if(gm.k==="heart"){N.SEC.heart();P.hp=Math.min(P.max,P.hp+(P.id==="lupe"?40:20)*Math.max(.4,R.rk.heal));SFX.play("curar");burst(P.x,P.y-16,"#ff8fc0",8)}
@@ -303,7 +303,7 @@ function enemies(dt){var mp=R.map,P=R.P,i,e,tgx=P.decoy?P.decoy.x:P.x,tgy=P.deco
    case"burrow":if(e.under){if(e.st==="tele"){if(e.tt<=0){e.under=0;e.st="";e.tt=2.6;spark(e.x,e.y,"#8a7a6a",10);if(d<13)hurt(e.dmg,e)}}else{e.x+=ux*sp*.8*dt;e.y+=uy*sp*.8*dt;if(d<24&&e.tt<=0){e.st="tele";e.tt=.55}}}else if(e.tt<=0){e.under=1;e.tt=1.8}break;
    case"slasher":if(d>38){e.x+=ux*sp*dt;e.y+=uy*sp*dt}if(e.tt<=0){if(e.st==="tele"){e.st="";e.tt=2.2;ring(e.x,e.y-8,44,"#9b5cff",.2);if(d<46)hurt(e.dmg,e)}else if(d<50){e.st="tele";e.tt=.6}}break;
    case"treasure":e.x-=ux*sp*dt;e.y-=uy*sp*dt;e.life=e.life==null?15:e.life;break;
-   case"sapper":e.x+=ux*sp*dt;e.y+=uy*sp*dt;for(var gi=R.G.length-1;gi>=0;gi--){var gg=R.G[gi];if(gg.k!=="gem"||gg.fly)continue;var gx=e.x-gg.x,gy=e.y-gg.y,gd=Math.hypot(gx,gy);if(gd<80){gg.x+=gx/gd*60*dt;gg.y+=gy/gd*60*dt;if(gd<8)R.G.splice(gi,1)}}break;
+   case"sapper":e.x+=ux*sp*dt;e.y+=uy*sp*dt;for(var gi=R.G.length-1;gi>=0;gi--){var gg=R.G[gi];if(gg.k!=="gem"||gg.fly)continue;var gx=e.x-gg.x,gy=e.y-gg.y,gd=Math.hypot(gx,gy);if(gd<80){if(gd>1){gg.x+=gx/gd*60*dt;gg.y+=gy/gd*60*dt}if(gd<8)R.G.splice(gi,1)}}break;
    case"bouncer":if(!e.vx){e.vx=(Math.random()<.5?-1:1)*sp;e.vy=(Math.random()<.5?-1:1)*sp}e.x+=e.vx*dt;e.y+=e.vy*dt;if(e.x<R.cam.x+8||e.x>R.cam.x+N.LW-8)e.vx*=-1;if(e.y<R.cam.y+16||e.y>R.cam.y+N.LH-4)e.vy*=-1;break;
    case"ambush":if(e.st==="go"){e.x+=ux*sp*2.2*dt;e.y+=uy*sp*2.2*dt;if(e.tt<=0)e.st=""}else if(e.st==="tele"){if(e.tt<=0){e.st="go";e.tt=2}}else if(d<46){e.st="tele";e.tt=.35}break;
    case"balloon":e.x+=ux*sp*dt;e.y+=uy*sp*dt;if(d<22){e.st="tele";if(e.tt<=0&&!e.pop){e.pop=1;e.tt=.5}else if(e.pop&&e.tt<=0)kill(e)}break;
@@ -318,7 +318,7 @@ function enemies(dt){var mp=R.map,P=R.P,i,e,tgx=P.decoy?P.decoy.x:P.x,tgy=P.deco
    case"turret":e.sa=(e.sa||0)+dt*2;if(e.tt<=0){e.tt=.28;var ta=e.sa;R.EB.push({x:e.x,y:e.y-10,vx:Math.cos(ta)*55,vy:Math.sin(ta)*55,r:2.5,dmg:5,t:4,c:pick(["#ff4fd8","#ffd23c","#2cf5ff","#3dff7a"])})}break;
    default:e.x+=ux*sp*dt;e.y+=uy*sp*dt}
   if(e.elite&&!e.boss&&!e.mini)N.BOSS.elite(e,dt);
-  if(e.mod==="magnetico")R.G.forEach(function(gm){if(gm.k==="gem"&&!gm.fly){var mx=e.x-gm.x,my=e.y-gm.y,md=Math.hypot(mx,my);if(md<70){gm.x+=mx/md*40*dt;gm.y+=my/md*40*dt}}});
+  if(e.mod==="magnetico")R.G.forEach(function(gm){if(gm.k==="gem"&&!gm.fly){var mx=e.x-gm.x,my=e.y-gm.y,md=Math.hypot(mx,my);if(md<70&&md>1){/* encima del imán ya no se jala: 0/0 dejaba la gema sin lugar y congelaba el juego */gm.x+=mx/md*40*dt;gm.y+=my/md*40*dt}}});
   if(e.mod==="dorado"){e.x-=ux*sp*.8*dt;e.y-=uy*sp*.8*dt}
   /* empuje y separación */
   e.x+=e.kx*dt;e.y+=e.ky*dt;e.kx*=Math.pow(.0005,dt);e.ky*=Math.pow(.0005,dt);

@@ -2,6 +2,9 @@
 (function(N){"use strict";
 var VER="29 dic 2026, tarde",U=N.UI,h=U.h,btn=U.btn;N.NOV=VER;
 var LIST=[
+["🛟","Ya no se congela","Encontramos por qué a veces la partida se quedaba pasmada: una gema que caía justo encima de un bug magnético. Quedó arreglado. Y si algún día otra cosa falla, el juego se limpia solo y sigue; si de plano no puede, guarda tu avance y te deja volver al menú."],
+["🎬","Los del Cine y los del Volcán, redibujados","Dieciocho más: el palomito que aguanta la respiración para no tronar, la butaca que abre un ojo para espiarte, el extra con sus seis trajes y su muerte larguísima, el cenizo con recogedor de sombrero, el sismito con los nervios de punta y el goyito con sarape."],
+["🔋","Más ligero para el teléfono","El juego suelta los dibujos que ya no usa. Las partidas largas y varias seguidas pesan menos."],
 ["🤼","El Enmascarado Bug, a tres caídas","Entra trepado en el poste y te señala. En la segunda caída se le rompe el traje y pelea a ras de lona. En la tercera se le parte la máscara, se suelta la melena y se avienta de plancha con cuatro brazos. Dibujado de nuevo, cuadro por cuadro."],
 ["🎡","Cada zona tiene sus mañas","Las 15 zonas ya se juegan distinto. En el Barrio los baches tienen hambre: haz que los bugs caigan y te pagan. En el Tianguis jalas un mecate y les cae el toldo. En las Azoteas sopla el ventarrón y puedes volar con un papalote. En la Arena rebotas en las cuerdas, en el Estadio aplastas bugs a balonazos, en la Planta los encierras con cables y en la Feria todo se paga con boletos. Las demás, descúbrelas tú. En equipo las activa cualquiera."],
 ["🎺","Súbete a la chalupa","En Xochimilco los mariachis te siguen por el canal. Empuja desde la orilla, súbete y manéjala tú: atacas más rápido, los bugs se ponen a bailar y llegas a chinampas que caminando quedan lejos. La tanda dura nueve segundos."],
