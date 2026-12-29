@@ -363,7 +363,7 @@ function arm2(s,o,a,C,b,ik){var w=C.aw||[2.2,1.9,1.7];(C.arm||[]).slice().revers
   s.cap(o[0]-nx*w[0]*.25,o[1]-ny*w[0]*.25-.4,a.e[0]-nx*w[1]*.35-dx/L*1.4,a.e[1]-ny*w[1]*.35-dy/L*1.4,th,MA,PX.flat(3),oo);
   s.cap(a.e[0]+nx*w[1]*.9,a.e[1]+ny*w[1]*.9,a.e[0]-nx*.1,a.e[1]-ny*.1,th,MA,PX.flat(0),oo)}
  s.ell(a.h[0]+a.d[0]*.9,a.h[1]+a.d[1]*.9,1.6,1.5,C.hand,sph(a.h[0]-.2,a.h[1]-.3,2,2,.1+b),{ink:ik});if(b>-.2)s.cap(a.h[0]+a.d[0]*1.7,a.h[1]+a.d[1]*1.7+.3,a.h[0]+a.d[0]*2.1,a.h[1]+a.d[1]*2.1+.3,.5,C.hand,PX.flat(1),{on:1,ink:ik})}
-function stripFrame(id,an,f,big){var C=ST[id],pc=pieces(id,big);if(!pc)return null;var W=pc.W,out=mk(W,W),g=out.getContext("2d"),p=C.pose(an,f),s=sheet(big),k=s.sc,hx=C.hip[0],hy=C.hip[1],J={p:p},dy=0,dx=(p.x||0);
+function stripFrame(id,an,f,big){var C=ST[id],pc=pieces(id,big);if(!pc)return null;var W=pc.W,out=mk(W,W),g=out.getContext("2d"),p=posa(C,an,f),s=sheet(big),k=s.sc,hx=C.hip[0],hy=C.hip[1],J={p:p},dy=0,dx=(p.x||0);
  if(p.n){var A=footLow(0,0,p.n),B=footLow(0,0,p.f);dy=G-Math.max(A.low,B.low+1.2)-(p.air||0)-hy}dy+=(p.y||0);
  var Dx=Math.round(dx*k),Dy=Math.round(dy*k);dx=Dx/k;dy=Dy/k;var ln=Math.tan((p.lean||0)*RD),HY=(hy+s.oy)*k;
  function sh(i){return ln?Math.round(Math.max(0,HY-i)*ln):0}
@@ -627,19 +627,25 @@ var ENT={i:1,puff:1,cloud:1,rain:1,claw:1,wave:1,spray:1,cur:0,hol:1,bolt:1,dash
 function suave(C){if(C.sv)return;C.sv=1;var o=C.pose;C.pose0=o;C.pose=function(an,f){var a=Math.floor(f),t=f-a;if(!t)return o.call(C,an,a);var n=NF[an]||8,A=o.call(C,an,a),B=o.call(C,an,an==="idle"||an==="run"?(a+1)%n:Math.min(n-1,a+1)),q={},k;for(k in A)q[k]=ENT[k]||typeof A[k]==="string"?(t<.5?A[k]:B[k]):mez(A[k],B[k],t);for(k in B)if(!(k in q)&&t>=.5)q[k]=B[k];if(typeof A.ph==="number"&&typeof B.ph==="number"){var d=B.ph-A.ph;if(an==="idle"||an==="run")d-=Math.round(d);q.ph=A.ph+d*t}return q}}
 /* un aspecto con f:"traje" es de un solo héroe y trae su propia figura */
 AH.deTraje=function(id,sk){var K=sk&&N.SKINS&&N.SKINS[sk];return K&&K.f==="traje"&&K.h===id?K.tr:null};
-AH.raw=function(id,an,f,big,tr){if(tr){var nt=id+"#"+tr;if(ST[nt]){suave(ST[nt]);var cz0=stripFrame(nt,an,an==="run"&&id==="nova"?f*1.5:f,big);return cz0&&ST[nt].post?ST[nt].post(cz0,an,f,big):cz0}}if(ST[id])suave(ST[id]);else if(AH.H[id]&&AH.H[id].pose&&!AH.H[id].pet)suave(AH.H[id]);if(id==="nova"&&an==="run"){var sv=N.SPR_BIG;N.SPR_BIG=big?1:0;try{var nv=oldF("nova","run",f,0)}finally{N.SPR_BIG=sv}return nv&&nv.width===(big?72:48)?nv:null}if(ST[id]){var cz=stripFrame(id,an,f,big);return cz&&ST[id].post?ST[id].post(cz,an,f,big):cz}var C=AH.H[id];if(!C)return null;if(C.pet){if(!C.pal)return null;var q=new PX.S(40,40,C.pal),pq=C.pose(an,Math.floor(f)),dt=tr&&AH.mascota&&AH.mascota[id+"#"+tr];if(dt&&dt.antes)dt.antes(q,pq,an);C.draw(q,pq);if(dt&&dt.despues)dt.despues(q,pq,an);return q.render()}var s=sheet(big),dm=tr&&AH.mascota&&AH.mascota[id+"#"+tr],ps=C.pose(an,f);if(dm){if(dm.antes){C.draw(sheet(big),ps,an,f);dm.antes(s,ps,an)}C.draw(s,ps,an,f);dm.despues(s,ps,an)}else C.draw(s,ps,an,f);var cv=render(s);return C.post?C.post(cv,an,f,big):cv};
+AH.raw=function(id,an,f,big,tr){if(tr){var nt=id+"#"+tr;if(ST[nt]){suave(ST[nt]);var cz0=stripFrame(nt,an,an==="run"&&id==="nova"?f*1.5:f,big);return cz0&&ST[nt].post?ST[nt].post(cz0,an,f,big):cz0}}if(ST[id])suave(ST[id]);else if(AH.H[id]&&AH.H[id].pose&&!AH.H[id].pet)suave(AH.H[id]);if(id==="nova"&&an==="run"){var sv=N.SPR_BIG;N.SPR_BIG=big?1:0;try{var nv=oldF("nova","run",f,0)}finally{N.SPR_BIG=sv}return nv&&nv.width===(big?72:48)?nv:null}if(ST[id]){var cz=stripFrame(id,an,f,big);return cz&&ST[id].post?ST[id].post(cz,an,f,big):cz}var C=AH.H[id];if(!C)return null;if(C.pet){if(!C.pal)return null;var q=new PX.S(40,40,C.pal),pq=C.pose(an,Math.floor(f)),dt=tr&&AH.mascota&&AH.mascota[id+"#"+tr];if(dt&&dt.antes)dt.antes(q,pq,an);C.draw(q,pq);if(dt&&dt.despues)dt.despues(q,pq,an);return q.render()}var s=sheet(big),dm=tr&&AH.mascota&&AH.mascota[id+"#"+tr],ps=posa(C,an,f);if(dm){if(dm.antes){C.draw(sheet(big),ps,an,f);dm.antes(s,ps,an)}C.draw(s,ps,an,f);dm.despues(s,ps,an)}else C.draw(s,ps,an,f);var cv=render(s);return C.post?C.post(cv,an,f,big):cv};
+/* arranque, freno y vuelta: los cuadros que faltaban entre quieto y corriendo. Salen de los mismos huesos de cada héroe (piernas, brazos, inclinación y pelo que llega tarde) */
+var PT={arr:[{lean:-7,x:-1.2,sq:.9,n:[-14,30,4],f:[16,36,14],an:[34,56],af:[-26,70],hd:[-.6,.5],lag:[.8,.3],sp:-.1},{lean:19,x:.6,sq:.2,n:[-40,58,8],f:[42,8,26],an:[44,70],af:[-46,82],hd:[.7,0],lag:[-1.3,-.3],sp:.5},{lean:15,x:.4,sq:0,n:[-30,34,0],f:[34,30,22],an:[20,72],af:[-24,84],hd:[.3,.2],lag:[-1.2,.5],sp:.8}],
+ fre:[{lean:-12,x:1,sq:.3,n:[-42,6,-20],f:[2,40,12],an:[-46,30],af:[52,40],hd:[.9,.1],lag:[1.2,-.2],sp:-.5,ey:"f",mo:"t"},{lean:-17,x:1.6,sq:.9,n:[-46,12,-22],f:[-2,56,14],an:[-60,26],af:[60,34],hd:[.7,.6],lag:[1.4,.5],sp:-.6,ey:"f",mo:"t"},{lean:-8,x:.8,sq:.6,n:[-30,14,-8],f:[8,38,8],an:[-40,30],af:[40,40],hd:[.2,.5],lag:[.7,.6],sp:-.3},{lean:4,x:.2,sq:.3,n:[-14,8,0],f:[16,20,0],an:[-6,24],af:[16,28],hd:[-.4,.2],lag:[-.8,0],sp:.15},{lean:1,x:0,sq:.1,n:[-10,4,0],f:[17,16,0],an:[-10,18],af:[12,22],hd:[0,0],lag:[-.3,0],sp:.05}],
+ vue:[{lean:17,x:-1.8,sq:.7,n:[28,16,20],f:[46,18,28],an:[-52,36],af:[44,44],hd:[-.7,.4],lag:[-1.2,.2],sp:.3,ey:"f",mo:"t"},{lean:21,x:-.6,sq:.8,n:[-18,54,6],f:[48,14,28],an:[-20,62],af:[10,70],hd:[.5,.4],lag:[-1.4,.4],sp:.6},{lean:17,x:.4,sq:.1,n:[-40,52,6],f:[40,16,26],an:[40,72],af:[-44,82],hd:[.5,0],lag:[-1.2,.2],sp:.8}]};
+function trans(C,an,f){var b=C.pose("hit",0),q=PT[an][Math.max(0,Math.min(PT[an].length-1,Math.floor(f)))],p={},k;for(k in b)p[k]=b[k]&&b[k].slice?b[k].slice():b[k];for(k in q)if((k!=="an"&&k!=="af")||b[k])p[k]=q[k].slice?q[k].slice():q[k];p.k=an;p.i=f;p.ey=q.ey||"o";p.mo=q.mo||"s";p.ph=an==="fre"?.4+f*.1:f*.2;p.y=0;p.air=0;p.tool=null;return p}
+function posa(C,an,f){return PT[an]?trans(C,an,f):C.pose(an,f)}
 /* líneas de tiempo con intermedios: anticipación sostenida, golpe en un cuadro, estela y recobro suave */
-var TL={idle:{n:32,cyc:3.2,m:[0,.5,1,1.5,2,2.5,3,3.5,4,4.5,5,5.5,5.5,7,7,7.5,0,.5,1,1.5,2,2.5,3,3.5,4,4.5,5,5.5,6,6,7,7.5]},run:{n:12,cyc:.6},trot:{n:8,cyc:.5},atk:{n:14,cyc:.7,m:[0,0,.25,1,1.5,2,2,2.25,2.5,3,3.25,3.5,4,4]},spc:{n:18,cyc:.7875,m:[0,0,.25,.5,1,1.5,2,2.5,3,3,3,3.5,4,4,4.25,4.5,5,5]},hit:{n:4,cyc:.24,m:[0,0,.5,1]}};
+var TL={idle:{n:32,cyc:3.2,m:[0,.5,1,1.5,2,2.5,3,3.5,4,4.5,5,5.5,5.5,7,7,7.5,0,.5,1,1.5,2,2.5,3,3.5,4,4.5,5,5.5,6,6,7,7.5]},run:{n:12,cyc:.6},trot:{n:8,cyc:.5},atk:{n:14,cyc:.7,m:[0,0,.25,1,1.5,2,2,2.25,2.5,3,3.25,3.5,4,4]},spc:{n:18,cyc:.7875,m:[0,0,.25,.5,1,1.5,2,2.5,3,3,3,3.5,4,4,4.25,4.5,5,5]},hit:{n:4,cyc:.24,m:[0,0,.5,1]},arr:{n:3,cyc:.165},fre:{n:6,cyc:.32,m:[0,1,1,2,3,4]},vue:{n:3,cyc:.18}};
 var FL={idle:[0,.5,1,1.5,2,2.5,3,3.5,4,4.5,5,5.5,6,7,7.5],atk:[0,.25,1,1.5,2,2.25,2.5,3,3.25,3.5,4],spc:[0,.25,.5,1,1.5,2,2.5,3,3.5,4,4.25,4.5,5],hit:[0,.5,1]};
-var TN={n:8,cyc:.62},NF={idle:8,run:12,atk:5,spc:6,hit:2},CA={},tok="";
+var TN={n:8,cyc:.62},NF={idle:8,run:12,atk:5,spc:6,hit:2,arr:3,fre:5,vue:3},CA={},tok="";
 function mine(id){return!!(ST[id]||AH.H[id])}
 AH.mine=mine;
 /* limpieza: ningún pixel suelto sin vecinos */
 function clean(cv){var W=cv.width,H=cv.height,g=cv.getContext("2d"),im=g.getImageData(0,0,W,H),d=im.data,hit=0;for(var y=0;y<H;y++)for(var x=0;x<W;x++){var i=(y*W+x)*4+3;if(!d[i])continue;var ok=0;for(var b=-1;b<2&&!ok;b++)for(var a=-1;a<2;a++){if(!a&&!b)continue;var X=x+a,Y=y+b;if(X>=0&&Y>=0&&X<W&&Y<H&&d[(Y*W+X)*4+3]){ok=1;break}}if(!ok){d[i]=0;hit=1}}if(hit)g.putImageData(im,0,0);return cv}
 N.sprHas=function(id){return mine(id)||(oldH?oldH(id):false)};
 /* el juego y el menú piden primero sprAnim y luego heroF: así se sabe que f ya viene en nuestra línea de tiempo */
-N.sprAnim=function(id,an){if(!mine(id))return oldA?oldA(id,an):null;var t=an==="run"&&id==="nova"?TN:an==="run"&&AH.H[id]&&AH.H[id].pet?TL.trot:TL[an]||TL.idle;tok=id+"|"+(TL[an]?an:"idle");return{n:t.n,cyc:t.cyc}};
-N.heroF=function(id,an,f,sk){if(!mine(id))return oldF.apply(this,arguments);if(!TL[an])an="idle";var own=tok===id+"|"+an,t=TL[an],n=an==="run"&&(id==="nova"||AH.H[id]&&AH.H[id].pet)?8:NF[an],i;tok="";f=+f||0;
+N.sprAnim=function(id,an){if(!mine(id))return oldA?oldA(id,an):null;if(PT[an]&&AH.H[id]&&AH.H[id].pet)an="run";var t=an==="run"&&id==="nova"?TN:an==="run"&&AH.H[id]&&AH.H[id].pet?TL.trot:TL[an]||TL.idle;tok=id+"|"+(TL[an]?an:"idle");return{n:t.n,cyc:t.cyc,uno:PT[an]?1:0}};
+N.heroF=function(id,an,f,sk){if(!mine(id))return oldF.apply(this,arguments);if(!TL[an])an="idle";if(PT[an]&&AH.H[id]&&AH.H[id].pet)an="run";var own=tok===id+"|"+an,t=TL[an],n=an==="run"&&(id==="nova"||AH.H[id]&&AH.H[id].pet)?8:NF[an],i;tok="";f=+f||0;
  var pt=!!(AH.H[id]&&AH.H[id].pet);if(own)i=t.m?t.m[((Math.floor(f)%t.n)+t.n)%t.n]:Math.floor(f);else if(an==="run"&&!N.SPR_BIG)/* llamadas viejas: ciclo de 6 (o medios cuadros) */i=Math.floor(f*n/6+1e-6);else i=Math.floor(f);
  if(pt)i=Math.floor(i);i=((i%n)+n)%n;if(sk==null)sk=N.S&&N.S.skin&&N.S.skin[id];sk=sk|0;return AH.get(id,an,i,sk)};
 /* cuadro exacto con caché propia: id|an|cuadro|aspecto|grande */
@@ -650,12 +656,19 @@ AH.get=function(id,an,i,sk){var big=N.SPR_BIG?1:0,k=id+"|"+an+"|"+i+"|"+sk+"|"+b
 /* en partida: el especial arranca en su primer cuadro, el héroe quieto ataca al ritmo de su arma y acusa los golpes */
 var WQ=null,WI="";
 /* prepara los cuadros del héroe poco a poco al empezar para que ninguno se dibuje por primera vez a media pelea */
-function warm(P){var sk=N.S&&N.S.skin&&N.S.skin[P.id]|0,k=P.id+"|"+sk;if(WI!==k){WI=k;WQ=[];["run","idle","atk","spc","hit"].forEach(function(an){if(FL[an]&&!(AH.H[P.id]&&AH.H[P.id].pet)){FL[an].forEach(function(i){WQ.push([an,i])});return}var n=an==="run"&&(id0(P.id))?8:NF[an];for(var i=0;i<n;i++)WQ.push([an,i])})}var q=WQ&&WQ.shift();if(q){AH.get(P.id,q[0],q[1],sk)}}
+function warm(P){var sk=N.S&&N.S.skin&&N.S.skin[P.id]|0,k=P.id+"|"+sk;if(WI!==k){WI=k;WQ=[];["run","idle","arr","fre","vue","atk","spc","hit"].forEach(function(an){if(PT[an]&&AH.H[P.id]&&AH.H[P.id].pet)return;if(FL[an]&&!(AH.H[P.id]&&AH.H[P.id].pet)){FL[an].forEach(function(i){WQ.push([an,i])});return}var n=an==="run"&&(id0(P.id))?8:NF[an];for(var i=0;i<n;i++)WQ.push([an,i])})}var q=WQ&&WQ.shift();if(q){AH.get(P.id,q[0],q[1],sk)}}
+/* polvo del derrapón: sale hacia donde ibas */
+function polvo(P,d,n){var R=N.R;if(!R||!R.FX||R.FX.length>240)return;for(var i=0;i<n;i++)R.FX.push({x:P.x+d*(3+i*1.6),y:P.y+1-(i%2),vx:d*(26+i*13),vy:-7-(i%3)*7,t:.2+i*.035,T:.36,c:i%2?"#b9a8d8":"#8d7ab4",g:26,sz:i<2?2:1})}
 function id0(id){return id==="nova"||!!(AH.H[id]&&AH.H[id].pet)}
 function tick(P,dt){if(!P||!mine(P.id))return;warm(P);if(P.down)return;var w=P.w&&P.w[0];
  P.ahHt=(P.ahHt||0)-dt;if(P.hp<P.ahHp-.01&&P.an!=="spc"&&P.ahHt<=0){P.an="hit";P.anT=.22;P.ahHt=.8}P.ahHp=P.hp;P.ahCd=(P.ahCd||0)-dt;
  if(P.an==="atk"&&P.moving){P.anT=0;P.an="run"}
  var wd=w&&N.WEAP&&N.WEAP[w.id];if(P.an==="idle"&&!P.moving&&w&&P.ahCd<=0&&(w.t==null||w.t<.15||wd&&!wd.cd)&&N.R&&N.R.E&&N.R.E.length){P.an="atk";P.anT=.68;P.ahCd=1.3}
+ /* arranca, frena y se voltea */
+ var mv=!!P.moving,fa=P.face<0?-1:1,su=P.an==="arr"||P.an==="fre"||P.an==="vue",li=su||P.an==="run"||P.an==="idle";if(!(AH.H[P.id]&&AH.H[P.id].pet)&&!(P.roll>0||P.dash>0||P.nitro>0||P.cloud>0||P.fly)&&!(N.S.opts&&N.S.opts.rm)&&li){
+  if(mv&&!P.ahMv){P.an="arr";P.anT=.16;P.f=0}else if(!mv&&P.ahMv&&P.ahRt>.2){P.an="fre";P.anT=.31;P.f=0;polvo(P,fa,5)}else if(mv&&P.ahFa&&fa!==P.ahFa&&P.ahRt>.16&&Math.abs(P.mx||0)>.3){P.an="vue";P.anT=.17;P.f=0;P.ahRt=0;polvo(P,-fa,4)}
+  else if(P.an==="fre"&&mv){P.an="run";P.anT=0}else if(!mv&&(P.an==="arr"||P.an==="vue")){P.an="idle";P.anT=0}}
+ P.ahRt=mv?(P.ahRt||0)+dt:0;P.ahMv=mv;P.ahFa=fa;
  if(P.an!==P.ahAn){if(P.an!=="run"&&P.an!=="idle")P.f=0;P.ahAn=P.an}}
 if(N.ANIM&&N.ANIM.look){var oL=N.ANIM.look;N.ANIM.look=function(P,dt){try{tick(P,dt)}catch(e){if(!AH.err)AH.err=String(e&&e.stack||e)}return oL.apply(this,arguments)}}
 AH.ST=ST;

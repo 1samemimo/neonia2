@@ -26,6 +26,7 @@ function suelta(id,ph){for(var k in CU)if(k.indexOf(id)===0&&+k.charAt(id.length
 var MAPA={badbuncio:{atk:"ata",spc:"atb",pose:"esp",moch:"ata",canta:"esp",run:"run"},mia:{atk:"ata",spc:"esp",pose:"esp",dibujo:"dib",canta:"can",sarten:"atb",moch:"atb",run:"run"},saul:{atk:"ata",spc:"atb",pose:"esp",canta:"esp",moch:"ata",run:"run"}};
 /* los que se sostienen: del cuadro a al b dan vueltas mientras dure la pose */
 var SOS={esp:[.3,.72],tele:[.4,1],nop:[.3,.8],dib:[.15,.9],can:[0,1]};
+var CIC={idle:1,run:1,tired:1};
 function rm(){return N.S&&N.S.opts&&N.S.opts.rm}
 function mio(e){return!!(e&&e.boss&&!e.mini&&DAT[e.bid]&&dat(e.bid,1))}
 function reloj(e,t){return e._hj||(e._hj={x:e.x,y:e.y,v:0,tm:t,tl:0,t0:t,hit:0,po:"",pt:t,n:0,ph:0,pt0:t})}
@@ -58,7 +59,11 @@ function toca(e,t){var id=e.bid,ph=cl(e.ph||1,1,3),z=reloj(e,t),dt=t-z.tm,D=dat(
  return["idle",vuelta(D.idle,t)]}
 /* si la fase nueva todavía viene en camino, se sostiene el último cuadro (nunca parpadea al dibujo de antes) */
 function dame(e){var ph=cl(e.ph||1,1,3),t=now(),z=reloj(e,t);if(z.ph&&z.ph!==ph&&e._hl){var E=est(e.bid,ph,"entra")?"entra":"idle",q0=pide(e.bid,ph,E);if(!q0.ok&&!q0.mal&&!CU[e.bid+ph+"|"+E+"|0"]){if(z.es!==ph){z.es=ph;z.et=t}if(t-z.et<9)return e._hl}}
- var q=toca(e,t),c=cuadro(e.bid,ph,q[0],q[1])||cuadro(e.bid,ph,"idle",0);if(c)e._hl=c;else if(e._hl&&t-(z.fa||(z.fa=t))<9)return e._hl;if(c)z.fa=0;return c}
+ var q=toca(e,t);
+ /* empalme: al volver a un ciclo entra por el cuadro que más se parece al que traía (así el cuerpo no brinca) */
+ if(z.us!==q[0]){z.of=0;if(CIC[q[0]]&&z.us&&z.uh===ph){var em=N.EMPALME&&N.EMPALME[e.bid],w=em&&em[ph]&&em[ph][z.us]&&em[ph][z.us][q[0]];if(w)z.of=parseInt(w.charAt(z.uf|0)||"0",36)-q[1]}z.us=q[0];z.uh=ph}
+ if(z.of&&CIC[q[0]]){var nq=est(e.bid,ph,q[0]).n;q=[q[0],((q[1]+z.of)%nq+nq)%nq]}z.uf=q[1];
+ var c=cuadro(e.bid,ph,q[0],q[1])||cuadro(e.bid,ph,"idle",0);if(c)e._hl=c;else if(e._hl&&t-(z.fa||(z.fa=t))<9)return e._hl;if(c)z.fa=0;return c}
 HJ.toca=toca;HJ.dame=dame;HJ.sostiene=sostiene;HJ.mio=mio;HJ.amigo=function(id){return!!MAPA[id]};
 /* gestos cortos (golpe fuerte, burla) */
 var oGe=N.amigoGesto;N.amigoGesto=function(e,g){if(!mio(e)||!est(e.bid,cl(e.ph||1,1,3),g))return oGe?oGe.apply(this,arguments):false;var t=now(),z=reloj(e,t),gs=e._hg,E=est(e.bid,cl(e.ph||1,1,3),g);if(e.trans>0||e.tired>0||e.dash>0||e.poseT>0||e.st==="tele"||e.st==="nap"||e.hide>0||t<z.hit)return false;if(gs&&t-gs.t<E.n/E.c+.2&&!(g==="hit"&&gs.g==="burla"))return false;if(g==="burla"&&Math.random()<.4&&est(e.bid,cl(e.ph||1,1,3),"come"))g="come";e._hg={g:g,t:t};return true};

@@ -25,7 +25,9 @@ js=js.replace('/* NEONIA · ESBIRROS DE LOS JEFES AMIGOS','N.ESB_D='+_eb+';\n/* 
 _bj=open('/home/claude/neonia/arte/bichos_j.json').read() if _os.path.exists('/home/claude/neonia/arte/bichos_j.json') else 'null'
 _bv=_hl.md5(open('/home/claude/neonia/arte/bichos.webp','rb').read()).hexdigest()[:8] if _os.path.exists('/home/claude/neonia/arte/bichos.webp') else ''
 js=js.replace('/* NEONIA · BICHOS EN HOJA','N.BICHO='+_bj+';N.BICHO_V="'+_bv+'";\n/* NEONIA · BICHOS EN HOJA',1)
-js=js.replace('/* NEONIA · HOJAS: los jefes','N.HOJA='+_dh+';N.HOJA_V="'+_hv+'";\n/* NEONIA · HOJAS: los jefes',1)
+_em=json.load(open('/home/claude/neonia/arte/empalmes.json')) if _os.path.exists('/home/claude/neonia/arte/empalmes.json') else {}
+_em=json.dumps({k:v for k,v in _em.items() if k in _ls},separators=(',',':'))
+js=js.replace('/* NEONIA · HOJAS: los jefes','N.HOJA='+_dh+';N.HOJA_V="'+_hv+'";N.EMPALME='+_em+';\n/* NEONIA · HOJAS: los jefes',1)
 _pv=json.load(open(_s('parche.json')))['v'];PANT=[{k:q[k] for k in('v','fecha','notas')} for q in sorted((json.load(open(f)) for f in _gl.glob('/home/claude/neonia/parches/parche_*.json')),key=lambda q:q['v'],reverse=True) if q['v']!=_pv]
 js=js.replace('/* NEONIA · Balance y cerebro','N.PARCHE='+json.dumps(json.load(open(_s('parche.json'))),ensure_ascii=False,separators=(',',':')).replace('</','<\\/')+';N.PARCHES='+json.dumps(PANT,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')+';\n/* NEONIA · Balance y cerebro',1)
 imgs='N.SEC.IMG_POMEO="'+open('pomeo.b64').read().strip()+'";N.SEC.IMG_PAPITAS="'+open('pusheen.b64').read().strip()+'";\n'
