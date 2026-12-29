@@ -12,6 +12,8 @@ N.resize=function(){N.IW=innerWidth;var d=Math.min(window.devicePixelRatio||1,3)
 N.TXK=function(){var q=(N.IW||innerWidth)/(N.LW||1);return q<.75?3:q<1.9?2:1};
 N.present=function(){G.imageSmoothingEnabled=false;if(N.acerca>1){var zw=N.LW/N.acerca,zh=N.LH/N.acerca;G.drawImage(lo,(N.LW-zw)/2,(N.LH-zh)/2,zw,zh,0,0,N.LW*N.k,N.LH*N.k)}else G.drawImage(lo,0,0,N.LW*N.k,N.LH*N.k);if(N.S&&N.S.opts.retro){G.fillStyle="rgba(0,0,0,.22)";for(var y=0;y<cv.height;y+=N.k*2)G.fillRect(0,y,cv.width,Math.max(1,N.k/2));G.fillStyle="rgba(80,255,140,.05)";G.fillRect(0,0,cv.width,cv.height)}};
 window.addEventListener("resize",N.resize);N.resize();
+/* deja los dos lienzos como nuevos cuando un dibujo se quedó a medias */
+N.lienzo=function(){[g,G].forEach(function(c){for(var i=0;i<60;i++)c.restore();c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.globalCompositeOperation="source-over";c.imageSmoothingEnabled=false;try{c.filter="none"}catch(e){}c.shadowBlur=0;c.setLineDash([]);c.lineWidth=1})};
 /* ---------- guardado ---------- */
 var SK="neonia2-save";
 function defS(){return{v:2,chips:0,earned:0,owned:{nova:1},sel:"nova",up:{},ach:{},st:{kills:0,runs:0,time:0,wins:0,pinatas:0,bosses:0,deaths:0,dmg:0,maxK:0,maxLv:0,hr:{},wr:[0,0,0,0]},beat:{},best:{},opts:{master:.8,music:.6,sfx:.8,shake:2,flash:1,dmg:1,speed:1,pat:0,vib:1,hud:0,txt:1,hc:0,glow:1,rm:(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)?1:0},cx:{b:{},w:{}},skin:{},skins:{},dlog:{},inf:{},hw:{},lastStage:0,lastRisk:4,seen:{}}}

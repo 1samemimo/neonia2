@@ -56,5 +56,8 @@ BI.cual=function(e,t){var D=DAT[e.t],o=OF[e.t],z=e._bz,R=N.R,P=R&&R.P,q,k;if(!z|
 /* calentamiento: en el primer minuto deja listos, de uno en uno, los cuadros de la gente de la zona; así nadie sale a medias la primera vez */
 var CW={R:null,L:[],n:0};function cola(R){var S=R.S,L=[],v={};["base","ex"].forEach(function(k){if(Array.isArray(S[k]))S[k].forEach(function(id){if(typeof id==="string"&&DAT[id]&&!v[id]){v[id]=1;for(var i=0;i<DAT[id].L.length;i++)L.push([id,200+i])}})});CW.R=R;CW.L=L;CW.n=0}
 var oCU=N.update;N.update=function(){var r=oCU.apply(this,arguments),R=N.R;if(R&&N.scr==="game"&&IM&&OF){if(CW.R!==R)cola(R);if(CW.L.length&&(++CW.n&1)){var q=CW.L.shift();try{AE.fr(q[0],q[1],"",0)}catch(e){CW.L.length=0}}}return r};
+/* estados sueltos que cada zona pide por su nombre (la escena del extra, el montón de ceniza…) */
+BI.pose=function(id,st,f,mod,ver){if(!BI.tiene(id)||!OF[id][st])return null;var q=OF[id][st];return AE.fr(id,200+q[0]+F(Math.abs(f||0))%q[1],mod||"",ver||0)};
+var oEn=N.enF;N.enF=function(id,f,st,mod,ver){if(st&&st!=="tele"&&st!=="go"){var c=BI.pose(id,st,f,mod,ver);if(c)return c}return oEn.apply(this,arguments)};
 BI.vuela=function(id){return!!(DAT[id]&&(DAT[id].vu))};BI.OF=OF;BI.D=DAT;
 AE.hj=BI})(N);

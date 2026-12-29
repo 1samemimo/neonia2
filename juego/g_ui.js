@@ -241,9 +241,20 @@ N.onBlur=function(){if(N.scr==="game"&&N.R&&!N.R.paused&&!N.R.choosing)N.pause()
 document.addEventListener("visibilitychange",function(){if(document.hidden)N.onBlur()});
 /* ===================== BUCLE ===================== */
 var lastT=performance.now();
-function loop(now){var dt=Math.max(0,Math.min(.05,(now-lastT)/1000));lastT=now;T+=dt;N.pollPad();
- if(N.CLOUD)N.CLOUD.frame(dt);if(N.scr==="game"&&N.R){N.update(dt*(N.S.opts.speed||1)*(N.R.rit||1)*(N.DEV?N.DEV.spd||1:1));N.render(T);N.hud(T)}else N.renderTitle(T);
- tickCanvases(T);requestAnimationFrame(loop)}
+/* 29 dic · el juego no se congela por un error: el siguiente cuadro se pide ANTES de trabajar y cada parte va por separado.
+   Si algo truena se limpia lo que venga roto (posiciones imposibles, lienzo a medio dibujar), se anota en N.FALLAS y la partida sigue. */
+var FA=N.FALLAS={L:[],n:0,seg:0,aviso:0};
+function sano(o){return o&&o.x===o.x&&o.y===o.y&&Math.abs(o.x)<1e6&&Math.abs(o.y)<1e6&&o.x!=null&&o.y!=null}
+function falla(donde,e){FA.n++;FA.seg++;var k=donde+": "+String(e&&e.message||e),v=FA.L.filter(function(q){return q.k===k})[0];if(v)v.n++;else{if(FA.L.length>11)FA.L.shift();FA.L.push({k:k,n:1,t:N.R&&N.R.t?Math.round(N.R.t):0,z:N.R&&N.R.S&&N.R.S.id,s:String(e&&e.stack||"").slice(0,900)});try{console.warn("falla",k,e&&e.stack)}catch(x){}}
+ try{var R=N.R;if(R){["G","E","FX","TX","PR","EB","Z","zap","IMP","amb"].forEach(function(q){var L=R[q],i;if(!L||!L.filter)return;for(i=L.length-1;i>=0;i--){var o=L[i];if(!o||(o.x!==undefined||q==="G"||q==="E")&&!sano(o)&&!(o.x1===o.x1&&o.x1!=null)){if(o&&(o===R.boss||o===R.mini)){o.x=R.P.x;o.y=R.P.y-60}else L.splice(i,1)}}});if(!sano(R.P)&&N.MAP&&N.MAP.cur){R.P.x=FA.px||N.MAP.cur.W/2;R.P.y=FA.py||N.MAP.cur.H/2;R.P.pull=null;N.MAP.unstick(R.P)}if(R.cam&&!sano(R.cam)){R.cam.x=R.P.x-N.LW/2;R.cam.y=R.P.y-14-N.LH/2}}
+  if(donde==="dibujo"&&N.lienzo)N.lienzo()}catch(x){}
+ /* si truena sin parar más de tres segundos, se ofrece salir sin perder lo ganado */
+ if(FA.seg>180&&!FA.aviso&&N.scr==="game"&&N.R&&!N.R.over){FA.aviso=1;N.R.paused=true;try{N.save()}catch(x){}var c=h("div","res tgx"),b=c;b.innerHTML="<h2>Algo se atoró</h2><p class='sub'>Guardamos tu avance. Puedes intentar seguir o volver al menú.</p>";b.appendChild(btn("Seguir jugando","big",function(){c.remove();FA.seg=0;FA.aviso=0;N.R.paused=false}));b.appendChild(btn("Volver al menú","",function(){c.remove();FA.seg=0;FA.aviso=0;N.go("menu")}));OV.appendChild(c)}}
+function loop(now){requestAnimationFrame(loop);var dt=Math.max(0,Math.min(.05,(now-lastT)/1000)),n0=FA.n;lastT=now;T+=dt;
+ try{N.pollPad();if(N.CLOUD)N.CLOUD.frame(dt)}catch(e){falla("control",e)}
+ if(N.scr==="game"&&N.R){try{N.update(dt*(N.S.opts.speed||1)*(N.R.rit||1)*(N.DEV?N.DEV.spd||1:1))}catch(e){falla("juego",e)}if(N.R){if(N.R.P&&N.R.P.x===N.R.P.x&&N.R.P.y===N.R.P.y){FA.px=N.R.P.x;FA.py=N.R.P.y;if(N.R.cam&&!sano(N.R.cam))falla("cámara","sin posición")}else if(N.R.P)falla("héroe","sin posición");try{N.render(T)}catch(e){falla("dibujo",e)}try{N.hud(T)}catch(e){falla("tablero",e)}}}
+ else try{N.renderTitle(T)}catch(e){falla("portada",e)}
+ try{tickCanvases(T)}catch(e){falla("menús",e)}if(FA.n===n0&&FA.seg>0)FA.seg--}
 show("boot");requestAnimationFrame(loop);
 N.UI={h:h,$:$,btn:btn,back:back,chipsTag:chipsTag,heroCanvas:heroCanvas,icon:icon,SCR:SCR,show:show,startCount:startCount,OV:OV,UI:UI,focusIn:focusIn,stageThumb:stageThumb};
 N.debug={show:show,go:N.go,startCount:startCount,startCountAt:function(o,go){startCount(o,go)},lobby:function(){if(N.scr==="amigos"){UI.innerHTML="";SCR.amigos(UI)}}};N.NET.init();
