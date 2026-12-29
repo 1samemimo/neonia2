@@ -541,24 +541,36 @@ function caldera(L,M,o){var i,R0=29,ro=o.ro||0,w=o.w||0,g;function C(r,z,n,f){va
  var b=L.poly(C(R0-4,2),FUE,0,{});M.G.bo=b;
  [[25,1,.05],[22.5,2,.07],[19,3,.1],[14.5,4,.13],[9,5,.16]].forEach(function(e,k){L.poly(C(e[0]*(o.fu==null?1:.8+.2*o.fu),1,30,function(a){return 1+e[2]*sin(a*5+w*2+k)*.6+e[2]*sin(a*8-w*3+k*2)*.5}),FUE,e[1],{en:b})});
  /* engranes a contraluz */
- (function(){var X=-1,Y=1,r=16.5,n=9,p=[],i,g2;for(i=0;i<n;i++){var a=ro*1.6+i/n*TAU,d=TAU/n;[[-.31,.8],[-.2,1.1],[.2,1.1],[.31,.8]].forEach(function(e){p.push(X+cos(a+d*e[0])*r*e[1],Y+sin(a+d*e[0])*r*e[1],3)})}var ho=[];for(i=0;i<16;i++)ho.push([X+cos(i/16*TAU)*r*.56,Y+sin(i/16*TAU)*r*.56]);var hp=[];ho.forEach(function(q){hp.push(q[0],q[1],3)});var H2=enP(M.PQ(hp));
-  L.poly(M.PQ(p),HUL,1,{en:b,cl:function(x,y){return!H2(x,y)}});for(i=0;i<3;i++){var a2=ro*1.6+i/3*PI,q1=M.Q(X+cos(a2)*r*.6,Y+sin(a2)*r*.6,3),q2=M.Q(X-cos(a2)*r*.6,Y-sin(a2)*r*.6,3);L.ln([q1[0],q1[1],q2[0],q2[1]],HUL,1,{en:b,g:2,gx:ab(q1[0]-q2[0])<ab(q1[1]-q2[1])?1:0})}
-  engrane(L,M,X,Y,3,5,6,-ro*3,HUL,0,{op:{en:b},th:4,RH:FUE})})();
+ (function(){var X=-.5,Y=.5,r=15.4,n=9,p=[],i,g2;for(i=0;i<n;i++){var a=ro*1.6+i/n*TAU,d=TAU/n;[[-.31,.8],[-.2,1.1],[.2,1.1],[.31,.8]].forEach(function(e){p.push(X+cos(a+d*e[0])*r*e[1],Y+sin(a+d*e[0])*r*e[1],3)})}var ho=[];for(i=0;i<16;i++)ho.push([X+cos(i/16*TAU)*r*.66,Y+sin(i/16*TAU)*r*.66]);var hp=[];ho.forEach(function(q){hp.push(q[0],q[1],3)});var H2=enP(M.PQ(hp));
+  L.poly(M.PQ(p),HUL,1,{en:b,cl:function(x,y){return!H2(x,y)}});for(i=0;i<3;i++){var a2=ro*1.6+i/3*PI,q1=M.Q(X+cos(a2)*r*.7,Y+sin(a2)*r*.7,3),q2=M.Q(X-cos(a2)*r*.7,Y-sin(a2)*r*.7,3);L.ln([q1[0],q1[1],q2[0],q2[1]],HUL,1,{en:b})}
+  engrane(L,M,X,Y,3,4.4,6,-ro*3,HUL,1,{op:{en:b},th:4,RH:FUE})})();
  /* dientes de lamprea */
  for(i=0;i<14;i++){a=ro+i/14*TAU;var l=i%2?9:12.5,d=.17,t=[cos(a-d)*(R0-3.4),sin(a-d)*(R0-3.4),3,cos(a+d)*(R0-3.4),sin(a+d)*(R0-3.4),3,cos(a+.03)*(R0-3.4-l),sin(a+.03)*(R0-3.4-l),6],v=luzN(cos(a),-sin(a));L.poly(M.PQ(t),FIE,v<0?5:4,{})}
  return g}
 /* espiral cónica: arriba delgada y empinada, abajo ancha y pegada al piso; el giro va de la flor a la cola */
 function espiral(o){var E=[],i,n=11;for(i=0;i<=n;i++){var u=i/n,a=(o.fin==null?PI:o.fin)-(1-u)*(o.vt||1.32)*TAU,R=mz(o.r0||6,o.r1||78,Math.pow(u,1.5)),y=mz(o.y1||15,o.y0||108,Math.pow(1-u,1.25));E.push([(o.x||0)+cos(a)*R+(1-u)*(o.ix||0),y,sin(a)*R*.95+(o.z||0),cos(a)*-.35*(1-u),1,sin(a)*-.35*(1-u),mz(o.w0||20,16.5,u),mz(o.w0||20,16.5,u)])}return E}
-function base3(w){return{w:w,F:{p:[14,122,30],yaw:.26,pit:.2,rol:.04,k:[.86,.86,.86]},
+function base3(w){return{w:w,F:{p:[16,114,30],yaw:.26,pit:.2,rol:.04,k:[.84,.84,.84]},
  pe:[{a:2.3,th:1.42,cu:.35,l:60,w:29,z0:-4},{a:.84,th:1.36,cu:.45,l:56,w:28,z0:-4},{a:3.42,th:1.3,cu:.5,l:50,w:25,z0:-4},{a:-.22,th:1.34,cu:.2,l:57,w:25,z0:-4}],
- S:{ix:8,y0:106,r1:80,vt:1.3,fin:PI*1.02},co:[[-100,26,-22,.5,1,0,15,15],[-112,52,-30,1,.5,.1,14,14]],
+ S:{ix:10,y0:98,r1:80,vt:1.3,fin:PI*1.02},co:[[-98,27,-24,.5,1,0,14.5,14.5],[-108,50,-32,1,.5,.1,13,13]],
  g:{mi:[0,0],pa:[.12,.12],pu:.8,cj:[0,0],fa:[1,1],fu:1,ro:0}}}
-var W3={x:126,y:206,pit:.3,D:430},CA3=[[.10,.26],[.31,.46],[.51,.65],[.70,.83],[.88,1]];
+var W3={x:141,y:206,pit:.3,D:430},CA3=[[.10,.26],[.31,.46],[.51,.65],[.70,.83],[.88,1]];
 function flor(L,V,J,o){var M=marco3(L,V,J.F,PF1),T;M.G={};var at_=[],ad=[];J.pe.forEach(function(p,i){T=petalo(L,M,p);T.M=M;T.i=i;(p.th+p.cu*.5<.85?ad:at_).push(T)});
  function pinta(T){var i=T.i,s=i%2?1:-1,h=hoja(L,T,11+i*7,{b:0});M.G['p'+i]=h;if(!h.den)return;if(i<2)ojo3(L,T,h,s,o,i);else quijada3(L,T,h,i===2?-1:1,o,i-2)}
  at_.sort(function(a,b){return b.i-a.i});at_.forEach(pinta);o.w=J.w;caldera(L,M,o);ad.forEach(pinta);return M}
-function fase3(st,f,n){var L=new Lz(264,232),J=base3(f/(n||12)*TAU),V=mundo(W3),E=espina(plano8(espiral(J.S).concat(J.co))),w=J.w;
- cuerpo(L,V,E,CA3,{v:{RV:FUE,lu:4,RT:HUL},nf:[3,3,3,3,3,3]});
+/* daño del incendio sobre un vagón: hollín arriba de las ventanas, pintura ampollada y la rajadura encendida que lo parte a lo largo */
+function quemado(w,k){return function(L,C,g,s,t,T){var i,se=k*17+(s>0?3:0);
+ [[.16,.1],[.6,.12],[.84,.1]].forEach(function(e,i){var a=e[0]+(hh(i,se,2)-.5)*.08,r=e[1];L.poly(C([[a-r,.5],[a-r*.7,.7],[a-r*.2,.86],[a+r*.1,.74],[a+r*.6,.9],[a+r,.5]]),HUL,2,{en:g})});
+ L.poly(C([[0,.6],[.05,.5],[.03,.1],[.07,-.2],[.03,-.62],[0,-.62]]),HUL,1,{en:g});L.poly(C([[1,.6],[.95,.4],[.97,.05],[.92,-.3],[.96,-.62],[1,-.62]]),HUL,1,{en:g});
+ /* rajadura */
+ var P=[],Q=[],R=[],n=11;for(i=0;i<=n;i++){var a=i/n,y=-.2+(hh(i,se,5)-.5)*.34+(i%2?.09:-.09),d=.1+.08*hh(i,se,6),z=.5+.5*sin(w*2+i*1.3+k);P.push([a,y+d]);Q.unshift([a,y-d]);R.push([a,y+(z-.5)*.03])}L.poly(C(P.concat(Q)),HUL,0,{en:g});
+ var P2=P.map(function(p){return[p[0],p[1]-.05]}),Q2=Q.map(function(p){return[p[0],p[1]+.05]});L.poly(C(P2.concat(Q2)),FUE,2,{en:g});L.ln(C(R,0,0),FUE,function(u){return .5+.5*sin(w*2+u*14+k)>.35?5:4},{en:g});L.ln(C(R.map(function(p){return[p[0],p[1]-.05]}),0,0),FUE,3,{en:g})}}
+/* vidrio con lumbre adentro */
+function brasa(w){return function(L,C,q,i,g,s){var a0=q[0],an=q[1]-q[0],W1=enP(C(caja(q[0]+.006,.46,q[1]-.006,.02))),o={en:g,cl:W1};[[2,.44,.9],[3,.3,.74],[4,.17,.5]].forEach(function(e,k){var p=[[a0,-.02]],j;for(j=0;j<=6;j++){var u=j/6;p.push([a0+an*u,.02+e[1]*(.35+.65*ab(sin(u*7+w*2+k+i*2+a0*9)))])}p.push([a0+an,-.02]);L.poly(C(p),FUE,e[0]+(k===2?1:1),o)})}}
+function fase3(st,f,n){var L=new Lz(264,232),J=base3(f/(n||12)*TAU),V=mundo(W3),E=espina(plano8(espiral(J.S).concat(J.co))),w=J.w,mas=[];
+ CA3.forEach(function(c,i){[[.16,1],[.62,.8],[.84,1.1]].forEach(function(e,j){if((i+j)%2)return;var a=mz(c[0],c[1],e[0]),f2=E(a);[1,-1].forEach(function(s){if(V.mira(en3(f2,s,0),[f2.r[0]*s,f2.r[1]*s,f2.r[2]*s])<=0)return;var q=V(en3(f2,s*1.02,.42));mas.push([q[2]+22,function(){llama(L,q[0],q[1]+1,4.4*e[1],17*e[1],w+i*2+j,i*3+j,2*sin(w+j))}])})})});
+ cuerpo(L,V,E,CA3,{v:{RV:FUE,lu:2,RT:HUL,gente:brasa(w),win:[[.07,.29,1],[.33,.45,'p'],[.5,.7,1],[.74,.93,1]]},vi:CA3.map(function(c,i){return{deta:quemado(w,i)}}),nf:[5,3,3,3,3],mas:mas});
+ /* la cola quedó abierta: antorcha */
+ var t=E(1),q=V(t.c);llama(L,q[0]+2,q[1]+5,10,40,w,5,-7);
  flor(L,V,J,J.g);
  return L}
 /* ═════════ REGISTRO ═════════ */

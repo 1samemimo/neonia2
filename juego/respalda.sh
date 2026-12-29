@@ -16,6 +16,7 @@ copia /home/claude/work/bichos2 $W/bichos js py
 copia /home/claude/work/menu $W/menu py
 copia /home/claude/work/balance $W/balance js py sh
 copia /home/claude/tests $W/pruebas py sh
+for m in CLAUDE.md MOTOR_ANIMACION.md; do [ -f /home/claude/neonia/$m ] && cp /home/claude/neonia/$m $W/$m; done
 [ -f /home/claude/work/LISTA.md ] && cp /home/claude/work/LISTA.md $W/LISTA.md
 # nada que parezca llave
 if grep -rIlE "ghp_[A-Za-z0-9]{20}|github_pat_[A-Za-z0-9_]{20}|BEGIN [A-Z ]*PRIVATE KEY|sk-[A-Za-z0-9]{24}" $W --exclude-dir=.git --exclude=respalda.sh; then echo "PARO: hay algo que parece una llave"; exit 1; fi
