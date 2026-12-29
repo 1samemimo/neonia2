@@ -1,7 +1,14 @@
 /* NEONIA · Novedades: la primera vez que abres una versión nueva, una tarjeta te cuenta qué cambió (para los cuates que regresan). */
 (function(N){"use strict";
-var VER="28 dic 2026",U=N.UI,h=U.h,btn=U.btn;N.NOV=VER;
-var LIST=[["🏟️","Dieciocho lugares más","Ya todos los jefes de zona pelean en su propio mundo, uno por fase. El Ajolote: el embarcadero, bajo el agua y la laguna que brilla. El Árbitro: la final, la cabina del VAR y el tiempo extra. La Serpiente: la cima, la cámara de glifos y el quinto sol. La Dra. Cuarentena te mete en una caja de Petri. El Apagón te sube a su tormenta. Y con NEONIA.EXE la ciudad se dobla… y luego se borra."],
+var VER="28 dic 2026, noche",U=N.UI,h=U.h,btn=U.btn;N.NOV=VER;
+var LIST=[["🔘","Menú nuevo, de principio a fin","Otra portada, otra letra y un solo juego de botones. Abajo tienes siempre lo mismo a la mano: Tienda, Héroes, Jugar, Cartelera y Taller."],
+["📜","La Cartelera","Todas las formas de jugar, juntas en una barda llena de carteles: reto diario, historias, contratos, jefes y lo que esté de temporada."],
+["🗡","28 armas que solo son de alguien","Cada héroe estrena dos armas propias con su evolución: los recados de Nova, la bobina de Volt, el perro azul de Grafi, la escoba de Doña Lupe… La primera ya la traes; la segunda se gana."],
+["🐾","Los quince compañeros, vueltos a dibujar","Pelo, plumas, escamas, ropa y cara propia. El tlacuache trae su paliacate y su moneda, el alebrije estrena dibujos en cada parte del cuerpo y el camellito llega cargado. Míralos en la Vitrina."],
+["🏁","Ganar y perder, más claro","Al terminar ves primero lo que ganaste, luego a dónde sigues y al final los detalles. Los avisos salen de uno en uno y ya no tapan el cofre."],
+["⚖","Parche 1.3","Balance con las armas nuevas y jefes que duran lo que deben. Las notas completas están en Más."],
+["⚡","Más fluido y con más vista","Encontramos algo que hacía trabajar de más a los celulares y ya no está. Si tu juego se había quedado con gráficos bajos, vuelve a empezar en altos: la cámara se aleja, ves más calle y regresan las luces. En Opciones hay un medidor por si quieres ver cómo corre."],
+ ["🏟️","Dieciocho lugares más","Ya todos los jefes de zona pelean en su propio mundo, uno por fase. El Ajolote: el embarcadero, bajo el agua y la laguna que brilla. El Árbitro: la final, la cabina del VAR y el tiempo extra. La Serpiente: la cima, la cámara de glifos y el quinto sol. La Dra. Cuarentena te mete en una caja de Petri. El Apagón te sube a su tormenta. Y con NEONIA.EXE la ciudad se dobla… y luego se borra."],
  ["🎁","Cofres de verdad","El cofre cae, tiembla, se le sale la luz y truena. Los premios brincan uno por uno, y si trae evolución ves cómo se juntan tu arma y su mejora."],
  ["🎬","Caer y ganar ya se actúa","Si te tumban, tu héroe sale volando, rebota y se deshace en pixeles. Si ganas, una ola limpia la calle y tu héroe festeja a brincos con su compañero."],
  ["😤","Las élites imponen","Mega Embestidor, Reina Zumbi, Cubo Fortaleza y Gelatón crecieron y traen más detalle."],
@@ -123,7 +130,12 @@ var LIST=[["🏟️","Dieciocho lugares más","Ya todos los jefes de zona pelean
  ["⚖️","Ritmo nuevo","Menos cofres y niveles más pensados: cada mejora cuenta."],
  ["📸","Comparte tu partida","Tarjeta en pixel art al terminar para mandarla al grupo."]];
 N.NEWS={ver:VER,list:LIST};
-var oM=U.SCR.menu;U.SCR.menu=function(u){var r=oM.apply(this,arguments);try{if(!N.S.newsSeen&&!(N.S.st&&N.S.st.runs)){N.S.newsSeen=VER;N.save()}if(N.S.newsSeen!==VER&&!document.querySelector(".newsov")){var ov=h("div","newsov"),c=h("div","newsc");ov.appendChild(c);c.appendChild(h("h2",null,"¡Novedades!"));c.appendChild(h("p","sub","Versión del "+VER));var L=h("div","newsl");function mete(a){a.forEach(function(q){L.appendChild(h("div","newsi","<i>"+q[0]+"</i><b>"+q[1]+"</b><span>"+q[2]+"</span>"))})}mete(LIST.slice(0,5));c.appendChild(L);var mas=btn("Ver más novedades","",function(){mas.remove();mete(LIST.slice(5))});c.appendChild(mas);
+/* cada noticia lleva un dibujo del juego según su tema, no el emoji del teléfono */
+var NT={heroe:"🗡⚔🦸👑🪪🧬",amigos:"👥🤝😹📶💬",gacha:"🎰🎁🎟👁🐾💎",cal:"🎄🪅🕯🍩🎡",cartel:"📜📖🎬🎥🎞🤼🥊🏟🎭",logros:"🏆🏅🏇",loteria:"🃏🛒🎠",opc:"⚡🔘🖼🕹🐞⏩👀📱🧭",taller:"⚖🛠📈🧠",codice:"🔦🌮🏙🌃🌋🚧📻",aviso:"📣🎵🎧🎙🔊"};
+function NICO(e){for(var k in NT)if(NT[k].indexOf(String(e).replace(/\uFE0F/g,""))>=0)return k;return"aviso"}
+/* se puede volver a leer desde Más → Novedades */
+N.novedades=function(){N.S.newsSeen="";U.show("menu")};
+var oM=U.SCR.menu;U.SCR.menu=function(u){var r=oM.apply(this,arguments);try{if(!N.S.newsSeen&&!(N.S.st&&N.S.st.runs)){N.S.newsSeen=VER;N.save()}if(N.S.newsSeen!==VER&&!document.querySelector(".newsov")){var ov=h("div","newsov"),c=h("div","newsc");ov.appendChild(c);c.appendChild(h("h2",null,"¡Novedades!"));c.appendChild(h("p","sub","Versión del "+VER));var L=h("div","newsl");function mete(a){a.forEach(function(q){var e=h("div","newsi","<i></i><b>"+q[1]+"</b><span>"+q[2]+"</span>");e.firstChild.appendChild(U.pxIcon(NICO(q[0]),40));L.appendChild(e)})}mete(LIST.slice(0,5));c.appendChild(L);var mas=btn("Ver más novedades","",function(){mas.remove();mete(LIST.slice(5))});c.appendChild(mas);
  c.appendChild(btn("¡A jugar!","big prim",function(){N.S.newsSeen=VER;N.save();ov.remove();SFX.play("confirmar")}));document.body.appendChild(ov)}}catch(e){}return r};
 })(N);
 /* Logros con barra de avance en los que se cuentan (efecto "casi lo logras") */

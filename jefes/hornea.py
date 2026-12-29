@@ -29,5 +29,9 @@ async def main():
                 D['e'][st]={'n':n,'c':I['cps'].get(st,10),'f':pos,'v':I['vu'].get(st)};print(f'{J}{ph} {st}: {n} cuadros {S.size} {k//1024} KB',flush=True)
             for st in list(D['e']):
                 if st not in I['nf']:del D['e'][st]
-        json.dump(DAT,open(DP,'w'),separators=(',',':'));print('total KB',tot//1024,'segundos',round(time.time()-t0));await b.close()
+        # varios ayudantes hornean a la vez: se toma turno, se vuelve a leer el archivo y solo se cambia lo mío
+        import fcntl
+        with open('/tmp/horno_datos.lock','w') as lk:
+            fcntl.flock(lk,fcntl.LOCK_EX);HOY=json.load(open(DP)) if os.path.exists(DP) else {};HOY.setdefault(J,{}).update({str(ph):DAT[J][str(ph)] for ph in FS});tmp=DP+'.'+J+'.tmp';json.dump(HOY,open(tmp,'w'),separators=(',',':'));os.replace(tmp,DP)
+        print('total KB',tot//1024,'segundos',round(time.time()-t0));await b.close()
 asyncio.run(main())

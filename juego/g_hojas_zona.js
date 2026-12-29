@@ -13,7 +13,19 @@ var GEN={espiral:"esp",abanico:"esp",invoca:"burla",lluvia:"esp",laser:"ata",mur
 Z.GESTO={
  bache:{jHoyos:"ata",jAplanadora:"atb",jConos:"esp",jSumidero:"hunde",abanico:"esp",grietas:"ata"},
  pinatota:{jColacion:"esp",jBarrido:"atb",jDulcitos:"burla",espiral:"ata",abanico:"ata",rebote:"ata",muro:"atb"},
- antenon:{jSatelites:"esp",jEnlace:"esp",jEstatica:"atb",laser:"ata",lluvia:"esp",radar:"atb",ondas:"atb"}};
+ antenon:{jSatelites:"esp",jEnlace:"esp",jEstatica:"atb",laser:"ata",lluvia:"esp",radar:"atb",ondas:"atb"},
+ tren:{jMetro:"esp",jBoletos:"esp",jSuelta:"atb",jSinFrenos:"ata",ondas:"atb"},
+ virus:{jDescarga:"esp",jArchivos:"ata",jPopups:"ata",jCorrupto:"atb",espiral:"ata",dirigidos:"ata",muro:"atb"},
+ rueda:{jVuelta:"esp",jBoletos:"ata",jTiro:"ata",jCanastillas:"esp",espiral:"esp",rodar:"atb"},
+ catrina:{jVelas:"esp",jSendero:"atb",jCalaquitas:"burla",jPapel:"ata",jVals:"esp",espiral:"ata"},
+ enmascarado:{jTope:"ata",jPlancha:"atb",jSillas:"atb",jRuditos:"burla",ondas:"esp"},
+ tortilladora:{jBanda:"esp",jPrensa:"ata",rebote:"atb",jKilos:"esp",jComal:"esp",jTortillazo:"atb"},
+ ajolote:{jOla:"atb",jSumerge:"hunde",jCharales:"burla",jRegenera:"esp",jLirios:"burla",espiral:"esp"},
+ arbitro:{jPenal:"ata",jSilbato:"atb",tarjeta:"ata",jAbanderados:"burla",jVAR:"esp",jFuera:"atb",cartas:"ata"},
+ serpiente:{jGlifos:"esp",abanico:"atb",jSerpentines:"burla",laser:"ata",grietas:"atb",jBarrido:"atb",espiral:"esp"},
+ antivirus:{jEscaneo:"atb",dirigidos:"ata",jProbetas:"ata",jEnfermeros:"esp",laser:"atb",tiles:"burla"},
+ apagon:{jCables:"ata",jFoquitos:"burla",lluvia:"esp",tiles:"atb",apagon:"esp",jSobrecarga:"atb"},
+ neoniaexe:{jHoyos:"ata",jColacion:"esp",jEstatica:"atb",jMetro:"esp",jCorrupto:"atb",jEcos:"burla",jTiro:"ata",jSendero:"atb",jPlancha:"ata",jBanda:"esp",jOla:"atb",jVAR:"esp",jGlifos:"esp",jEscaneo:"atb",jCables:"ata",jSinFrenos:"ata",jSumidero:"esp",jBarrido:"atb"}};
 function gesto(id,nm){return Z.GESTO[id]&&Z.GESTO[id][nm]||GEN[nm]||"ata"}
 /* cada ataque deja dicho su gesto; se envuelve una sola vez por nombre */
 function envuelve(){var A=BO.A;if(!A)return;Object.keys(A).forEach(function(nm){var f=A[nm];if(typeof f!=="function"||f._hz)return;var w=function(e){if(mia(e)&&nm!=="copia"&&nm!=="nada")e._za={s:gesto(e.bid,nm),t:now(),nm:nm};return f.apply(this,arguments)};w._hz=1;A[nm]=w})}

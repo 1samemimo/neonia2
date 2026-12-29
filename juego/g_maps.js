@@ -121,11 +121,16 @@ M.DEFS.tianguis={W:2560,H:1920,make:function(m,K,r){var W=m.W,Hh=m.H;
  /* calles del tianguis: pasillos horizontales con puestos de ambos lados */
  var rows=[560,700,900,1040,1360,1500,1700],cxA=W/2;
  rows.forEach(function(by,ri){var xx=128;while(xx<W-196){if(Math.abs(xx+34-cxA)<120){xx+=64;continue}var n=3+Math.floor(r()*3);for(var k=0;k<n&&xx<W-196;k++){if(Math.abs(xx+34-cxA)<120)break;put(m,SPR.puesto(Math.floor(r()*5)),xx+34,by,[64,20],{});m.light(xx+34,by+8,44,"#ffcf7a",.14);xx+=68}xx+=80}});
- m.draw(function(g){/* el tianguis se pone sobre un estacionamiento: cajones pintados */for(var yy=470;yy<1780;yy+=150)for(var xx=140;xx<W-140;xx+=46){g.fillStyle="rgba(230,226,250,.13)";g.fillRect(xx,yy,1,40)}});
+ m.draw(function(g){/* el tianguis se pone sobre un estacionamiento: cajones con la pintura ya gastada */for(var yy=470,f=0;yy<1780;yy+=150,f++)for(var xx=140,n=0;xx<W-190;xx+=46,n++){if(m.cell(xx,yy+6)!==0||m.cell(xx,yy+34)!==0||m.cell(xx+23,yy+20)!==0)continue;for(var j=0;j<38;j++)for(var z=0;z<2;z++){if(H(xx+z*3,yy+j)<.3||H(xx>>3,(yy+j)>>2)<.22)continue;g.globalAlpha=.34;R(g,xx+z,yy+j,1,1,"#d8d2ec")}for(j=-5;j<7;j++){if(H(xx+j,yy)<.32)continue;g.globalAlpha=.34;R(g,xx+j,yy+38,1,2,"#d8d2ec")}if((n+f*3)%5===2&&typeof ST!=="undefined"){g.globalAlpha=.24;ST.txt(g,String(n+f*12+1),xx+18,yy+28,"#d8d2ec")}}g.globalAlpha=1});
  M.decals(m,96,420,W-192,1380,["basura","basura","chicle","mancha","hoja","charco","grieta"],2.2);
  for(var mt=0;mt<14;mt++){var mx=200+(mt%7)*((W-400)/6),my=mt<7?1250:1390;if(Math.abs(mx-W/2)<160)continue;put(m,mesa(),mx,my,[24,8],{})}
- /* lonas en el piso de los pasillos */
- m.draw(function(g){for(var i=0;i<40;i++){var tx=H(i,5)*W,ty=500+H(5,i)*1300;g.fillStyle=["rgba(255,79,216,.13)","rgba(44,245,255,.11)","rgba(255,210,60,.12)"][i%3];g.fillRect(tx,ty,60+H(i,9)*40,20)}});
+ /* puestos de piso: lona con su mercancía, piedras en las esquinas y arrugas */
+ m.draw(function(g){var LO=[["#2a3f86","#3f5cb4","#1a2656"],["#8a2844","#b8405c","#561530"],["#1f6456","#2f8a70","#113a36"],["#7a5a22","#a8823a","#4a3412"]],ME=[["#e8e2f4","#ff5a6a","#ffd350"],["#5ceaf4","#ff80be","#e8e2f4"],["#ff9f3e","#62d066","#ffd350"],["#c2cfe2","#8494b4","#f4604c"]];
+  for(var i=0,he=0;i<120&&he<30;i++){var w=58+Math.floor(H(i,9)*4)*8,h=26,X=Math.round(140+H(i,5)*(W-340)),Y=Math.round(480+H(5,i)*1260),ok=1;for(var a=0;a<=4;a++)for(var b=0;b<=2;b++)if(m.cell(X+a*w/4,Y+b*h/2)!==0)ok=0;if(!ok||Math.abs(X+w/2-W/2)<110)continue;he++;var C=LO[i%4],q=ME[(i>>1)%4],x,y;
+   g.globalAlpha=.5;R(g,X+1,Y+2,w,h,"#07050e");g.globalAlpha=.9;R(g,X,Y,w,h,C[0]);for(x=0;x<w;x+=7)R(g,X+x,Y,2,h,C[1]);for(y=2;y<h;y+=7)for(x=0;x<w;x+=2)R(g,X+x,Y+y,1,2,C[1]);R(g,X,Y,w,1,C[1]);R(g,X,Y+h-1,w,1,C[2]);R(g,X,Y,1,h,C[2]);R(g,X+w-1,Y,1,h,C[2]);
+   /* arruga */for(x=0;x<w*.4;x++)R(g,X+Math.round(w*.3)+x,Y+h-6-Math.round(Math.sin(x*.3)*1.4),1,1,C[2]);
+   /* mercancía en hileras */for(y=0;y<2;y++)for(x=0;x<(w-12)/9;x++){var px0=X+7+x*9,py=Y+6+y*9,t=(i+y)%4,c=q[(x+y+i)%3];if(H(px0,py)<.14)continue;g.globalAlpha=1;if(t===0){R(g,px0-1,py+1,7,3,"#07050e");R(g,px0,py,5,3,c);R(g,px0+4,py+1,2,2,c);R(g,px0,py,3,1,"#ffffff")}else if(t===1){R(g,px0-1,py-1,6,7,"#07050e");R(g,px0,py,4,5,c);R(g,px0+1,py+1,2,2,"#ffffff")}else if(t===2){R(g,px0,py,5,5,"#07050e");R(g,px0+1,py-1,3,6,c);R(g,px0,py+1,5,2,c);R(g,px0+1,py,1,1,"#ffffff")}else{R(g,px0-1,py+3,7,2,"#07050e");R(g,px0,py+2,5,2,c);R(g,px0+1,py,2,3,c);R(g,px0+1,py,1,1,"#ffffff")}}
+   [[0,0],[w-4,0],[0,h-3],[w-4,h-3]].forEach(function(e){R(g,X+e[0]-1,Y+e[1]-1,6,5,"#07050e");R(g,X+e[0],Y+e[1],4,3,"#6a6488");R(g,X+e[0],Y+e[1],2,1,"#a8a2c4")})}g.globalAlpha=1});
  /* papel picado y focos sobre los pasillos */
  [480,630,800,970,1290,1430,1620].forEach(function(gy,i){for(var gx=120;gx<W-200;gx+=260)m.top.push({img:guirnalda(240,i%2?"papel":"focos",gx*7+gy),x:gx,y:gy,par:1.1})});
  /* centro: la lotería y carritos de comida */

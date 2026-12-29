@@ -149,24 +149,29 @@ function usb(L,x,y,a,k,o){o=o||{};var M=mco(x,y,a,k,o.es),b=o.b||0,g,C=o.C||NEO,
  if(o.lz)L.poly(M([3,-4.4,4.2,-4.4,4.2,4.4,3,4.4]),C,3,{en:g});return M}
 /* espina de la célula: tallo que sale de la membrana y conector en la punta */
 function espina(L,x,y,a,l,k,R,o){o=o||{};var c=cos(a),s=sin(a),cu=o.cu||0,q=[x,y,4.6*k,x+c*l*.55-s*cu,y+s*l*.55+c*cu,2.6*k,x+c*l-s*cu*.6,y+s*l+c*cu*.6,2.5*k];L.tubo(q,R,luzT(o.b||0,4,3,2),{});var b=at(q[7]-q[4],q[6]-q[3]);usb(L,q[6],q[7],b,k*.92,{b:o.b2||0,C:o.C,lz:o.lz,G:R})}
-/* MANO DE ENCHUFE: muñeca en el origen, dedos hacia +x. Dedos = dos navajas de clavija; pulgar = perno de tierra dorado. d=[[ángulo1,ángulo2],[…]] pulgar t=[…] */
-var MANOS={abierta:{d:[[-.34,-.1],[.12,.2]],t:[1.15,.5]},garra:{d:[[-.3,.7],[.1,.9]],t:[1.2,-.5]},puno:{d:[[.1,2.2],[.2,2.3]],t:[.5,-.6]},chasca:{d:[[-.42,.5],[.62,1.5]],t:[.95,-.1]},senala:{d:[[-.06,0],[.5,2.2]],t:[.9,-.4]},floja:{d:[[.12,.7],[.4,1]],t:[.95,.7]},toma:{d:[[-.1,1.25],[.12,1.3]],t:[.7,.05]}};
-function mano(L,x,y,a,pose,es,k,o){o=o||{};k=k||1;var M=mco(x,y,a,k,es),g,b=o.b||0,Q=typeof pose==="string"?MANOS[pose]:pose,G=o.G||CAB;
- function hoja(bx,by,A1,A2,l1,l2,w,fr){var p1=[bx+cos(A1)*l1,by+sin(A1)*l1],p2=[p1[0]+cos(A2)*l2,p1[1]+sin(A2)*l2];
-  function seg(P,q,w0,w1,pu){var d=N2(q[0]-P[0],q[1]-P[1]),n=[-d[1],d[0]],pp=[P[0]-n[0]*w0,P[1]-n[1]*w0,q[0]-n[0]*w1-(pu?d[0]*2:0),q[1]-n[1]*w1-(pu?d[1]*2:0)];if(pu)pp.push(q[0],q[1]-0);pp.push(q[0]+n[0]*w1-(pu?d[0]*2:0),q[1]+n[1]*w1-(pu?d[1]*2:0),P[0]+n[0]*w0,P[1]+n[1]*w0);var W=M(pp),nn=[-sin(a)*0+M(n)[0]-x,M(n)[1]-y],l=Math.hypot(nn[0],nn[1]);nn=[nn[0]/l,nn[1]/l];
-   var c0=M(P);return L.poly(W,MET,function(X,Y){var u=((X-c0[0])*nn[0]+(Y-c0[1])*nn[1])/(w0*k),v=luzN(nn[0]*u,nn[1]*u);return(v>.3?5:v>-.34?4:2)+b+(fr||0)},{so:[1,1,1]})}
-  seg([bx,by],p1,w,w*.98);var s2=seg(p1,p2,w*.98,w*.9,1);
-  var h=M([mz(p1[0],p2[0],.62),mz(p1[1],p2[1],.62)]);L.ell(h[0],h[1],1.25*k,1.25*k,MET,1,{en:s2});
-  var j=M(p1);L.ell(j[0],j[1],w*.72*k,w*.72*k,MET,function(X,Y,A){return luzN(A.nx,A.ny)>0?4:2},{})}
- var d=Q.d,t=Q.t;
- /* perno (pulgar) atrás o adelante */
- function pul(){var A1=t[0],A2=t[1],p=[5,6,5+cos(A1)*9,6+sin(A1)*9];p.push(p[2]+cos(A2)*9,p[3]+sin(A2)*9);var W=M(p);L.tubo([W[0],W[1],3*k,W[2],W[3],2.9*k,W[4],W[5],2.3*k],ORO,function(X,Y,A){var v=luzN(A.nx,A.ny);return(v>.35?4:v>-.4?3:2)+b},{so:[1,1,1]})}
- if(!o.pf)pul();
- hoja(14,-4.6,d[0][0],d[0][1],o.l1||10,o.l2||11,3.2);hoja(14,3.6,d[1][0],d[1][1],(o.l1||10)*.94,(o.l2||11)*.94,3.2);
- /* cuerpo de la clavija */
- g=L.poly(M([-4,-4.4,2,-5.4,5,-8,13,-9.6,17,-8.6,17,8,13,9.2,5,7.8,2,5.2,-4,4.4]),G,function(X,Y){var q=M.inv(X,Y),n=q[1]/9*es,v=luzN(-sin(a)*n,cos(a)*n);if(q[0]>13.6)return(v>.1?4:3)+b;return(v>.3?4:v>-.28?3:2)+b},{so:[1,2,1]});
- L.ln(M([13.4,-9,13.4,9]),G,0+0,{en:g});[1.6,-1.4].forEach(function(u){L.ln(M([u,-5,u,5]),G,1,{en:g})});L.ln(M([7,-3.6,7,4]),G,1,{en:g});L.ln(M([9.6,-4,9.6,4.4]),G,1,{en:g});
- if(o.pf)pul();return M}
+/* MANO DE ENCHUFE: muñeca en el origen, dedos hacia +x. Palma = cuerpo de la clavija; dedos = dos navajas dobladas en una coyuntura; pulgar = perno de tierra dorado.
+   d=[[ángulo1,ángulo2],[…]] · t=[…] pulgar · es=-1 espejo · o.pf pulgar por delante · o.df dedos por delante de la palma */
+var MANOS={abierta:{d:[[-.42,-.12],[.2,.34]],t:[1.35,.75]},garra:{d:[[-.5,.75],[.16,1.15]],t:[1.5,-.1]},puno:{d:[[-.15,2.1],[.12,2.35]],t:[.75,-.55]},chasca:{d:[[-.62,.42],[.55,1.75]],t:[1.02,.02]},truena:{d:[[-.3,-.16],[1.25,2.7]],t:[.5,-.1]},senala:{d:[[-.08,-.02],[.5,2.4]],t:[1.0,-.4]},floja:{d:[[.18,.95],[.5,1.35]],t:[1.2,.95]},toma:{d:[[-.3,1.1],[.05,1.35]],t:[1.0,.2]},posa:{d:[[-.02,.55],[.3,.95]],t:[1.35,.9]},plana:{d:[[-.16,-.05],[.16,.12]],t:[1.0,.5]}};
+function mano(L,x,y,a,pose,es,k,o){o=o||{};k=k||1;var M=mco(x,y,a,k,es),b=o.b||0,Q=typeof pose==="string"?MANOS[pose]:pose,G=o.G||CAB,H=o.H||MET;
+ function lz(X,Y,g){var u=M.inv(X,Y)[1]/g*M.es;return luzN(-sin(a)*u,cos(a)*u)}
+ function dedo(bx,by,A1,A2,l1,l2,w,fr){var p1=[bx+cos(A1)*l1,by+sin(A1)*l1],p2=[p1[0]+cos(A2)*l2,p1[1]+sin(A2)*l2];
+  function seg(P,q,w0,w1,pu){var d=N2(q[0]-P[0],q[1]-P[1]),n=[-d[1],d[0]],pp=[P[0]-n[0]*w0,P[1]-n[1]*w0,q[0]-n[0]*w1-d[0]*(pu?2.4:0),q[1]-n[1]*w1-d[1]*(pu?2.4:0)];if(pu)pp.push(q[0]-n[0]*w1*.45,q[1]-n[1]*w1*.45,q[0]+n[0]*w1*.45,q[1]+n[1]*w1*.45);pp.push(q[0]+n[0]*w1-d[0]*(pu?2.4:0),q[1]+n[1]*w1-d[1]*(pu?2.4:0),P[0]+n[0]*w0,P[1]+n[1]*w0);
+   var W=M(pp),c0=M(P),c1=M([P[0]+n[0],P[1]+n[1]]),nn=N2(c1[0]-c0[0],c1[1]-c0[1]);
+   return L.poly(W,H,function(X,Y){var u=((X-c0[0])*nn[0]+(Y-c0[1])*nn[1])/(w0*k),v=luzN(nn[0]*u,nn[1]*u);return(v>.34?5:v>-.3?4:2)+b+(fr||0)},{so:[1,2,1]})}
+  var s1=seg([bx,by],p1,w,w,0),s2=seg(p1,p2,w,w*.94,1),h=M([mz(p1[0],p2[0],.66),mz(p1[1],p2[1],.66)]);if(k>.7)L.rec(rd(h[0])-1,rd(h[1])-1,2,2,H,0,{en:s2});return s2}
+ var d=Q.d,t=Q.t,l1=o.l1||12,l2=o.l2||12,g;
+ function pul(){var A1=t[0],A2=t[1],bx=6,by=7,p=[bx,by,bx+cos(A1)*9,by+sin(A1)*9];p.push(p[2]+cos(A2)*9,p[3]+sin(A2)*9);var W=M(p);L.tubo([W[0],W[1],3.5*k,W[2],W[3],3.3*k,W[4],W[5],2.7*k],ORO,function(X,Y,A){var v=luzN(A.nx,A.ny);return(v>.4?4:v>-.3?3:2)+b},{so:[1,2,1]})}
+ function palma(){g=L.poly(M([-6,-4.6,1,-5,4,-9.4,8,-11,16,-10.4,18,-8.6,18,8.6,16,10,8,10.4,4,8.6,1,5,-6,4.6]),G,function(X,Y){var q=M.inv(X,Y),v=lz(X,Y,10);if(q[0]>15.4)return(v>-.2?4:3)+b;return(v>.34?4:v>-.3?3:2)+b},{so:[1,2,1]});
+  L.ln(M([15.2,-10,15.2,9.6]),G,0,{en:g});[-3.6,-.8].forEach(function(u){L.ln(M([u,-5,u,5]),G,1,{en:g})});[7,10.4].forEach(function(u){L.ln(M([u,-5.4,u,5]),G,1,{en:g})})}
+ if(!o.pf)pul();if(!o.df){dedo(16,-5.2,d[0][0],d[0][1],l1,l2,3.7);dedo(16,4.4,d[1][0],d[1][1],l1*.94,l2*.94,3.7)}palma();if(o.df){dedo(15,-5.2,d[0][0],d[0][1],l1,l2,3.7);dedo(15,4.4,d[1][0],d[1][1],l1*.94,l2*.94,3.7)}if(o.pf)pul();return M}
+/* PIE: bota de conector. Tobillo en el origen, punta hacia +x, suela en y=+9 */
+function pie(L,x,y,a,k,o){o=o||{};k=k||1;var M=mco(x,y,a,k,o.es),b=o.b||0,G=o.G||CAB,g,H=o.H||MET;
+ function lz(X,Y,g){var u=(M.inv(X,Y)[1]-1)/g*M.es;return luzN(-sin(a)*u,cos(a)*u)}
+ g=L.poly(M([9,-7.4,26,-6.4,28,-4.6,28,8,9,9]),H,function(X,Y){var q=M.inv(X,Y),v=lz(X,Y,8);if(q[0]>25.6)return 5+b;return(v>.3?5:v>-.34?4:2)+b},{so:[1,2,1]});
+ L.poly(M([15,-3.4,19.4,-3.2,19.4,.2,15,.2]),H,0,{en:g});L.poly(M([15,3,19.4,3,19.4,6,15,6]),H,0,{en:g});L.ln(M([12,-7,12,9]),H,2,{en:g});
+ g=L.poly(M([-5,-7,3,-7.4,8,-9,11,-8.6,11,9.4,-4,9.4,-7,6]),G,function(X,Y){var q=M.inv(X,Y),v=lz(X,Y,9);if(q[1]>6.6)return 1+b;return(v>.3?4:v>-.3?3:2)+b},{so:[1,2,1]});
+ L.ln(M([8,-9,8,9]),G,1,{en:g});L.ln(M([-1,-7,-1,5]),G,1,{en:g});L.ln(M([2.4,-7,2.4,5]),G,1,{en:g});
+ if(o.he)L.poly(M([3,-9.6,9,-10.6,9.6,-4,3.6,-3]),ORO,function(X,Y){return M.inv(X,Y)[1]<-6.6?4:3},{});return M}
 /* CORONA en tres cuartos: aro con espesor, picos que abren hacia afuera, perlas y gemas. (x,y) centro de la base; ang = giro alrededor del aro. o.sin: picos que faltan; o.de/ha: pedazo de aro */
 function corona(L,x,y,a,r,o){o=o||{};var es=o.es==null?.34:o.es,h=o.h||r*.36,gi=o.gi||0,n=o.n||7,M=mco(x,y,a,1,1),R=ORO,b=o.b||0,al=o.al||[1.1,.8,1.35,.85,1.2,.75,1],de=o.de==null?-PI:o.de,ha=o.ha==null?PI:o.ha,i;
  function P(t,Y,q){return[sin(t)*r*q,-Y+cos(t)*r*q*es]}
@@ -204,3 +209,6 @@ function neonL(L,p,R,o){o=o||{};var q=p.concat(p.slice(0,2));if(o.halo){L.tubo(t
 function rayo(L,p,R,w,o){o=o||{};var i;for(i=0;i<p.length-2;i+=2)L.tubo([p[i],p[i+1],w,p[i+2],p[i+3],w],R,2,{D:1,li:-1,fx:1});for(i=0;i<p.length-2;i+=2)L.tubo([p[i],p[i+1],w*.5,p[i+2],p[i+3],w*.5],R,4,{D:1,li:-1,fx:1})}
 /* chispa del chasquido: estrella dura de cuatro u ocho puntas */
 function chispa(L,x,y,r,R,n,a){n=n||8;[[1,2],[.72,3],[.42,4]].forEach(function(q){var p=[];for(var i=0;i<n*2;i++){var t=i/(n*2)*TAU+(a||0),k=(i%2?.3:(i%4?.62:1))*r*q[0];p.push(x+cos(t)*k,y+sin(t)*k)}L.poly(p,R,q[1],{fx:1,li:-1})})}
+
+/*DEV*/
+})();

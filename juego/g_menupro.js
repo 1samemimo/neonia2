@@ -51,8 +51,23 @@ wrench:["........kk..",".......klk.k","......kllkkk","......kllllk","......kllll
 camera:["","","...kkkk.....",".kkkllkkkkk.",".kllllllllk.",".klkkkkllrk.",".kkkcckklllk".slice(0,12),".kkcwwckllk.",".kkcwcckllk.",".klkcckklgk.",".kgggkkgggk.",".kkkkkkkkkk."],
 skull:["..kkkkkkkk..",".kwwwwwwwwk.",".kwwwwwwwwk.",".kwkkwwkkwk.",".kwkkwwkkwk.",".kwwwkkwwwk.","..kwwwwwwk..","..kwkwkwwk..","..kwkwkwwk..","...kkkkkk..."],
 vs:["","kk........kk","kwk......kwk",".kwk....kwk.","..kwk..kwk..","...kwkkwk...","....kwwk....","....kwwk....","...kwkkwk...",".kkyk..kykk.",".khk....khk.","kk........kk"],
+clap:["kkkkkkkkkkkk","kwwkkwwkkwwk","kkwwkkwwkkwk","kkkkkkkkkkkk","kllllllllllk","klkkllkkkllk","kllllllllllk","klkkkkllkklk","kllllllllllk","kggggggggggk","kkkkkkkkkkkk"],
+vol:["","....kk......","...klk..c...","kkkkllk..c..","klllllk.c.c.","klllllk.c.c.","klllllk.c.c.","kkkkllk.c.c.","...klk...c..","....kk..c..."],
+rev:["","...kkkkk....","..keeeeek.kk",".keekkkeekek","keek...keeek","kek...keeeek","kek...kkkkkk","kek.....kk..","keek...keek.",".keekkkeek..","..keeeeek...","...kkkkk...."],
+chat:["",".kkkkkkkkkk.","kwwwwwwwwwwk","kwkkwkkwkkwk","kwkkwkkwkkwk","kwwwwwwwwwwk","kllllllllllk",".kklkkkkkkk.","..klk.......","..kk........"],
+pin:["...kkkkkk...","..krrrrrrk..",".krrwwwwrrk.",".krwwwwwwrk.",".krwwwwwwrk.",".krrwwwwrrk.","..krrrrrrk..","...krrrrk...","....krrk....",".....kk....."],
+mano:["....kkkk....","..kkssksk...",".ksksksksk..",".ksksksksk..",".kssssssskk.",".kssssssksk.","kksssssssk..","ksssssssk...",".ksssssk....","..khhhk.....","...kkk......"],
+foco:["...kkkkkk...","..kyyyyyyk..",".kyywyyyytk.",".kywyyyyytk.",".kyyyyyyytk.","..kyyyyytk..","...kyyytk...","...klllgk...","...kgggdk...","....kkkk...."],
+chancla:["......kkkk..",".....kmmmmk.","....kmmkkmmk","...kmmkwkmmk","...kmmkwwkmk","..kmmmmkwkmk","..kmmmmmkkmk",".kmmmmmmmmk.",".kzmmmmmmk..",".kzzmmmmk...","..kzzzzk....","...kkkk....."],
+jabon:["....cc...c..","...cwwc.....","....cc..cc..","........cc..",".kkkkkkkkkk.","kwwmmmmmmmmk","kwmmmwwmmmzk","kmmmwmmmmmzk","kmmmmwwmmzzk",".kzzzzzzzzk.","..kkkkkkkk.."],
+guante:["....kkkkk...","..kkrrrrrkk.",".krrwrrrrrrk",".krwrrrrrrrk","kkrrrrrrrrrk","krkrrrrrrruk","krrkrrrrruuk",".kkrrrrruuk.","...kkkkkkk..","...kwwwwlk..","...kwwwllk..","...kkkkkkk.."],
+arena:[".kkkkkkkkkk.",".khhhhhhhhk.","..kwyyyywk..","..kwyyyylk..","...kwyylk...","....kylk....","....kylk....","...kwylwk...","..kwwyylwk..","..kwyyyylk..",".khhhhhhhhk.",".kkkkkkkkkk."],
+piedra:["...kkkkkk...","..klllllgk..",".kllkkllkgk.",".klklllklgk.",".kllkllkllgk","klkwkkkwklgk","kllkllllkggk","klllkkklllgk","kglllllllgdk",".kglkkkklgdk","..kggggggdk.","...kkkkkkk.."],
+dado:["","..kkkkkkkk..",".kwwwwwwwwk.","kwwrwwwwrwlk","kwwwwwwwwwlk","kwwwwrwwwwlk","kwwwwwwwwwlk","kwwrwwwwrwlk","kwwwwwwwwwlk",".klllllllgk.","..kkkkkkkk.."],
+masc:["","kkkk....kkkk","kyyykkkkrrrk","kykykrrkrkrk","kyyyyrrrrrrk","kykkyrrrkkrk",".kyyyrrkrrk.","..kkykrrrk..","....k.kkk..."],
+nota:["..kkkkkkkk..",".kffffffffk.".replace(/f/g,"s"),".kskkkkkksk.",".kssssssssk.",".kskkkkkssk.",".kssssssssk.",".kskkkkkksk.",".kssssrrssk.",".kssssrrssk.",".khhhhhhhhk.","..kkkkkkkk.."],
 dna:[".cc......mm.","..cc....mm..","...clllm....","....cmm.....","....mcc.....","...mlllc....","..mm....cc..",".mm......cc.",".mlllllllc..","..mm....cc..","...mm..cc..."]};
-var MAP={"🔒":"lock","🎟":"ticket","🎫":"ticket","🧪":"flask","🥀":"nocure","🐜":"bug","🔥":"fire","🎁":"gift","〰":"trail","✨":"xp","🛡":"shield","💖":"revive","🧲":"magnet","🧠":"brain","💎":"gem","💨":"wind","👑":"crown","🔇":"mute","🌑":"moon","🗡":"dagger","😡":"angry","💾":"disk","🕛":"clock","🪙":"coin","💰":"coin","◎":"coin","🏷":"tag","🎨":"paint","⚡":"bolt","💥":"boom","💫":"star","⭐":"star","🌟":"star","📸":"camera","💀":"skull","⬜":"off","✅":"ok","🏆":"trophy","🌶":"chili","📨":"mail","🎙":"mic","☁":"cloud","📱":"phone","📲":"phone","🌐":"globe","🛟":"ring","🧬":"dna","🧭":"compass","🛠":"wrench"};
+var MAP={"🔒":"lock","🎟":"ticket","🎫":"ticket","🧪":"flask","🥀":"nocure","🐜":"bug","🔥":"fire","🎁":"gift","〰":"trail","✨":"xp","🛡":"shield","💖":"revive","🧲":"magnet","🧠":"brain","💎":"gem","💨":"wind","👑":"crown","🔇":"mute","🌑":"moon","🗡":"dagger","😡":"angry","💾":"disk","🕛":"clock","🪙":"coin","💰":"coin","◎":"coin","🏷":"tag","🎨":"paint","⚡":"bolt","💥":"boom","💫":"star","⭐":"star","🌟":"star","📸":"camera","💀":"skull","⬜":"off","✅":"ok","🏆":"trophy","🌶":"chili","📨":"mail","🎙":"mic","☁":"cloud","📱":"phone","📲":"phone","🌐":"globe","🛟":"ring","🧬":"dna","🧭":"compass","🛠":"wrench","🎬":"clap","🎥":"clap","🎞":"clap","📷":"camera","🔊":"vol","🎧":"vol","🔁":"rev","💬":"chat","📍":"pin","👋":"mano","🙌":"mano","🤝":"mano","💡":"foco","👡":"chancla","🧼":"jabon","🥊":"guante","⏳":"arena","🗿":"piedra","⚔":"vs","🎲":"dado","🎭":"masc","📜":"nota","🦸":"star","📺":"phone","🍟":"gift","🕹":"disk","💚":"revive","🏟":"trophy"};
 var RX=new RegExp("("+Object.keys(MAP).join("|")+")\uFE0F?","gu"),SRC={};
 function pix(id){if(SRC[id])return SRC[id];var c=document.createElement("canvas");c.width=c.height=12;var g=c.getContext("2d"),m=D[id];for(var y=0;y<m.length;y++)for(var x=0;x<m[y].length;x++){var q=PAL[m[y][x]];if(q){g.fillStyle=q;g.fillRect(x,y,1,1)}}return SRC[id]=c}
 function pxe(id,k,al){var c=document.createElement("canvas");c.className="pxe";c.width=c.height=12;c.getContext("2d").drawImage(pix(id),0,0);c.style.width=c.style.height=12*k+"px";if(al){c.setAttribute("role","img");c.setAttribute("aria-label",al)}else c.setAttribute("aria-hidden","true");return c}
@@ -61,15 +76,17 @@ var SKIP={SCRIPT:1,STYLE:1,INPUT:1,TEXTAREA:1};
 function emojify(root){if(!root||root.nodeType!==1&&root.nodeType!==3)return;var L=[],w;if(root.nodeType===3)L.push(root);else{if(SKIP[root.tagName]||root.closest(".chatl,.nopx"))return;w=document.createTreeWalker(root,4);var t;while(t=w.nextNode())L.push(t)}
  L.forEach(function(t){var v=t.nodeValue;if(!v)return;RX.lastIndex=0;if(!RX.test(v))return;var p=t.parentNode;if(!p||SKIP[p.tagName])return;var fs=parseFloat(getComputedStyle(p).fontSize)||14,k=Math.max(1,Math.round(fs/12)),f=document.createDocumentFragment(),i=0;
   v.replace(RX,function(a,b,at){if(at>i)f.appendChild(document.createTextNode(v.slice(i,at)));f.appendChild(pxe(MAP[b],k));i=at+a.length;return a});if(i<v.length)f.appendChild(document.createTextNode(v.slice(i)));p.replaceChild(f,t)})}
+U.emojify=emojify;if(N.TOAST_U)N.TOAST_U.emojify=emojify;
 /* ---------- barra de arriba ---------- */
 var INFO={prep:["play","#2cf5ff"],estelar:["logros","#ffc62e"],tabla:["logros","#ff4fd8"],posadas:["cal","#ffd23c"],parche:["taller","#3dff7a"],historias:["codice","#ff4fd8"],alhilo:["logros","#ff5a6a"],heroes:["heroe","#2cf5ff"],taller:["taller","#ff9f3c"],logros:["logros","#ffd23c"],amigos:["amigos","#ff4fd8"],club:["club","#ff8fc0"],opciones:["opc","#a59cd0"],perfil:["heroe","#2cf5ff"],creditos:["cred","#ff4f7a"],codice:["codice","#8f84ff"],diario:["cal","#ff4f5e"],tienda:["tienda","#ffd23c"],pase:["pase","#b07aff"],gacha:["gacha","#ff4fd8"],album:["codice","#ffd23c"],dev:["dev","#ff9f3c"],objetos:["objetos","#3dff7a"],loteria:["loteria","#ff8a1f"],pruebas:["dev","#3dff7a"]};
 var NAME={perfil:"Perfil",estelar:"Función Estelar",tabla:"Clasificatoria",posadas:"Posadas Neón",parche:"Notas del parche",historias:"Historias",alhilo:"Jefes al hilo",gacha:"Cápsulas",album:"Álbum",creditos:"Créditos",dev:"Taller del desarrollador",amigos:"Con amigos"};
+INFO.cartel=["cartel","#ff6b7a"];INFO.mas=["mas","#b9afde"];INFO.contratos=["cartel","#ff6b7a"];NAME.cartel="Cartelera";NAME.mas="Más";NAME.contratos="Contratos";U.BAR={INFO:INFO,NAME:NAME,raiz:{}};
 var bar=h("header","tbar");bar.id="tbar";bar.hidden=true;
 var bk=h("button","tbk");bk.type="button";bk.setAttribute("aria-label","Volver");
 (function(){var c=document.createElement("canvas");c.width=9;c.height=9;c.className="tbc";var g=c.getContext("2d"),m=["....kk...","...kwk...","..kwwkkkk",".kwwwwwwk","kwwwwwwwk",".kwwwwwwk","..kwwkkkk","...kwk...","....kk..."];m.forEach(function(r,y){for(var x=0;x<9;x++){var q=PAL[r[x]];if(q){g.fillStyle=q;g.fillRect(x,y,1,1)}}});bk.appendChild(c)})();
 bk.appendChild(h("span",null,"Volver"));var tt=h("div","tbt"),tr=h("div","tbr"),tl=h("i","tbl");bar.appendChild(bk);bar.appendChild(tt);bar.appendChild(tr);bar.appendChild(tl);document.body.appendChild(bar);
 function goBack(){var b=UI.querySelector("[data-back]")||UI.querySelector(".back");if(b)b.click();else if(!N.busy){SFX.play("atras");N.go("menu")}}
-bk.addEventListener("click",function(){SFX.play("atras");goBack()});
+bk.addEventListener("click",function(){SFX.play("atras");U.goBack()});
 U.goBack=goBack;
 var up=h("button","tup","");up.type="button";up.setAttribute("aria-label","Subir al inicio");up.hidden=true;up.appendChild(h("b",null,"▲"));document.body.appendChild(up);up.addEventListener("click",function(){SFX.play("mover");UI.scrollTo({top:0,behavior:"smooth"})});
 UI.addEventListener("scroll",function(){up.hidden=!(INFO[N.scr]&&UI.scrollTop>UI.clientHeight*1.2)},{passive:true});
@@ -77,9 +94,10 @@ var last="";
 function decorate(){var s=N.scr,inf=INFO[s],on=!!inf&&!!UI.firstElementChild;document.body.classList.toggle("tb",on);bar.hidden=!on;up.hidden=true;if(!on){last="";document.body.removeAttribute("data-scr");return}
  document.body.dataset.scr=s;document.documentElement.style.setProperty("--ac",inf[1]);
  var t1=UI.querySelector("h1"),sm=t1&&t1.querySelector("small"),nm="";if(t1){var c=t1.cloneNode(true);[].forEach.call(c.querySelectorAll("small"),function(x){x.remove()});nm=c.textContent.trim()}
- tt.innerHTML="";var ic=U.pxIcon(inf[0]);tt.appendChild(ic);var tx=h("div");tt.appendChild(tx);var b=h("b");b.textContent=NAME[s]||nm||s;b.setAttribute("role","heading");b.setAttribute("aria-level","1");tx.appendChild(b);if(sm){var q=h("small");q.textContent=sm.textContent.trim();tx.appendChild(q)}
+ tt.innerHTML="";var ic=U.pxIcon(inf[0],40);tt.appendChild(ic);var tx=h("div");tt.appendChild(tx);var b=h("b");b.textContent=NAME[s]||nm||s;b.setAttribute("role","heading");b.setAttribute("aria-level","1");tx.appendChild(b);if(sm){var q=h("small");q.textContent=sm.textContent.trim();tx.appendChild(q)}
  tr.innerHTML="";var tags=UI.querySelectorAll(".shead .chipsTag,.t2head .chipsTag,.heroesS>.chipsTag");[].forEach.call(tags,function(x){tr.appendChild(x)});
  bar.classList.toggle("many",tags.length>1);if(tags.length>1&&innerWidth<=480)[].forEach.call(tags,function(x){if(!x.classList.contains("gtag"))return;x.setAttribute("aria-label",x.textContent.trim());[].forEach.call(x.childNodes,function(q){if(q.nodeType===3)q.nodeValue=q.nodeValue.replace(/\s*(fichas?|estrellitas?)/,"")})});
+ bk.hidden=!!U.BAR.raiz[s];bar.classList.toggle("raiz",bk.hidden);
  if(last!==s){last=s;UI.scrollTop=0;bar.classList.remove("in");void bar.offsetWidth;bar.classList.add("in")}
  try{if(s==="logros")logros()}catch(e){console.warn(e)}
  var a=UI.querySelector(".ctabs .on,.worlds .on");if(a&&a.parentNode.scrollWidth>a.parentNode.clientWidth+4)a.parentNode.scrollLeft=a.offsetLeft-a.parentNode.clientWidth/2+a.offsetWidth/2}
@@ -97,13 +115,13 @@ new MutationObserver(function(M){var root=false;M.forEach(function(m){if(m.targe
 new MutationObserver(function(M){M.forEach(function(m){[].forEach.call(m.addedNodes,emojify)})}).observe(OV,{childList:true,subtree:true});
 /* ---------- gesto desde la orilla izquierda ---------- */
 var sx=0,sy=0,sw=0;addEventListener("touchstart",function(e){var t=e.touches[0];sw=!bar.hidden&&t.clientX<26&&e.touches.length===1;sx=t.clientX;sy=t.clientY},{passive:true});
-addEventListener("touchend",function(e){if(!sw)return;sw=0;var t=e.changedTouches[0];if(t.clientX-sx>70&&Math.abs(t.clientY-sy)<60&&!OV.firstElementChild){SFX.play("atras");goBack()}},{passive:true});
+addEventListener("touchend",function(e){if(!sw)return;sw=0;var t=e.changedTouches[0];if(t.clientX-sx>70&&Math.abs(t.clientY-sy)<60&&!OV.firstElementChild){SFX.play("atras");U.goBack()}},{passive:true});
 /* ---------- botón Atrás del teléfono (solo en la página propia, no dentro de otra app) ---------- */
 var top1=false;try{top1=window.top===window.self}catch(e){}
 if(top1&&/^https?:/.test(location.protocol)&&history.pushState){var armed=0,exitT=0;function arm(){if(armed)return;armed=1;try{history.pushState({neo:1},"")}catch(e){}}
  addEventListener("pointerdown",arm,{passive:true});
  addEventListener("popstate",function(){armed=0;if(N.scr==="game"){var R=N.R;if(R&&!R.over&&!R.paused&&!R.choosing&&N.pause)N.pause();arm();return}
-  if(!bar.hidden){goBack();arm();return}
+  if(!bar.hidden){U.goBack();arm();return}
   if(Date.now()-exitT<2500){history.back();return}exitT=Date.now();N.toast("¿Salir de NEONIA?","Toca Atrás otra vez para salir.");arm()})}
 /* ---------- estilos ---------- */
 var coin=pix("coin").toDataURL(),chev=(function(){var c=document.createElement("canvas");c.width=5;c.height=7;var g=c.getContext("2d");g.fillStyle="#fff";["w....","ww...","www..","wwww.","www..","ww...","w...."].forEach(function(r,y){for(var x=0;x<5;x++)if(r[x]==="w")g.fillRect(x,y,1,1)});return c.toDataURL()})();

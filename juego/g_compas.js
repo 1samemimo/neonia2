@@ -158,7 +158,12 @@ CO.pon=function(id){S().on=S().on===id?"":id;N.save()};
 
 /* ================= CUADROS ================= */
 var CA={},CAO=[];
-CO.cuadro=function(id,an,f,k){k=k||1;var key=id+an+f+"x"+k;if(CA[key])return CA[key];if(!D[id])return null;var pad=2,s=new PX.S(rd((32+pad*2)*k),rd((34+pad)*k),Object.assign({},PA,PALC[id]||{}));s.sc=k;s.ox=pad;s.oy=pad+1;var o=sn(f/6*TAU);D[id](s,an==="idle"?o*.45:o,f,an==="gracia");var c=s.render({vivo:1});if(k>1){CAO.push(key);if(CAO.length>90)delete CA[CAO.shift()]}return CA[key]=c};
+/* CO.ARTE[id]={mini,gran}: dibujo nativo de 36×36 (partida) y de 108×108 (tarjetas). El de 2× es el mini al doble exacto: nada se estira a medias */
+CO.ARTE=CO.ARTE||{};
+CO.cuadro=function(id,an,f,k){k=k||1;var AR=CO.ARTE[id],key=id+an+f+"x"+k;if(CA[key])return CA[key];
+ if(AR&&AR.mini&&AR.gran){if(k===2){var m1=CO.cuadro(id,an,f,1),d=document.createElement("canvas");d.width=d.height=72;var gd=d.getContext("2d");gd.imageSmoothingEnabled=false;gd.drawImage(m1,0,0,72,72);return CA[key]=d}
+  var L=k>=3?108:36,q=new PX.S(L,L,{}),c0=k>=3?AR.gran(q,an,f):AR.mini(q,an,f);if(!c0||!c0.width)c0=q.render({vivo:1});if(k>1){CAO.push(key);if(CAO.length>90)delete CA[CAO.shift()]}return CA[key]=c0}
+if(!D[id])return null;var pad=2,s=new PX.S(rd((32+pad*2)*k),rd((34+pad)*k),Object.assign({},PA,PALC[id]||{}));s.sc=k;s.ox=pad;s.oy=pad+1;var o=sn(f/6*TAU);D[id](s,an==="idle"?o*.45:o,f,an==="gracia");var c=s.render({vivo:1});if(k>1){CAO.push(key);if(CAO.length>90)delete CA[CAO.shift()]}return CA[key]=c};
 /* en el mundo lleva un filo claro: así nadie lo confunde con un bug */
 var FI={};function filo(id,an,f){var k=id+an+f;if(FI[k])return FI[k];var a=CO.cuadro(id,an,f,1);if(!a)return null;var w=a.width,q=a.height,c=document.createElement("canvas");c.width=w+2;c.height=q+2;var g=c.getContext("2d");g.drawImage(a,1,1);var im=g.getImageData(0,0,w+2,q+2),d=im.data,o=new Uint8Array((w+2)*(q+2)),i,x,y;for(i=0;i<o.length;i++)o[i]=d[i*4+3]>40?1:0;for(y=1;y<q+1;y++)for(x=1;x<w+1;x++){i=y*(w+2)+x;if(o[i])continue;if(o[i-1]||o[i+1]||o[i-w-2]||o[i+w+2]){d[i*4]=190;d[i*4+1]=246;d[i*4+2]=255;d[i*4+3]=150}}g.putImageData(im,0,0);return FI[k]=c}
 /* lienzo vivo para menús: k = tamaño nativo del dibujo; se actualiza solo */

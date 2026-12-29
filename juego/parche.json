@@ -1,42 +1,560 @@
-{"v":"1.2","fecha":"23 dic 2026",
-"armas":{"error":{"dmg": [0.7, 0.55, 0.5, 0.5], "cd": 1.1, "area": [0.55, 0.64, 0.7, 0.72]},
- "petardo":{"dmg": [0.65, 0.55, 0.5, 0.5], "cd": 1.05, "area": [0.6, 0.7, 0.74, 0.75]},
- "aerosol":{"dmg": [0.55, 0.65, 0.8, 0.65]},
- "chancla":{"dmg": [0.78, 0.66, 0.55, 0.68]},
- "monedas":{"dmg": [1.05, 0.75, 0.52, 0.58]},
- "llave":{"dmg": [1.1, 0.62, 0.7, 0.9]},
- "estrella":{"dmg": [0.85, 0.8, 0.8, 1.1]},
- "sombrero":{"dmg": [0.8, 0.9, 0.85, 1.25]},
- "papas":{"dmg": [0.85, 0.82, 0.8, 0.75]},
- "dron":{"dmg": [1.45, 1, 0.8, 0.8]},
- "cursor":{"dmg": [1.45, 0.95, 0.8, 0.9]},
- "rayo":{"dmg": [1, 1.05, 1.05, 0.85]},
- "aullido":{"dmg": [1.2, 1.4, 1.35, 0.75]},
- "bajo":{"dmg": [0.95, 1.25, 1.15, 1.6]},
- "nitro":{"dmg": [0.85, 1.55, 1.7, 1.7], "area": [1, 1.15, 1.25, 1.3]},
- "lazo":{"dmg": [1.1, 1.4, 1.35, 1.6]},
- "maraca":{"dmg": [1.2, 1.5, 1.4, 1.9]},
- "niebla":{"dmg": [1.25, 1.5, 1.45, 1.65], "area": [1.05, 1.08, 1.05, 1.05]},
- "chile":{"dmg": [1.5, 1.55, 1.6, 2], "area": [1.08, 1.08, 1.08, 1.2]},
- "yoyo":{"dmg": [1.3, 1.6, 1.35, 1.6], "area": [1.15, 1.15, 1.1, 1.25]},
- "disco":{"dmg": [1.5, 1.8, 1.75, 1.9], "area": [1.2, 1.2, 1.15, 1.3]},
- "zarpazo":{"dmg": [1.7, 1.7, 1.45, 1.5], "area": [1.25, 1.2, 1.15, 1.15]}},
-"heroes":{"volt":{"dmg": 0.93},
- "pixa":{"dmg": 0.88},
- "glitchy":{"dmg": 0.88}},
-"bichos":{},
-"jefes":{"antivirus":{"hp": 0.88}},
-"zonas":{"nube":{"hp": 1.07},
- "feria":{"hp": 1.12},
- "panteon":{"hp": 0.93},
- "xochimilco":{"hp": 0.93},
- "saul":{"hp": 0.88},
- "cine":{"hp": 0.93}},
-"notas":[
- ["ajuste", "La Nube", "Sus bugs aguantan un poco más: se ganaba casi sin querer."],
- ["ajuste", "Feria Neón", "Sus bugs aguantan un poco más: se ganaba casi sin querer."],
- ["ajuste", "Panteón de Cempasúchil", "Sus bugs aguantan un poco menos: casi nadie llegaba al final."],
- ["ajuste", "Canales de Xochimilco", "Sus bugs aguantan un poco menos: casi nadie llegaba al final."],
- ["baja", "Dra. Cuarentena", "Tiene 12 % menos vida: la pelea se hacía muy larga."],
- ["ajuste", "Reto de Saúl", "Sus bugs aguantan un poco menos: casi nadie llegaba al final."],
- ["ajuste", "Cine de Medianoche", "Sus bugs aguantan un poco menos: casi nadie llegaba al final."]]}
+{
+ "v": "1.3",
+ "fecha": "28 dic 2026",
+ "armas": {
+  "error": {
+   "dmg": [
+    0.7,
+    0.55,
+    0.5,
+    0.5
+   ],
+   "cd": 1.1,
+   "area": [
+    0.55,
+    0.64,
+    0.7,
+    0.72
+   ]
+  },
+  "petardo": {
+   "dmg": [
+    0.65,
+    0.55,
+    0.5,
+    0.5
+   ],
+   "cd": 1.05,
+   "area": [
+    0.6,
+    0.7,
+    0.74,
+    0.75
+   ]
+  },
+  "aerosol": {
+   "dmg": [
+    0.55,
+    0.65,
+    0.8,
+    0.65
+   ]
+  },
+  "chancla": {
+   "dmg": [
+    0.78,
+    0.66,
+    0.55,
+    0.68
+   ]
+  },
+  "monedas": {
+   "dmg": [
+    1.05,
+    0.75,
+    0.52,
+    0.58
+   ]
+  },
+  "llave": {
+   "dmg": [
+    1.1,
+    0.62,
+    0.7,
+    0.9
+   ]
+  },
+  "estrella": {
+   "dmg": [
+    0.85,
+    0.8,
+    0.8,
+    1.1
+   ]
+  },
+  "sombrero": {
+   "dmg": [
+    0.8,
+    0.9,
+    0.85,
+    1.25
+   ]
+  },
+  "papas": {
+   "dmg": [
+    0.85,
+    0.82,
+    0.8,
+    0.75
+   ]
+  },
+  "dron": {
+   "dmg": [
+    1.45,
+    1,
+    0.8,
+    0.8
+   ]
+  },
+  "cursor": {
+   "dmg": [
+    1.45,
+    0.95,
+    0.8,
+    0.9
+   ]
+  },
+  "rayo": {
+   "dmg": [
+    1,
+    1.05,
+    1.05,
+    0.85
+   ]
+  },
+  "aullido": {
+   "dmg": [
+    1.2,
+    1.4,
+    1.35,
+    0.75
+   ]
+  },
+  "bajo": {
+   "dmg": [
+    0.95,
+    1.25,
+    1.15,
+    1.6
+   ]
+  },
+  "nitro": {
+   "dmg": [
+    0.85,
+    1.55,
+    1.7,
+    1.7
+   ],
+   "area": [
+    1,
+    1.15,
+    1.25,
+    1.3
+   ]
+  },
+  "lazo": {
+   "dmg": [
+    1.1,
+    1.4,
+    1.35,
+    1.6
+   ]
+  },
+  "maraca": {
+   "dmg": [
+    1.2,
+    1.5,
+    1.4,
+    1.9
+   ]
+  },
+  "niebla": {
+   "dmg": [
+    1.25,
+    1.5,
+    1.45,
+    1.65
+   ],
+   "area": [
+    1.05,
+    1.08,
+    1.05,
+    1.05
+   ]
+  },
+  "chile": {
+   "dmg": [
+    1.5,
+    1.55,
+    1.6,
+    2
+   ],
+   "area": [
+    1.08,
+    1.08,
+    1.08,
+    1.2
+   ]
+  },
+  "yoyo": {
+   "dmg": [
+    1.3,
+    1.6,
+    1.35,
+    1.6
+   ],
+   "area": [
+    1.15,
+    1.15,
+    1.1,
+    1.25
+   ]
+  },
+  "disco": {
+   "dmg": [
+    1.5,
+    1.8,
+    1.75,
+    1.9
+   ],
+   "area": [
+    1.2,
+    1.2,
+    1.15,
+    1.3
+   ]
+  },
+  "zarpazo": {
+   "dmg": [
+    1.7,
+    1.7,
+    1.45,
+    1.5
+   ],
+   "area": [
+    1.25,
+    1.2,
+    1.15,
+    1.15
+   ]
+  },
+  "recado": {
+   "dmg": [
+    0.45,
+    0.85,
+    0.72,
+    1.0
+   ]
+  },
+  "tortillas": {
+   "dmg": [
+    0.45,
+    0.68,
+    0.66,
+    0.86
+   ]
+  },
+  "bobina": {
+   "dmg": [
+    0.25,
+    0.55,
+    1.05,
+    1.2
+   ],
+   "area": [
+    0.66,
+    0.9,
+    1,
+    1
+   ]
+  },
+  "cable": {
+   "dmg": [
+    0.5,
+    0.68,
+    0.86,
+    1.23
+   ]
+  },
+  "cafe": {
+   "dmg": [
+    0.33,
+    0.86,
+    1.25,
+    2.1
+   ]
+  },
+  "nube": {
+   "dmg": [
+    0.55,
+    0.88,
+    0.76,
+    0.5
+   ]
+  },
+  "cortafuegos": {
+   "dmg": [
+    1.7,
+    1.65,
+    2.9,
+    4.0
+   ]
+  },
+  "seleccion": {
+   "dmg": [
+    0.6,
+    1.2,
+    1.15,
+    0.52
+   ]
+  },
+  "clavas": {
+   "dmg": [
+    1.1,
+    0.84,
+    0.75,
+    0.63
+   ]
+  },
+  "maroma": {
+   "dmg": [
+    1.8,
+    1.7,
+    1.6,
+    1.0
+   ]
+  },
+  "tragam": {
+   "dmg": [
+    0.55,
+    0.92,
+    0.74,
+    0.82
+   ]
+  },
+  "vitrina": {
+   "dmg": [
+    1.6,
+    3.4,
+    3.6,
+    3.4
+   ]
+  },
+  "multas": {
+   "dmg": [
+    1.0,
+    1.1,
+    1.65,
+    1.9
+   ]
+  },
+  "rin": {
+   "dmg": [
+    0.42,
+    0.82,
+    0.47,
+    0.54
+   ],
+   "area": [
+    0.8,
+    1,
+    1,
+    1
+   ]
+  },
+  "ventana": {
+   "dmg": [
+    4,
+    2.3,
+    1.05,
+    1.9
+   ]
+  },
+  "eco": {
+   "dmg": [
+    0.78,
+    0.98,
+    1.16,
+    1.75
+   ]
+  },
+  "bocina": {
+   "dmg": [
+    0.2,
+    0.62,
+    1.35,
+    1.4
+   ],
+   "area": [
+    0.6,
+    0.85,
+    1,
+    1
+   ]
+  },
+  "saludo": {
+   "dmg": [
+    0.28,
+    0.84,
+    1.35,
+    0.52
+   ],
+   "area": [
+    0.68,
+    0.92,
+    1,
+    1
+   ]
+  },
+  "lata": {
+   "dmg": [
+    0.36,
+    0.76,
+    0.58,
+    0.68
+   ]
+  },
+  "perro": {
+   "dmg": [
+    0.2,
+    0.24,
+    0.19,
+    0.34
+   ],
+   "area": [
+    0.75,
+    0.9,
+    1,
+    1
+   ]
+  },
+  "escoba": {
+   "dmg": [
+    1.6,
+    2.7,
+    2.1,
+    1.95
+   ]
+  },
+  "chisme": {
+   "dmg": [
+    0.86,
+    0.9,
+    0.68,
+    0.48
+   ]
+  },
+  "hueso": {
+   "dmg": [
+    4.4,
+    1.85,
+    1.95,
+    2.65
+   ]
+  },
+  "almas": {
+   "dmg": [
+    3.4,
+    1.9,
+    1.4,
+    2.0
+   ]
+  },
+  "estambre": {
+   "dmg": [
+    1.1,
+    2.4,
+    4.2,
+    3.9
+   ]
+  },
+  "rondin": {
+   "dmg": [
+    1.35,
+    1.3,
+    1.18,
+    1.02
+   ]
+  },
+  "salsa": {
+   "dmg": [
+    1.8,
+    1.28,
+    2.05,
+    1.15
+   ]
+  },
+  "refresco": {
+   "dmg": [
+    0.7,
+    0.72,
+    0.94,
+    1.12
+   ]
+  }
+ },
+ "heroes": {
+  "volt": {
+   "dmg": 0.93
+  },
+  "pixa": {
+   "dmg": 0.88
+  },
+  "glitchy": {
+   "dmg": 0.88
+  }
+ },
+ "bichos": {},
+ "jefes": {
+  "antivirus": {
+   "hp": 0.88
+  }
+ },
+ "zonas": {
+  "nube": {
+   "hp": 1.07
+  },
+  "feria": {
+   "hp": 1.12
+  },
+  "panteon": {
+   "hp": 0.93
+  },
+  "xochimilco": {
+   "hp": 0.93
+  },
+  "saul": {
+   "hp": 0.88
+  },
+  "cine": {
+   "hp": 0.93
+  }
+ },
+ "notas": [
+  [
+   "nuevo",
+   "28 armas propias",
+   "Cada héroe estrena dos armas que solo él puede usar, cada una con su evolución. La primera ya la traes; la segunda se abre al ganar una zona con ese héroe."
+  ],
+  [
+   "nuevo",
+   "De la casa",
+   "Las armas de un mismo héroe se marcan entre ellas: lo que toca una, la otra lo remata más fuerte."
+  ],
+  [
+   "nuevo",
+   "Échale crema",
+   "Cuando ya llevas todo al máximo siguen saliendo mejoras. Ya no hay niveles que no sirvan."
+  ],
+  [
+   "nuevo",
+   "Compañeros",
+   "Los 15 se volvieron a dibujar de cero, en grande para tu vitrina y en chico para la partida. Hacen lo mismo que antes, pero ahora se nota qué son."
+  ],
+  [
+   "ajuste",
+   "Vida de los jefes",
+   "Ahora toma en cuenta las armas propias, para que la pelea dure lo que debe con cualquier combinación."
+  ],
+  [
+   "sube",
+   "Celulares",
+   "Se corrigió algo que hacía trabajar de más al teléfono en las hordas. Más cuadros por segundo con la misma calidad."
+  ],
+  [
+   "sube",
+   "Cámara",
+   "Ya no se acerca cuando baja la calidad: siempre ves la misma calle."
+  ]
+ ]
+}

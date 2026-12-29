@@ -195,7 +195,11 @@ function walk(m,x,y,w,h,o){o=o||{};m.paint(x,y,w,h,"acera",{c:o.c});m.draw(funct
 /* paso de cebra */
 function zebra(m,x,y,w,h){m.draw(function(g){if(w>h){for(var i=x+4;i<x+w-4;i+=10)R(g,i,y+3,6,h-6,"rgba(220,216,240,.72)")}else for(var j=y+4;j<y+h-4;j+=10)R(g,x+3,j,w-6,6,"rgba(220,216,240,.72)")})}
 function manhole(m,x,y){m.draw(function(g){g.fillStyle="#24223a";g.beginPath();g.ellipse(x,y,8,4.5,0,0,TAU);g.fill();g.fillStyle="#3a3658";for(var i=-5;i<=5;i+=2)R(g,x+i,y-2,1,4,"#3a3658");R(g,x-7,y-1,14,1,"#2e2a48")});m.emit.push({x:x,y:y,k:"vapor"})}
-function puddle(m,x,y,w,c){m.water.push({x:x,y:y,w:w,h:Math.max(3,w*.28),c:c||"#ff4fd8"});m.draw(function(g){g.fillStyle="#1c1f48";g.beginPath();g.ellipse(x,y,w,Math.max(3,w*.28),0,0,TAU);g.fill();g.fillStyle="rgba(255,79,216,.25)";R(g,x-w*.4,y-1,w*.5,1,c||"#ff4fd8")})}
+/* charco chico: orilla dispareja, borde hundido arriba, filo de luz abajo y el reflejo del neón partido por el agua */
+function puddle(m,x,y,w,c){c=c||"#ff4fd8";var h=Math.max(3,Math.round(w*.3));m.water.push({x:x,y:y,w:w*.8,h:h,c:c});m.draw(function(g){var X=Math.round(x),Y=Math.round(y),s=(X*7+Y*13)%97,j;function an(j){var q=j/(h+.5),b=Math.sqrt(Math.max(0,1-q*q))*w;return[Math.round(-b*(1+.16*Math.sin(j*1.7+s))-(j===((s%3)-1)?w*.16:0)),Math.round(b*(1+.14*Math.sin(j*2.1+s*1.3))+(j===(s%2)?w*.2:0))]}
+ for(j=-h;j<=h;j++){var a=an(j),v=(j+h)/(2*h);g.globalAlpha=.8;R(g,X+a[0],Y+j,a[1]-a[0],1,v<.4?"#0b0a24":v<.72?"#141a40":"#1d2958")}
+ for(j=-h;j<=h;j++){var e=an(j),f=j>-h?an(j-1):[0,0],k=j<h?an(j+1):[0,0];g.globalAlpha=.8;if(f[0]>e[0])R(g,X+e[0],Y+j,f[0]-e[0],1,"#05030e");if(f[1]<e[1])R(g,X+f[1],Y+j,e[1]-f[1],1,"#05030e");if(j===-h)R(g,X+e[0],Y+j,e[1]-e[0],1,"#05030e");g.globalAlpha=.5;if(k[0]>e[0])R(g,X+e[0],Y+j,k[0]-e[0],1,"#7f9ae0");if(k[1]<e[1])R(g,X+k[1],Y+j,e[1]-k[1],1,"#7f9ae0")}
+ var rx=X+Math.round(Math.sin(s)*w*.25);for(j=-h+1;j<h;j++){if((j+s)%4===2)continue;var z=2+Math.round((j+h)/(2*h)*w*.16),o=Math.round(Math.sin(j*1.9+s));g.globalAlpha=.5-.18*(j+h)/(2*h);R(g,rx-z+o,Y+j,z*2,1,c);g.globalAlpha=.4;R(g,rx-(z>>1)+o,Y+j,Math.max(1,z>>1),1,"#fff4e0")}g.globalAlpha=1})}
 function grafiti(m,x,y,w,txtS,c){m.draw(function(g){ST.txt(g,txtS,x,y,c);ST.txt(g,txtS,x+1,y,PX.mix(c,"#000000",.4))})}
 /* calcomanías del piso: grietas, manchas, basura, hojas, coladeras, tuberías, circuitos… (dan vida al suelo) */
 function decals(m,x,y,w,h,set,dens){m.draw(function(g){var n=Math.floor(w*h*(dens||1)/2600),r=M.rng(x*13+y*7+w);for(var i=0;i<n;i++){var k=set[Math.floor(r()*set.length)],px=x+r()*w,py=y+r()*h,j;

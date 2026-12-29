@@ -14,10 +14,10 @@ var G={barrio:[.46,"#1a0a38","#ff4fd8",0],tianguis:[.38,"#2a1020","#ffb02e",1],a
  badbuncio:[.38,"#1a0e08","#ffb02e",1],mia:[.36,"#1a0820","#ff6fd8",0],_:[.42,"#140a28","#b07aff",0]};
 function rgb(h){var n=parseInt(h.slice(1),16);return[n>>16&255,n>>8&255,n&255]}
 A.post=function(g,t,cx,cy,LW,LH){var R=N.R;if(!R||!R.P||N.scr!=="game")return;if(R.ev&&R.ev.k==="apagon")return;var S=R.S||{},cf=G[S.map||S.id]||G[S.id]||G._,P=R.P;
- var w=Math.ceil(LW/2),h=Math.ceil(LH/2);if(!LM||LM.width!==w||LM.height!==h){LM=document.createElement("canvas");LM.width=w;LM.height=h;lg=LM.getContext("2d",{willReadFrequently:true});A._f=0}
+ var dv=LW*LH>300000?3:2,w=Math.ceil(LW/dv),h=Math.ceil(LH/dv);if(!LM||LM.width!==w||LM.height!==h){LM=document.createElement("canvas");LM.width=w;LM.height=h;lg=LM.getContext("2d",{willReadFrequently:true});A._f=0}
  A._f=(A._f||0)+1;var redo=A._f===1||A._f%(A.cada||2)===0;if(redo){
  lg.globalCompositeOperation="source-over";lg.fillStyle="#000";lg.fillRect(0,0,w,h);lg.globalCompositeOperation="destination-out";
- function hole(x,y,r,a){if(x+r<0||y+r<0||x-r>LW||y-r>LH)return;x/=2;y/=2;r/=2;var gr=lg.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,"rgba(0,0,0,"+a+")");gr.addColorStop(.5,"rgba(0,0,0,"+(a*.7)+")");gr.addColorStop(1,"rgba(0,0,0,0)");lg.fillStyle=gr;lg.fillRect(x-r,y-r,r*2,r*2)}
+ function hole(x,y,r,a){if(x+r<0||y+r<0||x-r>LW||y-r>LH)return;x/=dv;y/=dv;r/=dv;var gr=lg.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,"rgba(0,0,0,"+a+")");gr.addColorStop(.5,"rgba(0,0,0,"+(a*.7)+")");gr.addColorStop(1,"rgba(0,0,0,0)");lg.fillStyle=gr;lg.fillRect(x-r,y-r,r*2,r*2)}
  hole(P.x-cx,P.y-14-cy,104,1);
  var mp=R.map;if(mp&&mp.lights)for(var i=0;i<mp.lights.length;i++){var l=mp.lights[i],a=Math.min(1,l[4]*2.6);if(l[5])a*=Math.sin(t*23+l[0])>-.7?1:.35;hole(l[0]-cx,l[1]-cy,l[2]*1.6,a)}
  if(R.B)for(var j=0,n=0;j<R.B.length&&n<40;j++){var b=R.B[j];if(b&&b.x!=null){hole(b.x-cx,b.y-cy,16,.45);n++}}
@@ -28,7 +28,7 @@ A.post=function(g,t,cx,cy,LW,LH){var R=N.R;if(!R||!R.P||N.scr!=="game")return;if
  /* posterizado con tramado ordenado y teñido con el color de sombra del mundo */
  var id=lg.getImageData(0,0,w,h),d=id.data,sc=rgb(cf[1]),dk=cf[0]*255;
  for(var y=0;y<h;y++)for(var x=0;x<w;x++){var k=(y*w+x)*4,v=d[k+3]/255*7+(BAY[(y&3)*4+(x&3)]/16-.5)*.34;v=v<0?0:v>7?7:Math.round(v);/* multiplica: los negros de tinta siguen negros y la sombra se tiñe */var m=v/7*Math.min(1,cf[0]*1.32);d[k]=255-(255-Math.min(255,sc[0]*2.2+26))*m;d[k+1]=255-(255-Math.min(255,sc[1]*2.2+22))*m;d[k+2]=255-(255-Math.min(255,sc[2]*2.2+44))*m;d[k+3]=255}
- lg.putImageData(id,0,0)}g.save();g.imageSmoothingEnabled=false;g.globalCompositeOperation="multiply";g.drawImage(LM,0,0,w*2,h*2);g.globalCompositeOperation="source-over";
+ lg.putImageData(id,0,0)}g.save();g.imageSmoothingEnabled=false;g.globalCompositeOperation="multiply";g.drawImage(LM,0,0,w*dv,h*dv);g.globalCompositeOperation="source-over";
  if(A.simple){g.restore();return}
  /* baño de color tipo LUT */
  g.globalCompositeOperation="soft-light";g.fillStyle=cf[2];g.globalAlpha=.16;g.fillRect(0,0,LW,LH);g.globalAlpha=1;

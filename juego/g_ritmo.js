@@ -31,7 +31,7 @@ var oGS=G.spawn;G.spawn=function(t,x,y,o){var R=N.R;if(R&&!R.mirror&&!(N.SH&&N.S
 var Q=[],cur=null,curEnd=0,quiet=0;
 function combate(R){return R&&(R.boss&&!R.boss.dead||vivoMini(R))}
 function show(b){if(cur&&cur.isConnected)cur.remove();var e=document.createElement("div");e.className="ban";var t=document.createElement("b"),d=document.createElement("span");t.innerHTML=b.t;d.innerHTML=b.d||"";e.appendChild(t);e.appendChild(d);OV.appendChild(e);cur=e;N.banT=Date.now();var len=(b.t+b.d).length,ms=Math.min(3000,1500+len*16);curEnd=performance.now()+ms;setTimeout(function(){e.classList.add("out")},ms);setTimeout(function(){e.remove()},ms+450)}
-N.banner=function(t,d){var R=N.R,b={t:String(t==null?"":t),d:String(d==null?"":d),at:performance.now(),p:combate(R)?1:2};if(N.banMudo>performance.now()&&N.scr==="game")return;N.banT=Date.now();if(N.scr!=="game"||!R){show(b);return}
+N.banner=function(t,d){var R=N.R,b={t:String(t==null?"":t),d:String(d==null?"":d),at:performance.now(),p:combate(R)?1:2};if(N.banMudo>performance.now()&&N.scr==="game")return;if(document.querySelector("#ov .res:not(.infask)"))return;/* ya se acabó la partida: nada tapa los resultados */N.banT=Date.now();if(N.scr!=="game"||!R){show(b);return}
  if(Q.length&&Q[Q.length-1].t===b.t)return;if(cur&&cur.isConnected&&cur.firstChild&&cur.firstChild.innerHTML===b.t&&performance.now()<curEnd)return;
  if(performance.now()>=curEnd-250&&!Q.length){show(b);return}Q.push(b);Q.sort(function(a,c){return a.p-c.p||a.at-c.at});if(Q.length>2)Q.length=2};
 /* letrero que no espera su turno (retos de jefe) y, si se pide, calla a los demás un rato */
