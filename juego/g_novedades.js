@@ -1,7 +1,9 @@
 /* NEONIA · Novedades: la primera vez que abres una versión nueva, una tarjeta te cuenta qué cambió (para los cuates que regresan). */
 (function(N){"use strict";
-var VER="29 dic 2026, 10:30 pm",U=N.UI,h=U.h,btn=U.btn;N.NOV=VER;
+var VER="29 dic 2026, 11:15 pm",U=N.UI,h=U.h,btn=U.btn;N.NOV=VER;
 var LIST=[
+["💉","La Dra. Cuarentena pasa consulta","La jefa del Laboratorio se volvió a dibujar completa: te revisa sentada en su banco con brazos de robot, luego se vuelve mantis de quirófano con seis patas y al final revienta el matraz y le salen tentáculos. No olvides sus Enfermerobots."],
+["💬","Ahora sí se lee lo que dice tu héroe","Sus frases salían perdidas en una esquina del mapa. Ya aparecen en un globito arriba de su cabeza."],
 ["🐍","Despierta la Serpiente de Datos","La jefa de la Pirámide se volvió a dibujar completa: baja por la escalinata, se hace nudo en el aire entre ruedas de piedra y al final se enrosca en un sol con plumas en llamas."],
 ["🎬","Entradas de jefe más finas","El Enmascarado ya entra de espaldas con su capa y su máscara de verdad, y los nombres ya no chocan con los letreros."],
 ["🧺","La ropa tendida atrapa bugs","En las Azoteas, cuando sopla el ventarrón, las sábanas envuelven a los bugs que pasen por debajo. Llévalos hacia los tendederos."],
