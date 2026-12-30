@@ -1,7 +1,10 @@
 /* NEONIA · Novedades: la primera vez que abres una versión nueva, una tarjeta te cuenta qué cambió (para los cuates que regresan). */
 (function(N){"use strict";
-var VER="29 dic 2026, noche",U=N.UI,h=U.h,btn=U.btn;N.NOV=VER;
+var VER="29 dic 2026, 10 pm",U=N.UI,h=U.h,btn=U.btn;N.NOV=VER;
 var LIST=[
+["🎬","El Árbitro Glitch salta a la cancha","Tres cuerpos nuevos: corre con una tarjeta gigante, se mete en su nido de pantallas del VAR y al final él mismo es el estadio. También se esconde detrás de su propia tarjeta."],
+["🗺️","Cinco lugares con más vida","Tortillería con cocina de mosaico, tinas de nixtamal y mesas de amasado. Pirámide con plaza de piedra, juego de pelota y cenote. Planta con albercas de enfriamiento y tubería de colores. Feria con plazas, palenque y pista de carritos chocones. Arena de rudos contra técnicos, con pasarela roja."],
+["🌞","La Serpiente avisa mejor","Su sol tarda más entre golpe y golpe y duele menos. Busca la sombra."],
 ["🎬","El Ajolote gigante, recién salido del agua","El jefe de Xochimilco se volvió a dibujar completo, como estrella de película vieja de monstruos: primero se recarga en una trajinera, luego nada en espiral y al final se pone de pie y brilla. A sus pies, la ciudad parece de maqueta."],
 ["🃏","Lotería más clara","Los nombres de las cartas ya se leen sobre cualquier color y la recomendada va en dorado. En tu primera partida, los avisos esperan a que termine la guía."],
 ["🚪","La puerta de entrada, arreglada","A quien entraba por primera vez no le respondían «Ya tengo perfil» ni «Ver el menú». Ya funcionan, al terminar la película sale el botón JUGAR, la portada se acomoda bien con el teléfono acostado y la guía para aprender jugando también sale si llegas por el menú."],
