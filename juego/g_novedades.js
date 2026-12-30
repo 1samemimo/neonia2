@@ -1,7 +1,11 @@
 /* NEONIA · Novedades: la primera vez que abres una versión nueva, una tarjeta te cuenta qué cambió (para los cuates que regresan). */
 (function(N){"use strict";
-var VER="29 dic 2026, 10 pm",U=N.UI,h=U.h,btn=U.btn;N.NOV=VER;
+var VER="29 dic 2026, 10:15 pm",U=N.UI,h=U.h,btn=U.btn;N.NOV=VER;
 var LIST=[
+["🧺","La ropa tendida atrapa bugs","En las Azoteas, cuando sopla el ventarrón, las sábanas envuelven a los bugs que pasen por debajo. Llévalos hacia los tendederos."],
+["🏙️","Doce azoteas, doce historias","Ya no son todas iguales: canchas de básquet, huertos, terrazas con tapetes, paneles solares, un ojo gigante pintado, lavaderos, dibujos de gis y una rosa de los vientos al centro."],
+["🚇","El Metro ya te guía","Sigue la línea de color de la taquilla a tu andén. Hay mosaicos de estación y marcas donde abren las puertas."],
+["🧪","Morado es veneno, verde es gel","Los charcos se volvieron a dibujar y van debajo de ti, para que nunca te tapen. En el Laboratorio ya no se confunden."],
 ["🎬","El Árbitro Glitch salta a la cancha","Tres cuerpos nuevos: corre con una tarjeta gigante, se mete en su nido de pantallas del VAR y al final él mismo es el estadio. También se esconde detrás de su propia tarjeta."],
 ["🗺️","Cinco lugares con más vida","Tortillería con cocina de mosaico, tinas de nixtamal y mesas de amasado. Pirámide con plaza de piedra, juego de pelota y cenote. Planta con albercas de enfriamiento y tubería de colores. Feria con plazas, palenque y pista de carritos chocones. Arena de rudos contra técnicos, con pasarela roja."],
 ["🌞","La Serpiente avisa mejor","Su sol tarda más entre golpe y golpe y duele menos. Busca la sombra."],

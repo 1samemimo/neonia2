@@ -153,6 +153,7 @@ M.DEFS.azoteas={W:2560,H:1920,make:function(m,K,r){var W=m.W,Hh=m.H;m.paint(0,0,
  RF.forEach(function(q,i){var k=i%4;if(k===0)m.paint(q[0],q[1],q[2],q[3],"techo",{c:"#3d3650"});else if(k===1)m.paint(q[0],q[1],q[2],q[3],"imper",{c:"#7a2e3c",s:48});else if(k===2)m.paint(q[0],q[1],q[2],q[3],"ladrillo",{c:"#8a4a3a"});else m.paint(q[0],q[1],q[2],q[3],"imper",{c:"#a8a0bc",s:64});m.clear(q[0],q[1],q[2],q[3]);
   M.decals(m,q[0],q[1],q[2],q[3],["mancha","grieta","tubo","coladera","charco","planta","mancha"],1.6);
   m.draw(function(g){/* pretil: bardita alrededor de la azotea */if(U)return U.pretil(g,q,i);R(g,q[0],q[1],q[2],4,"#8a84a8");R(g,q[0],q[1],q[2],1,"#c8c4e0");R(g,q[0],q[1]+4,q[2],2,"rgba(8,4,20,.35)");R(g,q[0],q[1],4,q[3],"#7a7498");R(g,q[0]+4,q[1],2,q[3],"rgba(8,4,20,.25)");R(g,q[0]+q[2]-4,q[1],4,q[3],"#5a5478");R(g,q[0],q[1]+q[3]-4,q[2],4,"#6a6488");R(g,q[0],q[1]+q[3]-4,q[2],1,"#a8a4c4")})});
+ if(U&&U.pisosZ)U.pisosZ(m,RF);
  /* puentes de tablones */
  var BR=[[736,240,96,48],[1408,240,96,48],[2064,288,80,48],[288,608,48,96],[1072,512,48,96],[1696,544,48,96],[2256,656,48,96],[544,880,96,48],[1360,880,96,48],[2000,896,96,48],[320,1264,48,96],[992,1248,48,96],[1664,1152,48,96],[2224,1232,48,96],[688,1520,96,48],[1344,1504,96,48],[1952,1536,96,48]];
  BR.forEach(function(b){var v=b[3]>b[2];m.paint(b[0],b[1],b[2],b[3],"madera",{v:!v});m.clear(b[0],b[1],b[2],b[3]);m.draw(function(g){if(U)return U.tablon(g,b);if(v){R(g,b[0],b[1],2,b[3],"#9a7a5a");R(g,b[0]+b[2]-2,b[1],2,b[3],"#9a7a5a")}else{R(g,b[0],b[1],b[2],2,"#9a7a5a");R(g,b[0],b[1]+b[3]-2,b[2],2,"#9a7a5a")}})});
@@ -166,7 +167,7 @@ M.DEFS.azoteas={W:2560,H:1920,make:function(m,K,r){var W=m.W,Hh=m.H;m.paint(0,0,
   for(var mc2=0;mc2<3;mc2++){var mx2=x0+r()*(x1-x0),my2=y0+30+r()*(y1-y0-40);if(m.cell(mx2,my2)===0&&m.cell(mx2,my2-16)===0)put(m,maceton(i*3+mc2),mx2,my2,[16,6],{})}
   var n=Math.floor(q[2]*q[3]/13000);for(var k=0;k<n;k++){var tx=x0+r()*(x1-x0),ty=y0+40+r()*(y1-y0-40);if(m.cell(tx,ty)!==0||m.cell(tx,ty-16)!==0)continue;var kk=r();
    if(kk<.35){put(m,SPR.tinaco(),tx,ty,[18,10],{})}else if(kk<.55){put(m,SPR.clima(),tx,ty,[18,8],{})}else if(kk<.7){put(m,SPR.calentador(),tx,ty,[10,6],{})}else if(kk<.82){put(m,SPR.antena(),tx,ty,[6,4],{})}else put(m,SPR.antenaP(),tx,ty,[14,6],{})}
-  for(var c=0;c<2;c++){var lx=x0+r()*(x1-x0-90),ly=y0+60+r()*(y1-y0-90);m.top.push({img:M.extra.tendedero(80+Math.floor(r()*40),i*7+c),x:lx,y:ly,par:1.06})}
+  for(var c=0;c<2;c++){var lx=Math.round(x0+r()*(x1-x0-90)),ly=Math.round(y0+60+r()*(y1-y0-90)),TI=M.extra.tendedero(80+Math.floor(r()*40),i*7+c);m.top.push({img:TI,x:lx,y:ly,par:N.MUROS?1:1.06});(m.tend=m.tend||[]).push([lx,ly+34,TI.width])}
   m.light(q[0]+q[2]/2,q[1]+q[3]/2,90,"#8ab8ff",.06)});
  /* palomar (de ahí salen las palomas) y el tinaco donde duerme un gato */
  put(m,SPR.palomar(),780,860,[30,12],{});m.secret.palomar={x:780,y:860};
@@ -196,6 +197,7 @@ M.DEFS.metro={W:2560,H:1920,make:function(m,K,r){var W=m.W,Hh=m.H;
  var PL=[[528,272],[928,320],[1376,320]],TR=[[800,128],[1248,128]];
  PL.forEach(function(p){m.paint(16,p[0],W-32,p[1],"losa",{c:"#46405e",t:32});M.decals(m,16,p[0],W-32,p[1],["chicle","basura","mancha","loseta","chicle","mancha"],1.8);m.draw(function(g){if(U){for(var q=16;q<W-16;q+=256){var im=U.tactil(),w=Math.min(256,W-16-q);g.drawImage(im,0,0,w,12,q,p[0]+p[1]-13,w,12)}return}R(g,16,p[0]+p[1]-12,W-32,8,"#ffd23c");for(var x=16;x<W-16;x+=6)R(g,x,p[0]+p[1]-10,2,2,"#c9a020")})});
  TR.forEach(function(t){m.paint(16,t[0],W-32,t[1],"via");m.draw(function(g){if(U){for(var q=16;q<W-16;q+=280){var im=U.via(),w=Math.min(280,W-16-q);g.drawImage(im,0,0,w,128,q,t[0],w,128)}return}for(var k=0;k<14;k++){g.fillStyle="rgba(8,4,20,"+(.6-k*.04)+")";g.fillRect(16,t[0]+k,W-32,1)}for(var x=16;x<W-16;x+=14)R(g,x,t[0]+40,8,52,"#3a2a2a");[50,84].forEach(function(ry){R(g,16,t[0]+ry,W-32,3,"#8a8ca8");R(g,16,t[0]+ry,W-32,1,"#d8dcf0")});R(g,16,t[0]+t[1]-14,W-32,14,"#2a2640");R(g,16,t[0]+t[1]-14,W-32,1,"#5a5480")});m.hz.push({y0:t[0],y1:t[0]+t[1],dir:1})});
+ if(U&&U.pisosM)U.pisosM(m,PL);
  /* túneles en los extremos */
  TR.forEach(function(t){m.draw(function(g){for(var k=0;k<60;k++){g.fillStyle="rgba(5,3,14,"+(U?Math.ceil((1-k/60)*5)/5:1-k/60)+")";g.fillRect(16+k,t[0],1,t[1]);g.fillRect(W-17-k,t[0],1,t[1])}})});
  /* pilares y bancas */
