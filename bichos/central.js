@@ -185,4 +185,18 @@ reg("griton",96,74,42,66,{run:8,tele:4,go:4,hit:2},{run:13,tele:10,go:10,hit:10}
  else if(st==="go")E=[{x:3,y:-1.6,sy:1.02,a:.12,k:1.24,bo:1.6,vi:1,hs:1.08,ha:.02,hx:2,br:[-13,-24,15,-20],oj:{ce:.96},on:[[25,9]],gb:-3},{x:3,y:-1,a:.1,k:1.2,bo:1.4,vi:1,hs:1.06,ha:-.02,hx:2,br:[-14,-24,15,-20],oj:{ce:.96},on:[[25,9],[32,14]],gb:-2},{x:1,k:1.12,bo:1.5,vi:1,ha:-.08,br:[-13,-22,14,-18],oj:{en:2},on:[[36,16]]},{k:1,bo:.8,br:[-13,-16,13,-10],oj:{mx:1}}][f];
  else E=[{x:-3,y:-3,a:-.26,pf:[1,.7],pn:[.3,.2],k:.9,bo:1.2,ha:-.5,br:[-16,-22,15,-22],oj:{x_:1},gb:-4,mi:[[22,-36,2],[27,-28,2]]},{x:-1.4,a:-.12,pf:[.5,0],pn:O,k:.86,bo:.6,ha:-.3,br:[-15,-14,14,-14],oj:{x_:1},gb:-1,mi:[[28,-24,1]]}][f];
  grito(L,E)},{cy:19});
+/* ═════════ PESITA ═════════ pesa de latón muy formal: marcha con la barbilla en alto y cuando pega se avienta de panza */
+function pesita(L,E){var x0=E.x||0,y0=E.y||0,a=E.a||0,sx=E.sx||1,sy=E.sy||1,Q=art(x0,y0-4,a,sx,sy),p,q,g,o=E.oj||{},pf=E.pf||[0,0],pn=E.pn||[0,0];
+ q=[x0+4+pf[0]*3.6,-.6-pf[1]*3.6];p=Q(4,-1);L.tubo([p[0],p[1],1.5,q[0],q[1]-1.4,1.3],LAT,1);pie(L,q[0],q[1],-pf[1]*.4,R.NEG,0);
+ L.tubo([Q(-4,-17)[0],Q(-4,-17)[1],1.8,Q(-3,-23)[0],Q(-3,-23)[1],1.8,Q(3,-23)[0],Q(3,-23)[1],1.8,Q(4,-17)[0],Q(4,-17)[1],1.8],LAT,luzT(.1));
+ g=L.cur(Q.po([-8,-18,0,-19,8,-18,10,-9,12.6,.6,0,2,-12.6,.6,-10,-9]),LAT,function(X,Y){var v=Q.iv(X,Y);return v[1]>-1?1:v[0]<-5?4:v[0]>5.6?2:3},{});L.ln(Q.po([-7.6,-16.6,7.6,-16.6]),LAT,5,{en:g});
+ L.poly(Q.po([-5,-4.6,5.4,-4.6,5.8,-1,-5.4,-1]),LAT,1,{en:g});p=Q(-1.6,-4);L.rec(rd(p[0]),rd(p[1]),1,3,LAT,5,{en:g});p=Q(1.4,-4);L.rec(rd(p[0]),rd(p[1]),2,3,LAT,5,{en:g});
+ p=Q(-2.4,-11);q=Q(5,-11);par(L,p,q,5,6,{ce:o.ce,mx:o.mx,my:o.my,en:o.en,x_:o.x_,su:o.su,pw:2,ph:3},LAT,2);if(E.bo){q=Q(1.6,-6.4);L.ell(q[0],q[1],2.6,1.5*E.bo,R.BOC,2,{})}
+ q=[x0-4+pn[0]*3.6,-.6-pn[1]*3.6];p=Q(-4,0);L.tubo([p[0],p[1],1.6,q[0],q[1]-1.4,1.4],LAT,3);pie(L,q[0],q[1],-pn[1]*.4,R.NEG,1);
+ L.an=Q(0,-25);granos(L,E.mi,LAT,5);rayas(L,E.ra,LAT,4)}
+reg("pesita",58,46,28,42,{run:8,ata:6,hit:2},{run:12,ata:14,hit:10},function(L,st,f,n){var u=f/n,E,w=sin(u*TAU),b=ab(w),O=[0,0];
+ if(st==="run")E={y:-b*1.6,sy:.95+.07*b,sx:1.03-.04*b,a:-.04+w*.05,pf:paso(u),pn:paso(u+.5),oj:{mx:1,ce:f===5?.8:.2}};
+ else if(st==="ata")E=[{y:1,sy:.88,sx:1.05,a:-.1,pf:O,pn:O,oj:{en:3}},{y:1.4,sy:.8,sx:1.08,a:-.18,pf:O,pn:O,oj:{en:3}},{x:4,y:-4,sy:1.06,a:.3,pf:[1,.4],pn:[-1,.8],oj:{en:3},bo:1.2,ra:[[-17,-12,-23,-13],[-16,-6,-22,-6]]},{x:6,y:-1,sy:.94,sx:1.08,a:.4,pf:[1,.1],pn:[-1,.5],oj:{en:3},bo:1.4},{x:3,a:.14,pf:[.5,0],pn:[-.5,0],oj:{}},{x:1,sy:.96,pf:O,pn:O,oj:{ce:.4}}][f];
+ else E=[{x:-3,y:-2,a:-.26,pf:[1,.7],pn:[.3,.2],oj:{x_:1},bo:1.3,mi:[[14,-26,2],[18,-18,2]]},{x:-1.4,a:-.12,pf:[.4,0],pn:O,oj:{x_:1},bo:.8,mi:[[19,-16,1]]}][f];
+ pesita(L,E)},{cy:15});
 })();

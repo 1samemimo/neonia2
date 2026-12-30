@@ -91,7 +91,7 @@ function spawner(dt){var m=R.t/60;if(R.mirror||R.boss||R.sinBugs||(N.DEV&&N.DEV.
  if(R.t>480&&!R.form.s&&!mOn&&(!N.RITMO||N.RITMO.libre(R,30))){R.form.s=1;for(var j=0;j<30;j++){var a2=j*.5,rr=220-j*3;spawn(R.S.base[1],R.P.x+Math.cos(a2)*rr,R.P.y+Math.sin(a2)*rr*.7)}}
  /* élites */
  R.eliteAt.forEach(function(at,i){if(R.t>=at&&!R.form["e"+i]&&!mOn&&(!N.RITMO||N.RITMO.libre(R,25))){R.form["e"+i]=1;spawnElite()}})}
-var ELITE_OF={barrio:"megaEmb",tianguis:"gelaton",azoteas:"reina",metro:"fortaleza",nube:"gelaton",feria:"gelaton",panteon:"reina",arena:"megaEmb",tortilleria:"fortaleza",xochimilco:"gelaton",estadio:"megaEmb",piramide:"reina",laboratorio:"fortaleza",planta:"reina",nucleo:"gelaton",cine:"megaEmb",volcan:"fortaleza"};
+var ELITE_OF={barrio:"megaEmb",tianguis:"gelaton",azoteas:"reina",metro:"fortaleza",nube:"gelaton",feria:"gelaton",panteon:"reina",arena:"megaEmb",tortilleria:"fortaleza",xochimilco:"gelaton",estadio:"megaEmb",piramide:"reina",laboratorio:"fortaleza",planta:"reina",nucleo:"gelaton",cine:"megaEmb",volcan:"fortaleza",central:"fortaleza"};
 function spawnElite(){var id=ELITE_OF[R.S.id]||"gelaton",el=EN.EL[id],p=around(170),hp=300*R.rk.hp*(1+R.t/60*.12)*(1+(R.shared?.6:.25)*(R.pl-1));
  var e=spawn(el.base,p[0],p[1],{elite:id,hp:hp,max:hp,r:22,xp:40,sc:1});if(e){e.mod=null;e.ver=0;e.dmg*=1.25;e.spd*=.9;e.burst=3;e.h*=el.k}SFX.play("aviso");N.banner("¡Élite!",el.n)}
 /* ---------- jefe ---------- */

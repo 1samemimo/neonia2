@@ -363,7 +363,7 @@ K.cables={n:"Tiende el cable",d:"Toca un poste y jala la corriente a otro. Encie
 var Z=RG.Z={barrio:"baches",tianguis:"toldos",azoteas:"viento",metro:"timbre",nube:"pega",feria:"boletos",panteon:"animas",arena:"cuerdas",tortilleria:"bandas",xochimilco:"mariachi",estadio:"balon",piramide:"trampas",laboratorio:"cultivo",planta:"cables",nucleo:"*"};
 /* el Núcleo no tiene regla propia: recuerda las de los lugares por los que pasaste */
 var RC=[["baches","el Barrio"],["animas","el Panteón"],["cuerdas","la Arena"],["viento","las Azoteas"],["trampas","la Pirámide"],["cables","la Planta"],["pega","la Nube"],["balon","el Estadio"],["toldos","el Tianguis"]];
-var YA={cine:{n:"Función corrida",d:"Cambia la película y cambia cómo peleas"},volcan:{n:"Don Goyo respira",d:"Cuando inhala te jala; cuando exhala, llueve piedra"}};
+var YA={cine:{n:"Función corrida",d:"Cambia la película y cambia cómo peleas"},volcan:{n:"Don Goyo respira",d:"Cuando inhala te jala; cuando exhala, llueve piedra"},central:{n:"El reloj manda",d:"Cada 45 segundos cambia el turno, y con él las reglas"}};
 RG.de=function(id){var k=Z[id];if(YA[id])return YA[id];if(!k)return null;if(k==="*")return{n:"NEONIA recuerda",d:"Cada rato vuelve la regla de otro lugar"};return K[k]};
 function puede(R){return RG.on&&R.map&&R.P&&!R.his&&!R.tut&&!R.hilo&&!R.ctr&&!R.sandbox&&!R.noRG&&!R.S.secret&&Z[R.S.id]&&!(R.coop&&!R.shared)}
 function abre(R,k,tx){var E=R.rg={k:k,t:0,L:[],B:[],C:[],P:[],x:{t:0,f:0,T:0}};RG.ev=0;V.length=0;K[k].ini(R,E);if(!R.mirror)N.banner(tx||K[k].n,K[k].d);return E}RG.abre=function(k){return abre(N.R,k)};

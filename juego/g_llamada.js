@@ -65,7 +65,8 @@ var Z=LL.Z={
  planta:{k:"fusible",n:4,t:"Baja los fusibles",d:"Tócalos solo cuando estén en verde",u:"Fusibles",g:"¡Se fue la luz!",h:"El Apagón quiere saber quién fue"},
  nucleo:{k:"sella",n:3,sub:[{k:"memoria",n:1,u:"Primer sello: glifos",d:"Pisa los glifos en el orden en que brillaron"},{k:"velas",n:4,u:"Segundo sello: velas",d:"Cuatro velas prendidas al mismo tiempo"},{k:"rompe",n:2,ic:"llsello",u:"Último sello",d:"Truena los dos sellos"}],t:"Tres sellos",d:"Todo lo que aprendiste en el camino",u:"Sellos",g:"El Núcleo está abierto",h:"NEONIA ya sabe tu nombre"},
  cine:{k:"marca",n:4,t:"¡Silencio, se graba!",d:"Llega a tu marca antes de que truene la claqueta",u:"Tomas",g:"¡Queda!",h:"El Proyeccionista baja de su cabina"},
- volcan:{k:"refugio",n:4,t:"Lluvia de ceniza",d:"Métete bajo un techo. Cada uno aguanta una sola vez",u:"Lluvias",g:"El volcán se calló",h:"Mala señal: Don Goyo despertó"}};
+ volcan:{k:"refugio",n:4,t:"Lluvia de ceniza",d:"Métete bajo un techo. Cada uno aguanta una sola vez",u:"Lluvias",g:"El volcán se calló",h:"Mala señal: Don Goyo despertó"},
+ central:{k:"sella",n:3,t:"Firma los vales",d:"Quédate junto a cada marca hasta que el checador firme",u:"Vales",g:"¡Pedido completo!",h:"La Báscula Mayor quiere pesarlo todo otra vez"}};
 
 /* ================= AYUDAS ================= */
 function pos(R){var L=[],P=R.P;if(!(R.over||P.down))L.push([P.x,P.y,"yo"]);if(R.coop&&N.NET&&N.NET.fr)for(var k in N.NET.fr){var o=N.NET.fr[k];if(o&&!o.dn&&!o.out&&o.x!=null)L.push([o.x,o.y,k])}return L}

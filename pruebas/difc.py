@@ -8,6 +8,7 @@ async def pag(pw):
     pg.on('pageerror',lambda e:pg.errs.append(str(e)[:200]));await pg.route('**/*',lambda r:r.abort() if r.request.url.startswith('http') else r.continue_())
     await pg.add_init_script("window.__SINLUZ=1;window.__NO_DIRECTO=1;"+open(D+'reloj.js').read());await pg.goto('file://'+H)
     await pg.evaluate(open(D+'bot.js').read());await pg.evaluate("window.__Tgo=T.go;0");await pg.evaluate(open(D+'robots_minis.js').read());await pg.evaluate(open(D+'robots_jefes.js').read());await pg.evaluate("T.go=__Tgo;BOT.prep();0");await pg.evaluate(open(D+'arma.js').read())
+    await pg.evaluate("()=>{if(N.CENTRAL&&N.CENTRAL.alta&&!N.STAGES.some(s=>s.id==='central'))N.CENTRAL.alta()}")
     await pg.evaluate("(u)=>{var o=N.S.up;N.TALLER.forEach(q=>o[q.id]=Math.min(q.max,u));window.__UP=JSON.stringify(o);var oS=N.startRun;N.startRun=function(){N.S.up=JSON.parse(window.__UP);N.S.st.runs=20;if(!N.S.comp||!N.S.comp.lv.xolo){N.COMPAS.da('xolo',3);N.COMPAS.S().on='xolo'}return oS.apply(this,arguments)};0}",UP);return b,pg
 async def main():
   async with async_playwright() as pw:

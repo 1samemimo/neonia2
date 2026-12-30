@@ -1,7 +1,9 @@
 /* NEONIA · Novedades: la primera vez que abres una versión nueva, una tarjeta te cuenta qué cambió (para los cuates que regresan). */
 (function(N){"use strict";
-var VER="29 dic 2026, 11:15 pm",U=N.UI,h=U.h,btn=U.btn;N.NOV=VER;
+var VER="29 dic 2026, 11:50 pm",U=N.UI,h=U.h,btn=U.btn;N.NOV=VER;
 var LIST=[
+["⚡","Llegó El Gran Apagón","El jefe de la Planta se volvió a dibujar completo: primero anda en cuclillas robándose los focos del alumbrado, luego es un carnero hecho de torre de luz y nubarrón, y al final un remolino con la ciudad entera de capa y un foco roto por cabeza."],
+["🪧","Letreros que caben y estorban menos","Los avisos con nombre largo se salían de la pantalla en vertical. Ahora se acomodan solos y tapan menos la partida."],
 ["💉","La Dra. Cuarentena pasa consulta","La jefa del Laboratorio se volvió a dibujar completa: te revisa sentada en su banco con brazos de robot, luego se vuelve mantis de quirófano con seis patas y al final revienta el matraz y le salen tentáculos. No olvides sus Enfermerobots."],
 ["💬","Ahora sí se lee lo que dice tu héroe","Sus frases salían perdidas en una esquina del mapa. Ya aparecen en un globito arriba de su cabeza."],
 ["🐍","Despierta la Serpiente de Datos","La jefa de la Pirámide se volvió a dibujar completa: baja por la escalinata, se hace nudo en el aire entre ruedas de piedra y al final se enrosca en un sol con plumas en llamas."],
