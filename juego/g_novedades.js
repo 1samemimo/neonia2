@@ -1,7 +1,9 @@
 /* NEONIA · Novedades: la primera vez que abres una versión nueva, una tarjeta te cuenta qué cambió (para los cuates que regresan). */
 (function(N){"use strict";
-var VER="29 dic 2026, 10:15 pm",U=N.UI,h=U.h,btn=U.btn;N.NOV=VER;
+var VER="29 dic 2026, 10:30 pm",U=N.UI,h=U.h,btn=U.btn;N.NOV=VER;
 var LIST=[
+["🐍","Despierta la Serpiente de Datos","La jefa de la Pirámide se volvió a dibujar completa: baja por la escalinata, se hace nudo en el aire entre ruedas de piedra y al final se enrosca en un sol con plumas en llamas."],
+["🎬","Entradas de jefe más finas","El Enmascarado ya entra de espaldas con su capa y su máscara de verdad, y los nombres ya no chocan con los letreros."],
 ["🧺","La ropa tendida atrapa bugs","En las Azoteas, cuando sopla el ventarrón, las sábanas envuelven a los bugs que pasen por debajo. Llévalos hacia los tendederos."],
 ["🏙️","Doce azoteas, doce historias","Ya no son todas iguales: canchas de básquet, huertos, terrazas con tapetes, paneles solares, un ojo gigante pintado, lavaderos, dibujos de gis y una rosa de los vientos al centro."],
 ["🚇","El Metro ya te guía","Sigue la línea de color de la taquilla a tu andén. Hay mosaicos de estación y marcas donde abren las puertas."],
